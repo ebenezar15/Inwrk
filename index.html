@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Inner Work Studio</title>
-<meta name="claude:search" content="An interactive guide to inner work, shadow work and inner healing, for doing the work yourself and for counsellors and coaches learning to ask better questions. It includes a nervous-system check-in, breath pacer, somatic body map, shadow projection worksheet, attachment map, compassionate inquiry walkthrough, brain-rewiring pathways and a 66-day tracker, a boundaries script builder, trauma-informed coaching, grief work and addiction recovery rooms, a flow and performance room with a challenge-skill map and focus timer, a study of Unwanted by Jay Stringer, a question lab with practice scenarios, and twenty composite case studies with session dialogues. Each case contrasts a secular coaching approach with a Relational Gospel approach. Deep green and coral, animated diagrams, like a learning app or workbook.">
+<meta name="claude:search" content="An interactive guide to inner work, shadow work and inner healing, for doing the work yourself and for counsellors and coaches learning to ask better questions. It includes a nervous-system check-in, breath pacer, somatic body map, shadow projection worksheet, attachment map, compassionate inquiry walkthrough, brain-rewiring pathways and a 66-day tracker, a boundaries script builder, trauma-informed coaching, grief work, addiction recovery and marriage and family systems rooms, a flow and performance room with a challenge-skill map and focus timer, a study of Unwanted by Jay Stringer, a question lab with practice scenarios, and twenty composite case studies with session dialogues. Each case contrasts a secular coaching approach with a Relational Gospel approach. Deep green and coral, animated diagrams, like a learning app or workbook.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
 <style>
@@ -307,6 +307,8 @@ footer .grid2 p{font-size:15px}
 .halt button b{font:800 34px var(--fd);color:var(--acc)}
 .halt button span{font-size:13px;font-weight:700}
 .halt button[aria-pressed=true]{background:var(--accsoft);border-color:var(--acc);animation:pop .3s}
+.acro{display:grid;gap:10px;margin-top:8px}.acro>div{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start}.acro>div>b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--accsoft);color:var(--acc);font:700 15px var(--fd)}.acro>div>span{padding-top:4px}
+@keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.flow div{opacity:1;transform:none}}
 </style>
 </head>
@@ -1387,6 +1389,134 @@ footer .grid2 p{font-size:15px}
   </div>
 </section>
 
+<!-- FAMILY -->
+<section class="view" id="v-family" data-title="Marriage and family" hidden>
+  <div class="band"><div class="wrap vhead">
+    <h1>Marriage and family systems: <em>the problem is the pattern, not the person</em></h1>
+    <p>Families and couples work like systems: each person's behaviour makes sense in the light of everyone else's. Change one part and the whole shifts. Systems coaching moves the question from “Who's to blame?” to “What's the dance, and how do we change it together?”</p>
+  </div></div>
+  <div class="wrap">
+    <div class="crisis small" style="margin-top:18px"><b>Before couples work:</b> screen each partner separately for violence, coercive control and fear. Joint sessions are unsafe when one partner is afraid of the other. Refer to domestic abuse services instead.</div>
+
+    <div class="sec">
+      <h2>Map your family</h2>
+      <p class="sub">A simplified genogram, inspired by Monica McGoldrick's work. Add people and choose how you relate. Patterns such as cut-offs and over-close bonds often repeat across generations. Saved in this browser only.</p>
+      <div class="grid2">
+        <div class="panel">
+          <svg viewBox="0 0 420 360" id="fmap" style="width:100%;height:auto;display:block" aria-label="Family relationship map"></svg>
+          <div class="chips" style="margin-top:8px"><span class="tag" style="color:var(--ven)">━ Close</span><span class="tag" style="color:var(--acc)">∿ Conflict</span><span class="tag" style="color:var(--gos)">═ Enmeshed</span><span class="tag">┅ Distant</span><span class="tag" style="color:var(--dor)">✂ Cut off</span></div>
+        </div>
+        <div class="panel" style="display:grid;gap:10px;align-content:start">
+          <label class="f">Name or role <input type="text" id="fmname" placeholder="Mum" maxlength="16"></label>
+          <label class="f">Relationship with me <select id="fmrel"><option value="close">Close</option><option value="conflict">Conflict</option><option value="enmeshed">Enmeshed (over-close)</option><option value="distant">Distant</option><option value="cutoff">Cut off</option></select></label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" id="fmadd">Add to map</button><button class="btn sm ghost" id="fmclear" style="color:var(--ink)">Clear map</button></div>
+          <div id="fmlist" class="chips"></div>
+          <div class="out" id="fmread">Add up to eight people to see a reading of your map.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>The four horsemen and their antidotes</h2>
+      <p class="sub">John and Julie Gottman found four communication patterns that strongly predict divorce, with contempt the most corrosive. Tap a horseman to see its antidote.</p>
+      <div class="tcards" id="horse"></div>
+    </div>
+
+    <div class="sec grid2">
+      <div class="panel">
+        <h3>The 5:1 ratio</h3>
+        <p class="muted small" style="margin:6px 0 10px">In Gottman's research, stable couples had about five positive interactions for every negative one during conflict. Log a conversation as you go.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" id="rpos" style="background:var(--ven);border-color:var(--ven)">+ Positive</button><button class="btn sm" id="rneg">− Negative</button><button class="btn sm ghost" id="rclr" style="color:var(--ink)">Reset</button></div>
+        <div class="res" style="margin-top:12px"><div><span>Positive</span><div class="bar"><i id="rpb" style="background:var(--ven)"></i></div></div><div><span>Negative</span><div class="bar"><i id="rnb" style="background:var(--acc)"></i></div></div></div>
+        <p id="rratio" style="margin-top:10px;font-weight:700" aria-live="polite"></p>
+        <p class="note">Positives include interest, affection, humour, agreement, empathy and repair attempts.</p>
+      </div>
+      <div class="panel">
+        <h3>Bids for connection</h3>
+        <p class="muted small" style="margin:6px 0 10px">A bid is any attempt to connect. In a six-year follow-up, couples who stayed married had turned towards each other's bids about 86 percent of the time; those who divorced, about 33 percent.</p>
+        <div class="bub c" style="max-width:100%"><small>Partner</small><span id="bidtxt"></span></div>
+        <div id="bidopts"></div>
+        <div id="bidfb"></div>
+        <button class="btn sm ghost" id="bidnext" style="color:var(--ink);margin-top:10px">Another bid</button>
+      </div>
+    </div>
+
+    <div class="sec grid2">
+      <div>
+        <h2>The negative cycle</h2>
+        <p class="sub">Sue Johnson's Emotionally Focused Therapy sees the cycle, not either partner, as the enemy. Under the surface reactions are softer attachment fears. Tap “Look underneath”.</p>
+        <svg viewBox="0 0 400 300" id="eft" style="width:100%;height:auto;display:block" aria-label="Pursue and withdraw cycle"></svg>
+        <button class="btn sm" id="eftbtn" style="margin-top:8px">Look underneath</button>
+      </div>
+      <div class="panel">
+        <h3>Are you there for me?</h3>
+        <p class="muted small" style="margin:6px 0 10px">Johnson's A.R.E. questions, the core of secure bonding:</p>
+        <div class="acro">
+          <div><b>A</b><span><b>Accessible:</b> Can I reach you? Will you turn towards me?</span></div>
+          <div><b>R</b><span><b>Responsive:</b> Will you respond to my feelings, especially my fears?</span></div>
+          <div><b>E</b><span><b>Engaged:</b> Will you value me and stay close?</span></div>
+        </div>
+        <h4 style="margin-top:14px">Flooding check</h4>
+        <p class="muted small" style="margin:4px 0 8px">Gottman found that when heart rate rises above about 100 beats per minute in conflict, listening collapses.</p>
+        <label class="f">Heart rate in the argument <input type="range" id="hr" min="60" max="140" value="85"></label>
+        <p class="out" id="hrout" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="sec grid2">
+      <div class="panel">
+        <h3>Triangles</h3>
+        <p class="muted small" style="margin:6px 0 10px">Murray Bowen observed that when tension between two people rises, one of them pulls in a third: a child, an in-law, a friend, work or an affair. It eases the pair's anxiety but freezes the problem. Raise the tension.</p>
+        <svg viewBox="0 0 400 240" id="tri" style="width:100%;height:auto;display:block" aria-label="Triangle forming under tension"></svg>
+        <input type="range" id="trit" min="0" max="10" value="2" aria-label="Tension between the pair">
+        <p class="note" id="trinote" aria-live="polite"></p>
+      </div>
+      <div class="panel">
+        <h3>Family boundaries</h3>
+        <p class="muted small" style="margin:6px 0 10px">Salvador Minuchin's structural family therapy describes boundaries between family members as ranging from enmeshed to disengaged. Clear boundaries sit in the middle.</p>
+        <svg viewBox="0 0 400 200" id="bnd" style="width:100%;height:auto;display:block" aria-label="Family circles moving from enmeshed to disengaged"></svg>
+        <input type="range" id="bndr" min="0" max="10" value="5" aria-label="Enmeshed to disengaged">
+        <p class="note" id="bndnote" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>Bowen's key ideas</h2>
+      <div class="tcards" id="bowen"></div>
+    </div>
+
+    <div class="sec">
+      <h2>Roles children take</h2>
+      <p class="sub">Sharon Wegscheider-Cruse described roles that children often take in families under strain, especially with addiction. Each one protects the family and costs the child.</p>
+      <div class="tcards" id="roles"></div>
+    </div>
+
+    <div class="sec grid2">
+      <div class="panel">
+        <h3>The couples dialogue</h3>
+        <p class="muted small" style="margin:6px 0 10px">From Imago therapy (Harville Hendrix and Helen LaKelly Hunt). One speaks, one listens, then swap. Step through.</p>
+        <div class="slist" id="imago" role="tablist" style="grid-template-columns:none"></div>
+        <div class="out" id="imagoout" style="margin-top:10px"></div>
+      </div>
+      <div class="panel">
+        <h3>Parenting: rupture and repair</h3>
+        <p class="small" style="margin-top:6px">Ed Tronick's still-face experiments show how quickly infants are distressed when a parent goes unresponsive, and how quickly they recover when the parent re-engages. Studies of parent–infant interaction suggest well-attuned pairs are in sync only part of the time. Repair, not perfection, builds security.</p>
+        <ul class="clean" style="margin-top:10px"><li>Name it: “I shouted. That wasn't okay.”</li><li>Own it, without blaming the child.</li><li>Reconnect: “I love you. Shall we try again?”</li><li>D. W. Winnicott's “good enough” parent is the goal.</li></ul>
+      </div>
+    </div>
+
+    <div class="sec grid2">
+      <div class="panel" style="border-top:4px solid var(--sec)"><span class="tag s">Secular lens</span><p style="margin-top:10px">Healthy families balance closeness and autonomy. Couples thrive through friendship, managing conflict well, emotional responsiveness and shared meaning. Differentiation lets each person stay themselves while staying connected.</p></div>
+      <div class="panel" style="border-top:4px solid var(--gos)"><span class="tag g">Relational Gospel lens</span><p style="margin-top:10px">The Trinity is the pattern: union with distinction, persons who are one without dissolving. Love needs distinction (“love doesn't happen in porridge”), which is differentiation in theological language. Within the Trinity, persons serve rather than rule, so marriage is mutual submission (Ephesians 5:21), not hierarchy. No family member, however senior, has authority over another's soul.</p></div>
+    </div>
+
+    <div class="sec">
+      <h2>Questions for couples and families</h2>
+      <div class="qlist" id="fq"></div>
+    </div>
+  </div>
+</section>
+
 <!-- LENSES -->
 <section class="view" id="v-lenses" data-title="Two lenses" hidden>
   <div class="band"><div class="wrap vhead">
@@ -1548,8 +1678,9 @@ const ICON={
  trauma:`<svg viewBox="0 0 48 48"><path d="M24 6 L40 12 V24 C40 34 32 40 24 43 C16 40 8 34 8 24 V12Z" fill="color-mix(in srgb,var(--ven) 30%,transparent)" stroke="var(--ven)" stroke-width="3"/><circle cx="24" cy="24" r="6" fill="var(--acc)"/></svg>`,
  grief:`<svg viewBox="0 0 48 48"><rect x="6" y="6" width="36" height="36" rx="10" fill="color-mix(in srgb,var(--ven) 22%,transparent)" stroke="var(--ven)" stroke-width="3"/><circle cx="24" cy="24" r="10" fill="var(--dor)"/></svg>`,
  recovery:`<svg viewBox="0 0 48 48"><path d="M2 34 Q12 10 24 34 T46 34" fill="color-mix(in srgb,var(--sec) 30%,transparent)" stroke="var(--sec)" stroke-width="3"/><circle cx="24" cy="18" r="6" fill="var(--acc)"/></svg>`,
+ family:`<svg viewBox="0 0 48 48"><line x1="12" y1="14" x2="36" y2="14" stroke="var(--acc)" stroke-width="3"/><line x1="12" y1="14" x2="24" y2="36" stroke="var(--gos)" stroke-width="3"/><line x1="36" y1="14" x2="24" y2="36" stroke="var(--gos)" stroke-width="3"/><circle cx="12" cy="14" r="7" fill="var(--sec)"/><circle cx="36" cy="14" r="7" fill="var(--sec)"/><circle cx="24" cy="36" r="6" fill="var(--gos)"/></svg>`,
  journal:`<svg viewBox="0 0 48 48"><path d="M10 6h24l6 6v30H10z" fill="var(--accsoft)" stroke="var(--acc)" stroke-width="2"/><path d="M16 20h16M16 27h16M16 34h10" stroke="var(--ink)" stroke-width="2"/></svg>`};
-const TILES=[["nervous","Nervous system","Polyvagal ladder, window of tolerance and a breath pacer"],["somatic","Somatic","Peter Levine's pendulation, body map and SIBAM"],["shadow","Shadow work","Iceberg layers, projection finder and the 3-2-1 process"],["inquiry","Compassionate Inquiry","Gabor Maté's method, step by step"],["attachment","Attachment","Map your style; spot parentification"],["questions","Question lab","Practise asking; empathy and devil's advocate"],["states","Altered states","Breathwork, ego death, plant medicine, Gary Zukav"],["lenses","Two lenses","Secular and Relational Gospel coaching compared"],["cases","Case studies","Twenty-eight composites with session dialogues in both lenses"],["brain","Brain and rewiring","Watch pathways change; plan and track your rewiring"],["unwanted","Unwanted","Jay Stringer: unwanted sexual behaviour as a map"],["boundaries","Boundaries","Script builder, ladder and daily-life boundaries"],["flow","Flow and performance","Channel map, flow cycle timer, routines and coaching"],["trauma","Trauma-informed","Principles, scope check, grounding and safer language"],["grief","Grief work","Growing around grief, dual process, kinds of loss"],["recovery","Addiction recovery","Stages of change, urge surfing and a relapse prevention plan"],["journal","Journal","Prompts and private entries"]];
+const TILES=[["nervous","Nervous system","Polyvagal ladder, window of tolerance and a breath pacer"],["somatic","Somatic","Peter Levine's pendulation, body map and SIBAM"],["shadow","Shadow work","Iceberg layers, projection finder and the 3-2-1 process"],["inquiry","Compassionate Inquiry","Gabor Maté's method, step by step"],["attachment","Attachment","Map your style; spot parentification"],["questions","Question lab","Practise asking; empathy and devil's advocate"],["states","Altered states","Breathwork, ego death, plant medicine, Gary Zukav"],["lenses","Two lenses","Secular and Relational Gospel coaching compared"],["cases","Case studies","Thirty-one composites with session dialogues in both lenses"],["brain","Brain and rewiring","Watch pathways change; plan and track your rewiring"],["unwanted","Unwanted","Jay Stringer: unwanted sexual behaviour as a map"],["boundaries","Boundaries","Script builder, ladder and daily-life boundaries"],["flow","Flow and performance","Channel map, flow cycle timer, routines and coaching"],["trauma","Trauma-informed","Principles, scope check, grounding and safer language"],["grief","Grief work","Growing around grief, dual process, kinds of loss"],["recovery","Addiction recovery","Stages of change, urge surfing and a relapse prevention plan"],["family","Marriage and family","Family map, Gottman, EFT cycle, Bowen triangles"],["journal","Journal","Prompts and private entries"]];
 $("#tiles").innerHTML=TILES.map(t=>`<a class="tile" href="#${t[0]}">${ICON[t[0]]}<b>${t[1]}</b><span>${t[2]}</span></a>`).join("");
 
 /* ---------- nervous ---------- */
@@ -1710,7 +1841,7 @@ const QB=[
  ["Challenge","Can I argue the other side for a moment?","Devil's advocate with consent"],["Challenge","What if the opposite were also true?","Loosens rigid beliefs"],["Challenge","What evidence would change your mind?","Tests certainty"],["Challenge","I notice we keep debating. What would happen if we stopped?","Names intellectual defence"],
  ["Empathy","So from where you stand, it made sense to stay quiet. Is that right?","Cognitive empathy reflection"],["Empathy","That sounds so lonely.","Emotional empathy reflection"],["Empathy","What do you need from me right now?","Compassionate empathy"],
  ["Integration","How are you different since the ceremony, on an ordinary day?","Integration after altered states"],["Integration","What did that experience ask you to change?","Turns insight into action"],["Integration","Who knows about this experience? Who could walk with you?","Community and grounding"],
- ["Relational Gospel","Does that voice sound like the Father Jesus showed us?","Tests the accusing conscience"],["Relational Gospel","If Christ is already underneath this pain, what is he doing there?","Union in the black hole"],["Relational Gospel","What would it be like to agree to be loved right here?","Consent to received love"],["Relational Gospel","Where are you trying to earn what's already been given?","Ledger versus identity"],["Relational Gospel","What is your “I WILL BE” trying to cover up?","Names the false identity project"],["Relational Gospel","Who has spiritual authority over you, and who gave it to them?","New Covenant: no vertical authority"],["Boundaries","What does your resentment tell you about a boundary you need?","Resentment as a signal"],["Boundaries","What would you do differently if their disappointment didn't frighten you?","Separates boundary from fear"],["Boundaries","What will you do, rather than what do you need them to do?","Turns a demand into a boundary"],["Rewiring","What do you practise most often without meaning to?","Finds the strongest pathway"],["Rewiring","What would the new response look like, in one small step?","Makes change concrete"],["Rewiring","What good moment today could you let sink in for 20 seconds?","Taking in the good"],["Unwanted","What emotion was there just before the urge?","Finds the driver"],["Unwanted","What does it give you that life isn't giving you?","Finds the function"],["Unwanted","Where does your life feel purposeless right now?","Futility"],["Flow","When did you last lose track of time doing something?","Finds past flow"],["Flow","What would make this 10 percent harder, or easier?","Calibrates challenge to skill"],["Flow","What usually interrupts you first?","Finds interference"],["Flow","Are you working from acceptance or for it?","Performance identity"],["Trauma-informed","Would it be okay if we slowed down here?","Consent and pacing"],["Trauma-informed","You don't need to share details. What feels okay to say?","Choice without disclosure"],["Trauma-informed","What helps you feel steady when things get hard?","Resourcing first"],["Grief","Would you like to tell me about them?","Honours the person"],["Grief","How do you stay connected to them now?","Continuing bonds"],["Grief","What do you wish you'd been able to say?","Unfinished business"],["Recovery","What do you love about it, and what worries you?","Motivational interviewing"],["Recovery","Why a 6 and not a 3?","Readiness ruler"],["Recovery","How will you know if you're heading towards a relapse?","Early warning signs"],["Recovery","If you slipped, who would you tell first?","Lapse plan"]];
+ ["Relational Gospel","Does that voice sound like the Father Jesus showed us?","Tests the accusing conscience"],["Relational Gospel","If Christ is already underneath this pain, what is he doing there?","Union in the black hole"],["Relational Gospel","What would it be like to agree to be loved right here?","Consent to received love"],["Relational Gospel","Where are you trying to earn what's already been given?","Ledger versus identity"],["Relational Gospel","What is your “I WILL BE” trying to cover up?","Names the false identity project"],["Relational Gospel","Who has spiritual authority over you, and who gave it to them?","New Covenant: no vertical authority"],["Boundaries","What does your resentment tell you about a boundary you need?","Resentment as a signal"],["Boundaries","What would you do differently if their disappointment didn't frighten you?","Separates boundary from fear"],["Boundaries","What will you do, rather than what do you need them to do?","Turns a demand into a boundary"],["Rewiring","What do you practise most often without meaning to?","Finds the strongest pathway"],["Rewiring","What would the new response look like, in one small step?","Makes change concrete"],["Rewiring","What good moment today could you let sink in for 20 seconds?","Taking in the good"],["Unwanted","What emotion was there just before the urge?","Finds the driver"],["Unwanted","What does it give you that life isn't giving you?","Finds the function"],["Unwanted","Where does your life feel purposeless right now?","Futility"],["Flow","When did you last lose track of time doing something?","Finds past flow"],["Flow","What would make this 10 percent harder, or easier?","Calibrates challenge to skill"],["Flow","What usually interrupts you first?","Finds interference"],["Flow","Are you working from acceptance or for it?","Performance identity"],["Trauma-informed","Would it be okay if we slowed down here?","Consent and pacing"],["Trauma-informed","You don't need to share details. What feels okay to say?","Choice without disclosure"],["Trauma-informed","What helps you feel steady when things get hard?","Resourcing first"],["Grief","Would you like to tell me about them?","Honours the person"],["Grief","How do you stay connected to them now?","Continuing bonds"],["Grief","What do you wish you'd been able to say?","Unfinished business"],["Recovery","What do you love about it, and what worries you?","Motivational interviewing"],["Recovery","Why a 6 and not a 3?","Readiness ruler"],["Recovery","How will you know if you're heading towards a relapse?","Early warning signs"],["Recovery","If you slipped, who would you tell first?","Lapse plan"],["Family","What's the dance you two get into, step by step?","Maps the cycle"],["Family","Who gets pulled in when things heat up?","Triangles"],["Family","What role did you play in your family? Do you still play it?","Family roles"],["Family","How did your parents handle conflict?","Multigenerational patterns"]];
 const QT=["All",...new Set(QB.map(q=>q[0]))];let qf="All";
 function drawQB(){
   const s=$("#qsearch").value.toLowerCase().trim();
@@ -1826,6 +1957,14 @@ Object.assign(DLG,{
  Ruby:{s:[["c","Eighteen months, gone. I'm back to zero."],["h","You used for three days. Are the eighteen months of learning, friendships and skills gone too?"],["c","…No. I still know what to do. I did call my sponsor eventually."],["h","That's the recovery working. What happened in the weeks before?"],["c","Dad died. I didn't cry once."]],g:[["c","God must be so disappointed. I promised him."],["h","Where do you imagine Christ was on day two?"],["c","Far away, waiting for me to get clean."],["h","What if he was right there, underneath the grief you were numbing?"],["c","Then I wasn't as alone as I thought."]]},
  Dev:{s:[["c","If I hit one big win, I'll clear the debt and stop."],["h","Part of you really believes that. What does another part know?"],["c","…That I've won before, and bet it all again."],["h","So the win doesn't end it. What would end it?"],["c","Telling my wife. Taking the app off. I've known for months."]],g:[["h","What would a big win prove about you?"],["c","That I'm not a failure. That I can provide."],["h","What if your worth was settled before you placed a single bet?"],["c","Then I'd have nothing left to win back."]]},
  Carol:{s:[["c","If I don't pay his rent, he'll be on the street."],["h","That fear is real. Can we look at what helps him, and what helps the addiction?"],["c","…The rent money frees up his drug money."],["h","CRAFT suggests rewarding sober time instead. What could you offer on a sober day?"],["c","Dinner. He loves my cooking."]],g:[["c","Church says let him hit rock bottom. I can't."],["h","You don't have to choose between rescuing and abandoning. Who is already with him at the bottom?"],["c","Christ. I keep forgetting he's in my son too."],["h","Then you can love him without having to be his saviour."]]}});
+CASES.push(
+ {n:"Joel and Amara",a:"44 and 41",c:"--sec",t:"The blended family at war",tags:["Family","Couples","Boundaries"],p:"Joel and Amara married two years ago, bringing three teenagers between them. Joel's daughter refuses to speak to Amara. Amara feels like an outsider in her own home, and every argument ends with Joel defending his daughter.",m:["Both sympathetic in conflict","Joel anxious about losing his daughter; Amara anxious about rejection","Disowned grief over the families that ended","“I have to choose between them”"],q:["What does your daughter lose if she accepts Amara?","What's the dance between you two when she's rude?","What do each of you need to feel like a team?"],s:["Psychoeducation: step-families need years to bond, as Patricia Papernow's research shows","Biological parent leads discipline; step-parent builds relationship slowly","Couple time protected weekly; family meetings"],so:"The daughter softens over a year. Joel and Amara argue less because they stopped expecting instant family.",g:["Union with distinction: they don't have to merge into one family overnight","Joel doesn't have to be his daughter's saviour or Amara's","Grief for first families named and prayed through"],go:"They describe more patience with themselves and the kids. Church friends who are step-parents walk with them.",w:"Watch for a child being scapegoated, and for loyalty binds with the other parent."},
+ {n:"Nate and Priyanka",a:"39 and 37",c:"--acc",t:"Rebuilding after an affair",tags:["Couples","Trauma","Shame"],p:"Priyanka discovered Nate's eight-month affair. They have two young children and want to try. She can't stop checking his phone; he says he's sorry and wants to move on.",m:["Priyanka hypervigilant; Nate shame-driven shutdown","Priyanka anxious; Nate avoidant","Nate disowned loneliness and unmet longing in the marriage","Priyanka: “I wasn't enough”; Nate: “I'm a terrible person”"],q:["Nate, what were you looking for that you didn't feel you could ask for at home?","Priyanka, what do you need to feel safe enough to stay in the room?","What would full honesty look like now?"],s:["Gottman's atone, attune, attach model","Nate answers questions honestly and transparently; no more secrets","Later, both explore what made the marriage vulnerable, without blaming Priyanka"],so:"After about 18 months, trust is partially rebuilt. They describe the marriage as more honest than before.",g:["Forgiveness as a process, not a demand on Priyanka","Nate's shame met with love so he can stop hiding","Both find identity in being loved first, not in each other's performance"],go:"Priyanka describes forgiveness arriving slowly, not on schedule. Nate says shame lifting made real repentance possible.",w:"Affairs can be traumatic for the betrayed partner. Screen for depression, and never pressure quick forgiveness."},
+ {n:"Sofia and Tomas",a:"32 and 34",c:"--gos",t:"The mother-in-law triangle",tags:["Family","Boundaries","Bowen"],p:"Tomas talks to his mother every day and shares everything about their marriage with her. She drops by unannounced and comments on Sofia's parenting. When Sofia complains, Tomas says she's being dramatic.",m:["Sofia sympathetic; Tomas freezes between them","Tomas enmeshed with his mother","Tomas disowned his own adult authority","Tomas: “If I set a limit, I'll lose her”"],q:["Tomas, what happens inside you when you imagine saying no to your mother?","Who did your mother lean on when you were growing up?","What would it mean for your marriage to come first?"],s:["Bowen: detriangulation; Tomas speaks to his mother directly","Couple agrees on boundaries: call first, no marriage details","Tomas explores his parentified role after his father left"],so:"Tomas sets the boundaries kindly. His mother sulks for a month, then adjusts. Sofia feels chosen.",g:["“Leave and cleave” (Genesis 2:24) as differentiation, not rejection","Honouring his mother without being ruled by her","His mother is held by Christ, not dependent on her son"],go:"Tomas describes relief at no longer being his mother's emotional partner. The relationship with her becomes warmer.",w:"If cultural expectations of extended family differ, explore them respectfully rather than imposing one model."});
+Object.assign(DLG,{
+ "Joel and Amara":{s:[["c","She's rude to me every day and you do nothing!","Amara"],["c","She lost her mum's house, her school, everything. Give her time!","Joel"],["h","I hear two people who both feel alone. Amara, what's underneath the anger?"],["c","…That I'll always be the outsider here.","Amara"],["h","Joel, what happens in you when Amara criticises your daughter?"],["c","Panic. Like I'm failing her again.","Joel"]],g:[["h","Joel, it sounds like you're trying to be everyone's saviour."],["c","Someone has to hold it together.","Joel"],["h","What if you're held too, and don't have to fix your daughter's grief for her?"],["c","Then maybe I could stand with Amara without betraying her.","Joel"]]},
+ "Nate and Priyanka":{s:[["c","I've said sorry a hundred times. When do we move on?","Nate"],["h","Nate, Priyanka's checking is her nervous system looking for safety. It may need to ask many times."],["c","I need to know I'm not crazy for checking.","Priyanka"],["h","You're not. Nate, could you offer your phone before she asks?"],["c","…Yes. I can do that.","Nate"]],g:[["c","Our pastor said I should forgive him by now.","Priyanka"],["h","Forgiveness isn't a deadline. It can come slowly, and it can't be forced."],["c","I feel like I'm failing God by being this angry.","Priyanka"],["h","Your anger tells the truth about what happened. God isn't asking you to pretend."]]},
+ "Sofia and Tomas":{s:[["c","You tell your mother everything about us.","Sofia"],["c","She's my mum. You're overreacting.","Tomas"],["h","Tomas, who did your mum lean on after your dad left?"],["c","…Me. I was twelve.","Tomas"],["h","So saying no to her might feel like abandoning her all over again."]],g:[["c","Isn't it wrong to set limits on your parents?","Tomas"],["h","Scripture says honour them, and also that a man leaves his parents to be joined to his wife."],["c","I've never really left.","Tomas"],["h","What if your mum is held by God, and doesn't need you to be her partner?"],["c","That would free all three of us.","Tomas"]]}});
 CASES.forEach(c=>{const d=DLG[c.n];if(d){c.ds=d.s;c.dg=d.g}});
 
 const CT=["All",...new Set(CASES.flatMap(c=>c.tags))];let cf="All",copen=-1,cview="both";
@@ -1856,7 +1995,7 @@ $("#cdetail").addEventListener("click",e=>{if(e.target.id==="cclose"){copen=-1;d
 drawCases();
 
 /* ---------- journal ---------- */
-const JP=["What did I feel in my body today, and where?","Who triggered me, and what might I be projecting?","What did I learn as a child about needing people?","What am I working hard to earn that might already be given?","What does the youngest part of me need right now?","What happened after my last ceremony or breathwork, on an ordinary day?","Where did I say yes when I meant no?","Whose voice is my inner critic?","Where did I feel resentment today, and what boundary is it pointing to?","What new response did I practise today, and how did it feel?","After a struggle: what was I feeling, and what was I really longing for?","When did I feel absorbed today, and what made it possible?","What did I lose that no one else knows I'm grieving?","What helps me feel safe in my body when the past comes close?","HALT check: am I hungry, angry, lonely or tired, and what will I do about it?"];
+const JP=["What did I feel in my body today, and where?","Who triggered me, and what might I be projecting?","What did I learn as a child about needing people?","What am I working hard to earn that might already be given?","What does the youngest part of me need right now?","What happened after my last ceremony or breathwork, on an ordinary day?","Where did I say yes when I meant no?","Whose voice is my inner critic?","Where did I feel resentment today, and what boundary is it pointing to?","What new response did I practise today, and how did it feel?","After a struggle: what was I feeling, and what was I really longing for?","When did I feel absorbed today, and what made it possible?","What did I lose that no one else knows I'm grieving?","What helps me feel safe in my body when the past comes close?","HALT check: am I hungry, angry, lonely or tired, and what will I do about it?","What pattern from my family of origin showed up in my relationships this week?"];
 $("#jprompt").innerHTML=JP.map(p=>`<option>${esc(p)}</option>`).join("");
 let J=store.get("iws-journal",[]);
 function drawJ(){$("#jlist").innerHTML=J.length?J.map((e,i)=>`<div class="entry"><small>${esc(e.d)} · ${esc(e.s)}</small><p style="font-weight:700;margin:4px 0">${esc(e.p)}</p><p style="white-space:pre-wrap">${esc(e.t)}</p><button class="btn sm ghost" style="color:var(--ink);margin-top:8px" data-del="${i}">Delete</button></div>`).join(""):`<p class="muted">No entries yet. Your first one will appear here.</p>`}
@@ -2015,6 +2154,78 @@ $("#amodels").innerHTML=AM.map(a=>`<div class="tcard"><h4>${a[0]}</h4><span clas
 const AP=[["Twelve-step groups","Alcoholics Anonymous, Narcotics Anonymous, Gamblers Anonymous. Free, everywhere, built on sponsorship and community."],["Celebrate Recovery","A Christ-centred twelve-step programme run in many churches, covering any “hurt, habit or hang-up”."],["SMART Recovery","Secular, science-based mutual help using CBT and motivational tools."],["Medication","For opioids: buprenorphine, methadone, naltrexone. For alcohol: naltrexone, acamprosate and others. Medication is treatment, not a crutch."],["Therapy","Motivational interviewing, CBT, mindfulness-based relapse prevention, trauma therapy, family therapy."],["Harm reduction","Meeting people where they are: naloxone, safer use, fewer harms while ambivalent. It keeps people alive long enough to recover."]];
 $("#apaths").innerHTML=AP.map(a=>`<div class="tcard"><h4>${a[0]}</h4><p class="small">${a[1]}</p></div>`).join("");
 $("#aq").innerHTML=[["What does it give you that nothing else does?","Function"],["What do you love about it, and what worries you?","Explores ambivalence"],["What were you feeling in the hours before the last time?","Finds triggers"],["How will you know if you're heading towards a relapse?","Early warning signs"],["Who knows how you're really doing?","Breaks isolation"],["What would your life need to have in it for recovery to be worth it?","Recovery capital and meaning"],["If you slipped, who would you tell first?","Plans the lapse response"]].map(q=>`<div class="qi"><div><q>${q[0]}</q><small>${q[1]}</small></div></div>`).join("");
+
+/* ---------- family ---------- */
+let FM=store.get("iws-fmap",[]);
+const RSTY={close:["var(--ven)",""],conflict:["var(--acc)","zig"],enmeshed:["var(--gos)","double"],distant:["var(--mut)","6 8"],cutoff:["var(--dor)","cut"]};
+function drawFM(){const cx=210,cy=180,R=135;
+  let svg="";FM.forEach((m,i)=>{const a=-Math.PI/2+i*2*Math.PI/Math.max(FM.length,1),x=cx+R*Math.cos(a),y=cy+R*Math.sin(a),st=RSTY[m.r];
+    if(m.r==="conflict"){let d=`M${cx} ${cy}`;const n=10;for(let k=1;k<=n;k++){const t=k/n,px=cx+(x-cx)*t,py=cy+(y-cy)*t,off=(k%2?8:-8),nx=-(y-cy)/R,ny=(x-cx)/R;d+=` L${(px+nx*off*(k<n?1:0)).toFixed(1)} ${(py+ny*off*(k<n?1:0)).toFixed(1)}`}svg+=`<path d="${d}" fill="none" stroke="${st[0]}" stroke-width="3"/>`}
+    else if(m.r==="enmeshed"){const nx=-(y-cy)/R*4,ny=(x-cx)/R*4;svg+=`<line x1="${cx+nx}" y1="${cy+ny}" x2="${x+nx}" y2="${y+ny}" stroke="${st[0]}" stroke-width="3"/><line x1="${cx-nx}" y1="${cy-ny}" x2="${x-nx}" y2="${y-ny}" stroke="${st[0]}" stroke-width="3"/>`}
+    else if(m.r==="cutoff"){const mx=(cx+x)/2,my=(cy+y)/2,nx=-(y-cy)/R*14,ny=(x-cx)/R*14;svg+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${st[0]}" stroke-width="3"/><line x1="${mx+nx-6}" y1="${my+ny}" x2="${mx-nx-6}" y2="${my-ny}" stroke="${st[0]}" stroke-width="3"/><line x1="${mx+nx+6}" y1="${my+ny}" x2="${mx-nx+6}" y2="${my-ny}" stroke="${st[0]}" stroke-width="3"/>`}
+    else svg+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${st[0]}" stroke-width="${m.r==='close'?4:2.5}" ${st[1]?`stroke-dasharray="${st[1]}"`:""}/>`;
+    svg+=`<g style="animation:rise .4s both"><circle cx="${x}" cy="${y}" r="30" fill="var(--surf2)" stroke="${st[0]}" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">${esc(m.n)}</text></g>`});
+  $("#fmap").innerHTML=svg+`<circle cx="${cx}" cy="${cy}" r="34" fill="var(--acc)"/><text x="${cx}" y="${cy+6}" text-anchor="middle" font-weight="700" font-size="16" fill="#fff">Me</text>`;
+  $("#fmlist").innerHTML=FM.map((m,i)=>`<button class="chip" data-i="${i}" aria-label="Remove ${esc(m.n)}">${esc(m.n)} ×</button>`).join("");
+  const c=k=>FM.filter(m=>m.r===k).length;let t=[];
+  if(!FM.length)t.push("Add up to eight people to see a reading of your map.");
+  else{if(c("cutoff"))t.push(`Cut-offs (${c("cutoff")}): Bowen saw cut-off as unresolved attachment, not resolved independence. What would a safe, limited contact look like, if any?`);
+    if(c("enmeshed"))t.push(`Enmeshed bonds (${c("enmeshed")}): closeness without enough separateness. Whose feelings are you carrying?`);
+    if(c("conflict"))t.push(`Conflict (${c("conflict")}): what is the repeating dance? Who else gets pulled in when it heats up?`);
+    if(c("distant"))t.push(`Distance (${c("distant")}): is it chosen, or a protection from old hurt?`);
+    if(c("close"))t.push(`Close bonds (${c("close")}): your resources. Who could help you as you work on the harder ones?`)}
+  $("#fmread").textContent=t.join("\n\n");store.set("iws-fmap",FM)}
+$("#fmadd").addEventListener("click",()=>{const n=$("#fmname").value.trim();if(!n||FM.length>=8)return;FM.push({n,r:$("#fmrel").value});$("#fmname").value="";drawFM()});
+$("#fmname").addEventListener("keydown",e=>{if(e.key==="Enter")$("#fmadd").click()});
+$("#fmclear").addEventListener("click",()=>{FM=[];drawFM()});
+$("#fmlist").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){FM.splice(+b.dataset.i,1);drawFM()}});
+drawFM();
+const HO=[["Criticism","Attacking character: “You always… you never…”","Gentle start-up","Describe the situation and your feeling, then ask for something positive: “I feel overwhelmed with the dishes. Could you help tonight?”"],["Contempt","Superiority: sarcasm, eye-rolling, mockery. The strongest predictor of divorce.","Build a culture of appreciation","Notice and say what you value, daily: “Thank you for picking up the kids.”"],["Defensiveness","Counter-attacking or playing the victim: “It's not my fault, you…”","Take responsibility","Own even a small part: “You're right, I did forget. I'm sorry.”"],["Stonewalling","Shutting down and withdrawing, often from flooding.","Physiological self-soothing","Say you need a break, take at least 20 minutes, calm your body, then come back."]];
+$("#horse").innerHTML=HO.map(h=>`<button class="phr" aria-pressed="false"><b style="font:700 18px var(--fd);display:block">${h[0]}</b><span class="a" style="text-decoration:none;display:block;margin-top:4px">${h[1]}</span><span class="b" hidden><span class="tag" style="background:color-mix(in srgb,var(--ven) 18%,transparent);color:var(--ink)">Antidote: ${h[2]}</span><br>${h[3]}</span></button>`).join("");
+$("#horse").addEventListener("click",e=>{const b=e.target.closest(".phr");if(!b)return;const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);b.querySelector(".b").hidden=!on});
+let rp=0,rn=0;
+function drawR(){const mx=Math.max(rp,rn*5,5);$("#rpb").style.width=(rp/mx*100)+"%";$("#rnb").style.width=(rn/mx*100)+"%";
+  $("#rratio").textContent=!rp&&!rn?"Tap as positives and negatives happen.":!rn?`${rp} positive, no negatives yet.`:`Ratio ${(rp/rn).toFixed(1)} to 1. `+(rp/rn>=5?"Healthy range.":rp/rn>=1?"Below 5:1. Add appreciation, humour or a repair attempt.":"More negatives than positives. Pause and self-soothe before continuing.")}
+$("#rpos").addEventListener("click",()=>{rp++;drawR()});$("#rneg").addEventListener("click",()=>{rn++;drawR()});$("#rclr").addEventListener("click",()=>{rp=rn=0;drawR()});drawR();
+const BIDS=[["Wow, look at that bird outside.",["“Oh, beautiful! What kind is it?”","toward","Turning towards: small, warm, interested. These moments build the trust fund for harder times."],["(Keeps scrolling)","away","Turning away: missing the bid. Not cruel, but repeated over time it teaches your partner to stop reaching."],["“I'm trying to read. Can you not?”","against","Turning against: irritation or rejection. It hurts the most and shuts down future bids."]],["I had a rough day at work.",["“I'm sorry. Do you want to tell me about it?”","toward","Turning towards with curiosity. Listening without fixing is often what's wanted."],["“Mm. What's for dinner?”","away","Turning away: changing the subject leaves them alone with the feeling."],["“Your job's always rough. You should quit.”","against","Turning against: dismissive and advice-heavy. It sounds like criticism."]],["Do you think I look okay for tonight?",["“You look great. I like that colour on you.”","toward","Turning towards: reassurance and attention."],["“Sure, whatever. We're late.”","away","Turning away: the bid for reassurance goes unmet."],["“Why do you always need validation?”","against","Turning against: contempt shuts the door."]]];
+let bi=0;
+function drawBid(){const b=BIDS[bi];$("#bidtxt").textContent=b[0];$("#bidopts").innerHTML=[1,2,3].sort(()=>Math.random()-.5).map(k=>`<button class="opt" data-k="${k}">${b[k][0]}</button>`).join("");$("#bidfb").innerHTML=""}
+$("#bidopts").addEventListener("click",e=>{const o=e.target.closest(".opt");if(!o)return;const r=BIDS[bi][+o.dataset.k];$$("#bidopts .opt").forEach(x=>{const t=BIDS[bi][+x.dataset.k][1];x.classList.add(t==="toward"?"good":t==="away"?"ok":"bad")});$("#bidfb").innerHTML=`<div class="fb"><b>${r[1]==="toward"?"Turning towards.":r[1]==="away"?"Turning away.":"Turning against."}</b> ${r[2]}</div>`});
+$("#bidnext").addEventListener("click",()=>{bi=(bi+1)%BIDS.length;drawBid()});drawBid();
+let eftu=false;
+function drawEFT(){const s=eftu?["“I'm scared I don't matter to you.”","“I'm scared I'm failing you.”"]:["Pursues: criticises, demands, protests","Withdraws: shuts down, defends, leaves"];
+  $("#eft").innerHTML=`<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker></defs>
+  <g style="transform-origin:200px 150px;animation:spin 14s linear infinite"><path d="M120 70 A110 90 0 0 1 280 70" fill="none" stroke="var(--mut)" stroke-width="3" marker-end="url(#ar)"/><path d="M280 230 A110 90 0 0 1 120 230" fill="none" stroke="var(--mut)" stroke-width="3" marker-end="url(#ar)"/></g>
+  <rect x="10" y="110" width="150" height="80" rx="16" fill="color-mix(in srgb,var(${eftu?'--gos':'--acc'}) 25%,var(--bg))" stroke="var(${eftu?'--gos':'--acc'})" stroke-width="2"/><rect x="240" y="110" width="150" height="80" rx="16" fill="color-mix(in srgb,var(${eftu?'--gos':'--sec'}) 25%,var(--bg))" stroke="var(${eftu?'--gos':'--sec'})" stroke-width="2"/>
+  <foreignObject x="14" y="114" width="142" height="72"><div xmlns="http://www.w3.org/1999/xhtml" style="font:600 13.5px/1.3 var(--fb);color:var(--ink);display:grid;place-items:center;height:100%;text-align:center">${s[0]}</div></foreignObject>
+  <foreignObject x="244" y="114" width="142" height="72"><div xmlns="http://www.w3.org/1999/xhtml" style="font:600 13.5px/1.3 var(--fb);color:var(--ink);display:grid;place-items:center;height:100%;text-align:center">${s[1]}</div></foreignObject>
+  <text x="200" y="155" text-anchor="middle" font-weight="700" font-size="14" fill="var(--ink)">${eftu?"Underneath":"The cycle"}</text>`;
+  $("#eftbtn").textContent=eftu?"Back to the surface":"Look underneath"}
+$("#eftbtn").addEventListener("click",()=>{eftu=!eftu;drawEFT()});drawEFT();
+function drawHR(){const v=+$("#hr").value;$("#hrout").textContent=v>100?`${v} bpm: likely flooded. Agree a break of at least 20 minutes. Don't rehearse the argument; breathe, walk, read. Then come back.`:v>90?`${v} bpm: getting close. Slow your breathing and speak more softly.`:`${v} bpm: calm enough to listen and be heard.`}
+$("#hr").addEventListener("input",drawHR);drawHR();
+function drawTri(){const t=+$("#trit").value,gap=60+t*12,third=t>=5;
+  const ax=200-gap,bx=200+gap;
+  $("#tri").innerHTML=`<line x1="${ax}" y1="70" x2="${bx}" y2="70" stroke="var(--acc)" stroke-width="${2+t*.6}" ${t>3?'stroke-dasharray="10 6" class="dash"':''}/>
+   ${third?`<line x1="${ax}" y1="70" x2="200" y2="195" stroke="var(--gos)" stroke-width="3" style="animation:rise .4s both"/><line x1="${bx}" y1="70" x2="200" y2="195" stroke="var(--gos)" stroke-width="3" stroke-dasharray="5 6"/>`:""}
+   <circle cx="${ax}" cy="70" r="32" fill="var(--sec)"/><text x="${ax}" y="75" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">Parent</text>
+   <circle cx="${bx}" cy="70" r="32" fill="var(--sec)"/><text x="${bx}" y="75" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">Parent</text>
+   <circle cx="200" cy="${third?195:225}" r="${third?30:20}" fill="var(${third?'--gos':'--surf2'})" style="transition:all .4s"/><text x="200" y="${third?200:229}" text-anchor="middle" fill="${third?'#1d1404':'var(--mut)'}" font-weight="700" font-size="13">Child</text>`;
+  $("#trinote").textContent=t<5?"Low tension: the pair can manage it between themselves. The child stays a child.":t<8?"Rising tension: one parent confides in the child or recruits them as an ally. The child becomes a go-between.":"High tension: the child carries the marriage's anxiety, perhaps as the identified problem or the confidant. Detriangulating means the adults deal with each other directly."}
+$("#trit").addEventListener("input",drawTri);drawTri();
+function drawBnd(){const v=+$("#bndr").value,gap=14+v*13;const xs=[200-gap*1.5,200-gap*.5,200+gap*.5,200+gap*1.5];
+  $("#bnd").innerHTML=xs.map((x,i)=>`<circle cx="${x}" cy="100" r="44" fill="color-mix(in srgb,var(${['--acc','--sec','--ven','--gos'][i]}) 35%,transparent)" stroke="var(${['--acc','--sec','--ven','--gos'][i]})" stroke-width="2" ${v>=8?'stroke-dasharray="6 6"':''} style="transition:cx .3s"/>`).join("")+`<text x="20" y="192" font-size="12" fill="var(--mut)">Enmeshed</text><text x="200" y="192" text-anchor="middle" font-size="12" fill="var(--mut)">Clear</text><text x="380" y="192" text-anchor="end" font-size="12" fill="var(--mut)">Disengaged</text>`;
+  $("#bndnote").textContent=v<3?"Enmeshed: little privacy or separateness. Everyone feels everyone's feelings. Children may struggle to become themselves.":v>7?"Disengaged: lots of independence, little support or warmth. Children may feel alone with problems.":"Clear: close and warm, with room for each person's own thoughts, feelings and choices."}
+$("#bndr").addEventListener("input",drawBnd);drawBnd();
+const BW=[["Differentiation of self","The ability to hold your own thoughts and feelings while staying emotionally connected, especially under family pressure.","Can you disagree with your family and still stay warm?"],["Triangles","The smallest stable relationship unit. Two-person tension gets routed through a third.","Who gets pulled in when you and your partner fight?"],["Emotional cut-off","Managing unresolved family attachment by distance or silence. It tends to resurface in new relationships.","What did you take with you when you cut off?"],["Multigenerational transmission","Patterns of anxiety, roles and coping pass down the generations.","What pattern in your grandparents shows up in you?"],["Family projection process","Parents project their anxiety onto a child, who then carries it.","Which child carried the family's worry?"],["Sibling position","Birth order shapes roles and expectations, building on Walter Toman's work.","What did being the eldest, middle or youngest ask of you?"]];
+$("#bowen").innerHTML=BW.map(b=>`<div class="tcard"><h4>${b[0]}</h4><p class="small">${b[1]}</p><q>${b[2]}</q></div>`).join("");
+const RO=[["Hero","--ven","High-achieving, responsible, makes the family look good.","Perfectionism, burnout, never resting. Often parentified."],["Scapegoat","--acc","Acts out and draws attention away from the real problem.","Carries the family's shame; may be the most honest about the pain."],["Lost child","--dor","Quiet, invisible, no trouble to anyone.","Loneliness; struggles to know or voice their needs."],["Mascot","--gos","Uses humour to ease tension.","Hides real feelings; difficulty being taken seriously."],["Enabler","--sec","Often a parent or partner who smooths things over and protects the addicted or troubled person.","Exhaustion and loss of self; the problem continues."]];
+$("#roles").innerHTML=RO.map(r=>`<div class="tcard" style="border-top:4px solid var(${r[1]})"><h4>${r[0]}</h4><p class="small">${r[2]}</p><p class="do"><b>The cost:</b> ${r[3]}</p></div>`).join("");
+const IM=[["Mirror","The listener repeats back what they heard without adding anything.","“Let me see if I got it. You said you felt alone when I worked late again. Did I get it? Is there more?”"],["Validate","The listener says how it makes sense from the speaker's point of view. Agreement isn't needed.","“That makes sense, because you'd been looking forward to dinner all week.”"],["Empathise","The listener imagines and names the feeling.","“I imagine you might be feeling hurt, and maybe unimportant. Is that it?”"],["Swap","The listener now becomes the speaker. Same steps.","“Thank you. Can I share what was happening for me?”"]];
+let imi=0;
+function drawIM(){$("#imago").innerHTML=IM.map((m,i)=>`<button role="tab" aria-selected="${i===imi}" data-i="${i}">${m[0]}</button>`).join("");$("#imagoout").textContent=IM[imi][1]+"\n\n"+IM[imi][2]}
+$("#imago").addEventListener("click",e=>{const b=e.target.closest("button");if(b){imi=+b.dataset.i;drawIM()}});drawIM();
+$("#fq").innerHTML=[["What's the dance you two get into, step by step?","Maps the cycle"],["What happens inside you just before you pursue, or pull away?","Finds the softer emotion"],["When you were growing up, how did your parents handle conflict?","Multigenerational patterns"],["Who in the family gets pulled in when things heat up?","Finds triangles"],["What role did you play in your family? Do you still play it?","Family roles"],["What do you most need your partner to know about you right now?","Accessibility"],["How do you repair after a fight?","Repair attempts"],["Is there anyone in this family you're afraid of?","Safety screen, asked individually"]].map(q=>`<div class="qi"><div><q>${q[0]}</q><small>${q[1]}</small></div></div>`).join("");
 
 /* ---------- brain ---------- */
 const N0={o:9,n:1,reps:0,slips:0};let NW=store.get("iws-neuro",{...N0});
