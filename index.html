@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inner Work Studio</title>
+<meta name="claude:search" content="An interactive guide to inner work, shadow work and inner healing, for doing the work yourself and for counsellors and coaches learning to ask better questions. It includes a nervous-system check-in, breath pacer, somatic body map, shadow projection worksheet, attachment map, compassionate inquiry walkthrough, a question lab with practice scenarios, and many composite case studies. Each case contrasts a secular coaching approach with a Relational Gospel approach. Deep green and coral, animated diagrams, like a learning app or workbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1616);--surf:light-dark(#f3f6f5,#132121);--surf2:light-dark(#e6eeec,#1a2b2b);
+--ink:light-dark(#122423,#e6efed);--mut:light-dark(#4d6362,#9db3b0);--line:light-dark(#d3dfdc,#28403f);
+--deep:light-dark(#0f3b3a,#0a2928);--deepink:#eaf4f1;--deepmut:#a9c9c3;
+--acc:light-dark(#d9532f,#ff8a68);--accsoft:light-dark(#fde7df,#3a1f17);
+--sec:light-dark(#2f63c9,#86aefc);--secsoft:light-dark(#e4ecfc,#18264a);
+--gos:light-dark(#a8740c,#f0c063);--gossoft:light-dark(#fbf0d8,#352a12);
+--ven:light-dark(#1f8a6e,#5fd3ad);--sym:light-dark(#d9762b,#ffad6b);--dor:light-dark(#5a6c8c,#9fb2d6);
+--shadow:0 1px 2px rgb(0 0 0/.06),0 10px 30px rgb(0 0 0/.08);
+--fd:"Sora",system-ui,sans-serif;--fb:"Source Sans 3",system-ui,sans-serif;--r:16px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--fb);overflow-x:clip}
+h1,h2,h3,h4{font-family:var(--fd);line-height:1.1;margin:0;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,54px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:20px}h4{font-size:17px}
+p{margin:0}a{color:var(--acc)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:8px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,3vw)}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+[hidden]{display:none!important}
+
+/* top */
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;padding-block:8px}
+.brand{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);font:700 18px var(--fd);flex:none}
+.brand svg{width:34px;height:34px}
+nav.scroll{display:flex;gap:4px;scrollbar-width:none;flex:1}
+nav.scroll::-webkit-scrollbar{display:none}
+nav a{white-space:nowrap;text-decoration:none;color:var(--mut);font-weight:600;font-size:15px;padding:9px 12px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+nav a:hover{color:var(--ink);background:var(--surf)}
+nav a[aria-current=page]{color:var(--bg);background:var(--deep)}
+:root:not([data-theme=light]) nav a[aria-current=page]{color:var(--deepink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) nav a[aria-current=page]{background:var(--acc);color:#1a0a05}}
+:root[data-theme=dark] nav a[aria-current=page]{background:var(--acc);color:#1a0a05}
+@media(max-width:700px){.brand span{display:none}}
+
+/* bands */
+.band{background:var(--deep);color:var(--deepink)}
+.band p{color:var(--deepmut)}
+.band h1 em,.band h2 em{font-style:normal;color:#ffb39c}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center;padding-block:40px 36px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);gap:12px}}
+.hero p.lead{font-size:19px;max-width:52ch;margin-top:16px}
+.hero .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.heroart svg{width:100%;height:auto;display:block;max-height:520px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:999px;border:2px solid var(--acc);background:var(--acc);color:#fff;font-weight:700;text-decoration:none;font-size:16px}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.btn.sm{min-height:40px;padding:6px 14px;font-size:15px}
+.btn:hover{filter:brightness(1.07)}
+.btn.sec{background:var(--sec);border-color:var(--sec)}.btn.gos{background:var(--gos);border-color:var(--gos);color:#1d1404}
+
+.view{padding-bottom:40px;animation:rise .45s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.vhead{padding-block:34px 28px}
+.vhead p{font-size:18.5px;max-width:66ch;margin-top:12px}
+.sec{margin-top:40px}
+.sec>h2{margin-bottom:6px}
+.sec>p.sub{color:var(--mut);max-width:68ch;margin-bottom:18px}
+.panel{background:var(--surf);border:1px solid var(--line);border-radius:var(--r);padding:20px;min-width:0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}
+.tile{display:grid;gap:8px;align-content:start;padding:18px;border-radius:var(--r);background:var(--surf);border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:transform .2s,box-shadow .2s,border-color .2s}
+.tile:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--acc)}
+.tile svg{width:48px;height:48px}
+.tile b{font:700 18px var(--fd)}
+.tile span{color:var(--mut);font-size:15.5px}
+.muted{color:var(--mut)}
+.small{font-size:14.5px}
+ul.clean{margin:0;padding-left:20px}ul.clean li{margin:5px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 13px;min-height:38px;font-size:15px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--surf2);color:var(--mut)}
+.tag.s{background:var(--secsoft);color:var(--sec)}.tag.g{background:var(--gossoft);color:var(--gos)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:999px;background:var(--surf2)}
+.seg button{border:0;background:none;border-radius:999px;padding:7px 16px;min-height:40px;font-weight:700;color:var(--mut);font-size:15px}
+.seg button[aria-selected=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 4px rgb(0 0 0/.14)}
+input[type=text],textarea,select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:46px}
+textarea{min-height:110px;resize:vertical}
+label.f{display:grid;gap:6px;font-weight:700;font-size:15px}
+input[type=range]{width:100%;accent-color:var(--acc);min-height:32px}
+.out{background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:14px 16px;white-space:pre-wrap}
+.note{font-size:14px;color:var(--mut)}
+
+/* path */
+.path{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;position:relative;margin-top:10px}
+@media(max-width:860px){.path{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.step{position:relative;padding:16px 14px;border-left:3px solid var(--line);cursor:pointer;background:none;border-top:0;border-right:0;border-bottom:0;text-align:left;display:grid;gap:4px;transition:background .2s}
+.step b{font:700 17px var(--fd)}
+.step small{color:var(--mut);font-size:14.5px}
+.step i{font-style:normal;font:700 13px var(--fd);color:var(--acc)}
+.step.on{background:var(--accsoft);border-left-color:var(--acc)}
+.step.run{border-left-color:var(--acc)}
+.stepinfo{margin-top:14px}
+
+/* ladder */
+.ladder{display:grid;gap:8px;position:relative}
+.rung{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center;padding:14px 16px;border-radius:14px;border:2px solid transparent;background:color-mix(in srgb,var(--c) 14%,var(--bg));text-align:left;width:100%}
+.rung .orb{width:46px;height:46px;border-radius:50%;background:var(--c);position:relative}
+.rung[aria-pressed=true]{border-color:var(--c)}
+.rung[aria-pressed=true] .orb::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--c);animation:ping 1.6s ease-out infinite}
+@keyframes ping{from{transform:scale(.8);opacity:1}to{transform:scale(1.5);opacity:0}}
+.rung b{font:700 18px var(--fd)}.rung small{display:block;color:var(--mut);font-size:14.5px}
+.wot{position:relative;height:200px;border-radius:14px;overflow:hidden;background:linear-gradient(var(--sym) 0 0) top/100% var(--hy,25%) no-repeat,linear-gradient(var(--dor) 0 0) bottom/100% var(--ly,25%) no-repeat,color-mix(in srgb,var(--ven) 22%,var(--bg));transition:background-size .4s}
+.wot svg{position:absolute;inset:0;width:100%;height:100%}
+.wot .lab{position:absolute;left:12px;font-weight:700;font-size:14px;color:#fff;text-shadow:0 1px 2px rgb(0 0 0/.4)}
+.breath{display:grid;place-items:center;gap:14px;padding:10px}
+.bcirc{width:min(220px,60vw);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,color-mix(in srgb,var(--ven) 60%,transparent),color-mix(in srgb,var(--ven) 15%,transparent));transform:scale(.6);transition:transform 4s ease-in-out;font:700 20px var(--fd);color:var(--ink)}
+
+/* body map */
+.bodymap{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:700px){.bodymap{grid-template-columns:minmax(0,1fr)}}
+.bodymap svg{width:100%;max-width:260px;margin:auto;display:block}
+.bz{fill:color-mix(in srgb,var(--ven) 18%,transparent);stroke:var(--line);stroke-width:2;cursor:pointer;transition:fill .25s}
+.bz:hover{fill:color-mix(in srgb,var(--acc) 30%,transparent)}
+.bz.on{fill:color-mix(in srgb,var(--acc) 55%,transparent);stroke:var(--acc)}
+.sibam{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+@media(max-width:700px){.sibam{grid-template-columns:minmax(0,1fr)}}
+.sibam button{border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:14px;text-align:left;display:grid;gap:4px}
+.sibam button b{font:700 26px var(--fd);color:var(--acc)}
+.sibam button[aria-pressed=true]{background:var(--accsoft);border-color:var(--acc)}
+
+/* iceberg */
+.ice{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center}
+@media(max-width:760px){.ice{grid-template-columns:minmax(0,1fr)}}
+.ice svg{width:100%;height:auto;display:block}
+.layer{cursor:pointer;transition:opacity .2s}
+.layer:hover,.layer.on{opacity:1!important}
+.layer.on path,.layer.on polygon{stroke:var(--acc);stroke-width:3}
+
+/* attachment */
+.att{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:4px;aspect-ratio:1;max-width:460px;width:100%;margin:auto;border-radius:18px;overflow:hidden}
+.att div{padding:14px;display:grid;align-content:start;gap:2px;background:var(--surf2);transition:background .3s}
+.att div b{font:700 16px var(--fd)}.att div span{font-size:14px;color:var(--mut)}
+.att div.on{background:var(--accsoft)}
+.att .me{position:absolute;width:26px;height:26px;border-radius:50%;background:var(--acc);border:4px solid var(--bg);transform:translate(-50%,-50%);transition:left .3s,top .3s;box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 30%,transparent);padding:0}
+.axis{font-size:13px;color:var(--mut);font-weight:700}
+
+/* stepper */
+.stepper{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:18px}
+@media(max-width:760px){.stepper{grid-template-columns:minmax(0,1fr)}}
+.slist{display:grid;gap:4px;counter-reset:s;align-content:start}
+.slist button{counter-increment:s;display:flex;gap:10px;align-items:center;border:0;background:none;text-align:left;padding:9px 10px;border-radius:12px;font-weight:600;min-height:44px}
+.slist button::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--surf2);font:700 13px var(--fd)}
+.slist button[aria-selected=true]{background:var(--surf)}
+.slist button[aria-selected=true]::before{background:var(--acc);color:#fff}
+.slist button.done::before{background:var(--ven);color:#fff}
+.talk{display:grid;gap:10px;margin-top:12px}
+.bub{padding:12px 16px;border-radius:16px;max-width:86%;animation:rise .4s ease both}
+.bub.c{background:var(--surf2);justify-self:start;border-bottom-left-radius:4px}
+.bub.h{background:var(--accsoft);justify-self:end;border-bottom-right-radius:4px}
+.bub.h.s{background:var(--secsoft)}.bub.h.g{background:var(--gossoft)}
+.bub small{display:block;font-weight:700;font-size:13px;color:var(--mut)}
+
+/* qlab */
+.qlist{display:grid;gap:8px}
+.qi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--surf);border:1px solid var(--line)}
+.qi q{font-weight:600;quotes:"“" "”"}
+.qi small{display:block;color:var(--mut);font-size:14px;margin-top:2px}
+.opt{display:block;width:100%;text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 14px;margin-top:8px;font-weight:600}
+.opt.good{border-color:var(--ven);background:color-mix(in srgb,var(--ven) 12%,var(--bg))}
+.opt.bad{border-color:var(--acc);background:var(--accsoft)}
+.opt.ok{border-color:var(--sym)}
+.fb{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--surf2);animation:rise .3s both}
+.emp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.emp{grid-template-columns:minmax(0,1fr)}}
+.emp>div{padding:16px;border-radius:14px;background:var(--surf);border-top:4px solid var(--c)}
+
+/* states */
+.meter{height:14px;border-radius:7px;background:var(--surf2);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--acc);border-radius:7px;transition:width .4s}
+.checks label{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+.checks input{width:20px;height:20px;margin-top:3px;accent-color:var(--acc);flex:none}
+details.acc{border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+details.acc+details.acc{margin-top:8px}
+details.acc summary{cursor:pointer;padding:13px 16px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px;min-height:46px}
+details.acc summary::after{content:"+";font:700 18px var(--fd);color:var(--mut)}
+details.acc[open] summary::after{content:"–"}
+details.acc>div{padding:0 16px 14px}
+
+/* lenses */
+.lens{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,170px) minmax(0,1fr);gap:0;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+.lens>div{padding:13px 16px;border-bottom:1px solid var(--line)}
+.lens .ls{background:color-mix(in srgb,var(--sec) 8%,var(--bg))}
+.lens .lg{background:color-mix(in srgb,var(--gos) 9%,var(--bg))}
+.lens .ld{background:var(--surf2);font:700 14.5px var(--fd);display:grid;place-items:center;text-align:center}
+.lens .hd{font:700 18px var(--fd)}
+.lens .ls.hd{color:var(--sec)}.lens .lg.hd{color:var(--gos)}
+@media(max-width:700px){.lens{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lens .ld{grid-column:1/-1}}
+.dim{opacity:.35;transition:opacity .3s}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:stretch}
+@media(max-width:860px){.flow{grid-template-columns:minmax(0,1fr)}}
+.flow div{position:relative;padding:12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:15px;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.flow div.in{opacity:1;transform:none}
+.flow div b{display:block;font:700 15px var(--fd)}
+.flowrow h4{margin:14px 0 8px}
+
+/* cases */
+.clist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.case{display:grid;gap:8px;align-content:start;text-align:left;padding:16px;border-radius:var(--r);background:var(--surf);border:1px solid var(--line);transition:transform .2s,border-color .2s}
+.case:hover{transform:translateY(-3px);border-color:var(--acc)}
+.case b{font:700 18px var(--fd)}
+.case .av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 17px var(--fd);color:#fff;background:var(--c)}
+.case .top{display:flex;gap:10px;align-items:center}
+.cdet{margin-top:16px;padding:22px;border-radius:var(--r);border:2px solid var(--acc);background:var(--bg);animation:rise .35s both}
+.map4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:760px){.map4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.map4 div{padding:12px;border-radius:12px;background:var(--surf)}
+.map4 small{display:block;font-weight:700;color:var(--mut);font-size:13px}
+.res{display:grid;gap:6px}
+.res div{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.bar{height:12px;border-radius:6px;background:var(--surf2);overflow:hidden}.bar i{display:block;height:100%;border-radius:6px;transition:width .6s}
+.col-s{border-top:4px solid var(--sec)}.col-g{border-top:4px solid var(--gos)}
+
+/* journal */
+.entries{display:grid;gap:10px;margin-top:14px}
+.entry{padding:14px;border-radius:14px;background:var(--surf);border:1px solid var(--line)}
+.entry small{color:var(--mut);font-weight:700}
+.crisis{border-radius:14px;padding:14px 16px;background:var(--accsoft);border:1px solid color-mix(in srgb,var(--acc) 40%,transparent)}
+footer.band{margin-top:50px;padding-block:30px}
+footer .grid2 p{font-size:15px}
+
+/* svg anims */
+.wave{animation:drift 7s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(-30px)}}
+.breathe{transform-origin:center;transform-box:fill-box;animation:br 8s ease-in-out infinite}
+@keyframes br{0%,100%{transform:scale(.85);opacity:.35}45%{transform:scale(1.15);opacity:.9}}
+.wobble{animation:wob 6s ease-in-out infinite;transform-origin:260px 260px}
+@keyframes wob{0%,100%{transform:scaleY(-1) skewX(0)}50%{transform:scaleY(-1) skewX(3deg)}}
+.rise{animation:up 6s linear infinite}
+@keyframes up{from{transform:translateY(0);opacity:0}20%{opacity:1}to{transform:translateY(-120px);opacity:0}}
+.pend{transform-origin:200px 20px;animation:swing var(--sp,3s) ease-in-out infinite alternate}
+@keyframes swing{from{transform:rotate(calc(var(--amp,30deg)*-1))}to{transform:rotate(var(--amp,30deg))}}
+.dash{stroke-dasharray:6 8;animation:dashm 1.2s linear infinite}
+@keyframes dashm{to{stroke-dashoffset:-28}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.flow div{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#home" aria-label="Inner Work Studio home">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="14" r="9" fill="var(--acc)"/><path d="M4 24h32" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/><circle cx="20" cy="34" r="9" fill="var(--ink)" opacity=".28"/></svg>
+    <span>Inner Work Studio</span>
+  </a>
+  <nav class="scroll" id="nav" aria-label="Sections"></nav>
+</div></header>
+
+<main id="app">
+
+<!-- HOME -->
+<section class="view" id="v-home" data-title="Start">
+  <div class="band"><div class="wrap hero">
+    <div>
+      <h1>Meet what you hide, <em>gently</em>, and help others do the same.</h1>
+      <p class="lead">A studio for inner work, shadow work and inner healing. Learn how the nervous system, the body, attachment and the shadow shape us, practise asking the questions that open people up, and compare a secular coaching lens with a Relational Gospel lens across real-to-life case studies.</p>
+      <div class="btns">
+        <a class="btn" href="#nervous">Start with myself</a>
+        <a class="btn ghost" href="#questions">Learn to guide others</a>
+      </div>
+    </div>
+    <div class="heroart" aria-label="Illustration of a seated person breathing above a waterline, with their darker shadow reflected below">
+      <svg viewBox="0 0 520 470" role="img">
+        <defs>
+          <linearGradient id="wat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b5c58"/><stop offset="1" stop-color="#06201f"/></linearGradient>
+          <radialGradient id="glow"><stop offset="0" stop-color="#ffb39c" stop-opacity=".9"/><stop offset="1" stop-color="#ffb39c" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect x="0" y="262" width="520" height="208" fill="url(#wat)" rx="18"/>
+        <g class="wave"><path d="M-20 262 Q 30 250 80 262 T 180 262 T 280 262 T 380 262 T 480 262 T 580 262" fill="none" stroke="#8fd3c6" stroke-width="3" opacity=".7"/></g>
+        <circle cx="260" cy="160" r="95" fill="url(#glow)" class="breathe"/>
+        <circle cx="260" cy="160" r="62" fill="none" stroke="#ffb39c" stroke-width="2" class="breathe" style="animation-delay:-2s"/>
+        <!-- figure -->
+        <g fill="#eaf4f1">
+          <circle cx="260" cy="88" r="24"/>
+          <path d="M260 116 C236 116 222 128 220 150 C218 172 214 192 206 206 L314 206 C306 192 302 172 300 150 C298 128 284 116 260 116Z"/>
+          <path d="M182 240 C186 214 212 204 240 206 L280 206 C308 204 334 214 338 240 C312 252 284 250 260 244 C236 250 208 252 182 240Z"/>
+        </g>
+        <circle cx="260" cy="156" r="7" fill="#ff8a68" class="breathe"/>
+        <!-- shadow reflection -->
+        <g class="wobble" opacity=".55" fill="#021312">
+          <circle cx="260" cy="88" r="24"/>
+          <path d="M260 116 C236 116 222 128 220 150 C218 172 214 192 206 206 L314 206 C306 192 302 172 300 150 C298 128 284 116 260 116Z"/>
+          <path d="M182 240 C186 214 212 204 240 206 L280 206 C308 204 334 214 338 240 C312 252 284 250 260 244 C236 250 208 252 182 240Z"/>
+        </g>
+        <g fill="#ffb39c"><circle class="rise" cx="120" cy="420" r="3"/><circle class="rise" cx="400" cy="430" r="4" style="animation-delay:-2s"/><circle class="rise" cx="330" cy="440" r="2.5" style="animation-delay:-4s"/><circle class="rise" cx="180" cy="445" r="3" style="animation-delay:-3s"/></g>
+        <g font-family="Source Sans 3,sans-serif" font-size="15" font-weight="700">
+          <text x="18" y="40" fill="#eaf4f1">What I show: the persona</text>
+          <path d="M120 48 Q170 70 222 90" fill="none" stroke="#a9c9c3" stroke-width="1.5" class="dash"/>
+          <text x="352" y="150" fill="#ffb39c">Breath and heart:</text><text x="352" y="168" fill="#ffb39c">the body keeps time</text>
+          <text x="18" y="456" fill="#a9c9c3">What I hide: the shadow, held below the surface</text>
+          <text x="368" y="404" fill="#ffb39c">Glimmers rising</text>
+        </g>
+      </svg>
+    </div>
+  </div></div>
+
+  <div class="wrap">
+    <div class="sec">
+      <h2>How inner work moves</h2>
+      <p class="sub">Most healing modalities, secular or faith-based, pass through these six movements. Tap one to see what happens and which tool in the studio helps.</p>
+      <div class="path" id="path"></div>
+      <div class="panel stepinfo" id="pathinfo" aria-live="polite"></div>
+    </div>
+
+    <div class="sec">
+      <h2>The studio</h2>
+      <p class="sub">Each room has a short explainer, an animated diagram and something to do.</p>
+      <div class="tiles" id="tiles"></div>
+    </div>
+
+    <div class="sec grid2">
+      <div class="panel" style="border-top:4px solid var(--sec)">
+        <span class="tag s">Secular lens</span>
+        <h3 style="margin:10px 0 6px">Healing through regulation, insight and self-compassion</h3>
+        <p class="muted">The person is the agent of change. The helper offers safety and curiosity so the client can reconnect with their body, update old beliefs and choose authentically.</p>
+      </div>
+      <div class="panel" style="border-top:4px solid var(--gos)">
+        <span class="tag g">Relational Gospel lens</span>
+        <h3 style="margin:10px 0 6px">Healing through union and received love</h3>
+        <p class="muted">Christ is already in the person, underneath even the darkest places. The helper comes alongside, never above, and helps the person agree to be loved where they hurt.</p>
+      </div>
+    </div>
+    <p style="margin-top:14px"><a class="btn sm" href="#lenses">Compare the two lenses</a> <a class="btn sm ghost" href="#cases" style="color:var(--ink)">Read the case studies</a></p>
+  </div>
+</section>
+
+<!-- NERVOUS SYSTEM -->
+<section class="view" id="v-nervous" data-title="Nervous system" hidden>
+  <div class="band"><div class="wrap vhead">
+    <h1>Polyvagal theory: <em>safety comes first</em></h1>
+    <p>Stephen Porges proposed that the autonomic nervous system scans for safety and danger below awareness, a process he calls neuroception. Deb Dana turned this into a practical ladder. No insight lands while the body is in survival mode, so every session starts here.</p>
+  </div></div>
+  <div class="wrap">
+    <div class="sec grid2">
+      <div>
+        <h2>Where am I right now?</h2>
+        <p class="sub">Tap the state that fits. The ladder shows what tends to help from there.</p>
+        <div class="ladder" id="ladder"></div>
+      </div>
+      <div class="panel" id="ladderinfo" aria-live="polite"></div>
+    </div>
+
+    <div class="sec grid2">
+      <div class="panel">
+        <h3>Window of tolerance</h3>
+        <p class="muted small" style="margin:6px 0 12px">Dan Siegel's term for the zone where we can feel and think at once. Stress and trauma narrow it; safe relationships widen it. Move the slider.</p>
+        <div class="wot" id="wot" style="--hy:25%;--ly:25%">
+          <span class="lab" style="top:8px">Hyperarousal: panic, rage, racing</span>
+          <span class="lab" style="top:46%;color:var(--ink);text-shadow:none">Window: present, curious, connected</span>
+          <span class="lab" style="bottom:8px">Hypoarousal: numb, foggy, collapsed</span>
+          <svg viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><path id="wotline" d="" fill="none" stroke="var(--ink)" stroke-width="2.5"/></svg>
+        </div>
+        <label class="f" style="margin-top:12px">Width of window <input type="range" id="wotr" min="10" max="90" value="50"></label>
+        <p class="note" id="wotnote"></p>
+      </div>
+      <div class="panel">
+        <h3>Breath pacer</h3>
+        <p class="muted small" style="margin:6px 0 4px">A longer out-breath than in-breath tends to recruit the calming branch of the vagus nerve. Four in, six out, for two minutes.</p>
+        <div class="breath"><div class="bcirc" id="bcirc">Ready</div><button class="btn sm" id="bbtn">Start breathing</button><span class="note" id="bcount"></span></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>For the helper</h2>
+      <div class="grid3">
+        <div class="panel"><h4>Co-regulation</h4><p class="muted small" style="margin-top:6px">Your own ventral state is the first intervention. Slow voice, soft eyes, unhurried pace. Clients borrow your nervous system before they can build their own.</p></div>
+        <div class="panel"><h4>Track, don't push</h4><p class="muted small" style="margin-top:6px">Watch breath, skin colour, eye contact and posture. If the client goes flat or flooded, stop the story and return to the room: “What do you notice right now?”</p></div>
+        <div class="panel"><h4>Glimmers</h4><p class="muted small" style="margin-top:6px">Small moments of safety: warm light, a pet, a kind voice. Help clients collect them as deliberately as they notice triggers.</p></div>
+      </div>
+      <p class="note" style="margin-top:12px">A note on evidence: polyvagal theory is a useful clinical map, but parts of its neuroanatomy are debated by researchers. Treat it as a language for experience, not settled physiology.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SOMATIC -->
+<section class="view" id="v-somatic" data-title="Somatic" hidden>
+  <div class="band"><div class="wrap vhead">
+    <h1>Somatic Experiencing: <em>the body completes</em> what the mind can't</h1>
+    <p>Dr Peter Levine noticed that wild animals shake off threat after it passes, while humans often stay frozen. Somatic Experiencing helps the body finish interrupted survival responses slowly, in small doses, with a resource close at hand.</p>
+  </div></div>
+  <div class="wrap">
+    <div class="sec grid2">
+      <div>
+        <h2>Pendulation and titration</h2>
+        <p class="sub">Swing between a resource (a place of ease) and a small piece of activation, then back. Titration means taking only a drop of the difficult material at a time.</p>
+        <div class="panel">
+          <svg viewBox="0 0 400 250" style="width:100%;height:auto" aria-label="Pendulum swinging between resource and activation">
+            <rect x="10" y="160" width="150" height="80" rx="14" fill="color-mix(in srgb,var(--ven) 25%,transparent)"/>
+            <rect id="actzone" x="240" y="160" width="150" height="80" rx="14" fill="color-mix(in srgb,var(--sym) 30%,transparent)"/>
+            <text x="85" y="205" text-anchor="middle" font-weight="700" fill="var(--ink)" font-size="15">Resource</text>
+            <text x="315" y="205" text-anchor="middle" font-weight="700" fill="var(--ink)" font-size="15">Activation</text>
+            <line x1="120" y1="20" x2="280" y2="20" stroke="var(--mut)" stroke-width="3"/>
+            <g class="pend" id="pend"><line x1="200" y1="20" x2="200" y2="170" stroke="var(--ink)" stroke-width="2"/><circle cx="200" cy="180" r="18" fill="var(--acc)"/></g>
+            <g id="drops"></g>
+          </svg>
+          <label class="f">Intensity of the material <input type="range" id="intr" min="1" max="10" value="4"></label>
+          <p class="note" id="intnote" aria-live="polite"></p>
+          <button class="btn sm" id="dropbtn" style="margin-top:8px">Take one drop</button>
+        </div>
+      </div>
+      <div>
+        <h2>Map the body</h2>
+        <p class="sub">Tap where something is happening. Naming sensation in plain words is the first somatic skill.</p>
+        <div class="bodymap panel">
+          <svg viewBox="0 0 200 420" id="body" aria-label="Body outline with selectable regions">
+            <ellipse class="bz" data-z="head" cx="100" cy="42" rx="30" ry="34"/>
+            <rect class="bz" data-z="throat" x="86" y="78" width="28" height="22" rx="8"/>
+            <path class="bz" data-z="chest" d="M56 104 Q100 94 144 104 L148 170 Q100 180 52 170Z"/>
+            <path class="bz" data-z="belly" d="M54 176 Q100 186 146 176 L140 240 Q100 252 60 240Z"/>
+            <path class="bz" data-z="arms" d="M50 106 L26 220 L40 226 L62 140Z M150 106 L174 220 L160 226 L138 140Z"/>
+            <ellipse class="bz" data-z="hands" cx="30" cy="238" rx="14" ry="16"/><ellipse class="bz" data-z="hands" cx="170" cy="238" rx="14" ry="16"/>
+            <path class="bz" data-z="legs" d="M62 248 Q100 258 138 248 L132 400 L108 400 L100 290 L92 400 L68 400Z"/>
+          </svg>
+          <div id="bodyinfo" aria-live="polite"><p class="muted">Choose a region.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>SIBAM: five channels of experience</h2>
+      <p class="sub">Levine's model of how an experience is stored. Trauma often splits these apart: a meaning without a feeling, or a sensation without an image. Healing reconnects them.</p>
+      <div class="sibam" id="sibam"></div>
+      <div class="panel" id="sibaminfo" style="margin-top:12px" aria-live="polite"></div>
+    </div>
+
+    <div class="sec grid3">
+      <div class="panel"><h4>Discharge</h4><p class="muted small" style="margin-top:6px">Trembling, heat, tears, yawning or a deep sigh can signal the nervous system releasing held energy. Let it happen without amplifying it.</p></div>
+      <div class="panel"><h4>The “voo” sound</h4><p class="muted small" style="margin-top:6px">A long, low “voooo” on the out-breath, felt in the belly. Levine uses it to steady the gut and signal safety.</p></div>
+      <div class="panel"><h4>Completing the response</h4><p class="muted small" style="margin-top:6px">Slowly re-enacting the push, turn or run that couldn't happen at the time of threat, in tiny movements, often ends a freeze.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SHADOW -->
+<section class="view" id="v-shadow" data-title="Shadow work" hidden>
+  <div class="band"><div class="wrap vhead">
+    <h1>Shadow work: <em>what we disown</em> runs us</h1>
+    <p>Carl Jung called the shadow the parts of ourselves we learned were unacceptable and pushed out of sight. They don't disappear. They leak out as projection, over-reaction and self-sabotage. The shadow also holds disowned gifts: the golden shadow.</p>
+  </div></div>
+  <div class="wrap">
+    <div class="sec ice">
+      <svg viewBox="0 0 420 380" id="ice" aria-label="Iceberg with four layers: persona, shadow, golden shadow, core wound">
+        <rect x="0" y="0" width="420" height="380" rx="18" fill="var(--surf)"/>
+        <rect x="0" y="110" width="420" height="270" fill="color-mix(in srgb,var(--sec) 18%,transparent)"/>
+        <g class="wave"><path d="M-20 110 Q 20 100 60 110 T 140 110 T 220 110 T 300 110 T 380 110 T 460 110" fill="none" stroke="var(--sec)" stroke-width="3"/></g>
+        <g class="layer" data-l="0" opacity=".85"><polygon points="210,22 262,110 158,110" fill="#f4f8f7" stroke="var(--line)" stroke-width="2"/></g>
+        <g class="layer" data-l="1" opacity=".75"><polygon points="158,112 262,112 310,200 110,200" fill="#7d93a8" stroke="var(--line)" stroke-width="2"/></g>
+        <g class="layer" data-l="2" opacity=".75"><polygon points="110,202 310,202 336,270 84,270" fill="#d9b25a" stroke="var(--line)" stroke-width="2"/></g>
+        <g class="layer" data-l="3" opacity=".75"><polygon points="84,272 336,272 300,350 120,350" fill="#3a4a5c" stroke="var(--line)" stroke-width="2"/></g>
+        <g font-weight="700" font-size="14" fill="var(--ink)" style="pointer-events:none">
+          <text x="210" y="90" text-anchor="middle">Persona</text>
+          <text x="210" y="162" text-anchor="middle" fill="#fff">Shadow</text>
+          <text x="210" y="242" text-anchor="middle" fill="#2a1d04">Golden shadow</text>
+          <text x="210" y="318" text-anchor="middle" fill="#fff">Core wound</text>
+        </g>
+      </svg>
+      <div class="panel" id="iceinfo" aria-live="polite"></div>
+    </div>
+
+    <div class="sec grid2">
+      <div class="panel">
+        <h2 style="font-size:26px">Projection finder</h2>
+        <p class="muted small" style="margin:6px 0 14px">What bothers us most in others often points to what we've disowned. Fill this in about someone who triggers you.</p>
+        <div style="display:grid;gap:12px">
+          <label class="f">Who triggers you? <input type="text" id="pj1" placeholder="My colleague, Jordan"></label>
+          <label class="f">What trait bothers you most? <input type="text" id="pj2" placeholder="arrogant and loud"></label>
+          <label class="f">How strong is the charge? <input type="range" id="pj3" min="1" max="10" value="7"></label>
+          <div class="seg" role="tablist" id="pjlens"><button role="tab" aria-selected="true" data-v="s">Secular lens</button><button role="tab" aria-selected="false" data-v="g">Relational Gospel lens</button></div>
+          <button class="btn sm" id="pjgo">Reflect</button>
+        </div>
+      </div>
+      <div class="panel"><h3>Your reflection</h3><div class="out" id="pjout" style="margin-top:10px">Fill in the form to see your reflection questions.</div><button class="btn sm ghost" id="pjcopy" style="margin-top:10px;color:var(--ink)">Copy</button></div>
+    </div>
+
+    <div class="sec">
+      <h2>The 3-2-1 shadow process</h2>
+      <p class="sub">A practice from Ken Wilber's Integral Life Practice: move the disowned quality from “it” to “you” to “I”.</p>
+      <div class="grid3">
+        <div class="panel"><span class="tag">3 · Face it</span><p style="margin-top:8px">Describe the person or quality in the third person, in detail. “He is always showing off.”</p></div>
+        <div class="panel"><span class="tag">2 · Talk to it</span><p style="margin-top:8px">Address it directly as “you”. Ask what it wants and let it answer. “What do you need from me?”</p></div>
+        <div class="panel"><span class="tag">1 · Be it</span><p style="margin-top:8px">Speak as it in the first person. “I want to be seen.” Notice where that is true of you, and what gift it holds.</p></div>
+      </div>
+    </div>
+
+    <div class="sec grid2">
+      <div class="panel col-s" style="border-top:4px solid var(--sec)"><span class="tag s">Secular reading</span><p style="margin-top:10px">The shadow is integrated by owning it. Wholeness, not goodness, is the goal. You reclaim the energy locked in disowned parts and stop projecting it onto others.</p></div>
+      <div class="panel" style="border-top:4px solid var(--gos)"><span class="tag g">Relational Gospel reading</span><p style="margin-top:10px">The parts we hate are not outside God's reach: Christ has gone to the bottom of our darkness and holds them from underneath. So we can move towards what we fear in ourselves, not to fix it alone, but to let it be loved.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPASSIONATE INQUIRY -->
+<section class="view" id="v-inquiry" data-title="Inquiry" hidden>
+  <div class="band"><div class="wrap vhead">
+    <h1>Compassionate Inquiry: <em>not why the behaviour, but why the pain</em></h1>
+    <p>Dr Gabor Maté's method, developed with Sat Dharam Kaur, sees addictions, anxieties and illness as adaptations to pain. Children faced with a choice between attachment and authenticity choose attachment, and the adult keeps paying for it. The inquiry finds the implicit belief and its origin, with compassion.</p>
+  </div></div>
+  <div class="wrap">
+    <div class="sec">
+      <h2>Walk through an inquiry</h2>
+      <p class="sub">Follow one session with Sophie, 33, who says she “can't stop scrolling at night”. Step through to watch the conversation unfold.</p>
+      <div class="stepper">
+        <div class="slist" id="cisteps" role="tablist"></div>
+        <div class="panel">
+          <h3 id="cititle"></h3>
+          <p class="muted" id="cidesc" style="margin-top:6px"></p>
+          <div class="talk" id="citalk"></div>
+          <div style="display:flex;gap:8px;margin-top:16px"><button class="btn sm ghost" id="ciprev" style="color:var(--ink)">Back</button><button class="btn sm" id="cinext">Next step</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec grid2">
+      <div class="panel">
+        <h3>Attachment versus authenticity</h3>
+        <p class="muted small" style="margin:6px 0 10px">When being myself threatens closeness, the child gives up being myself. Move the slider to see the trade.</p>
+        <svg viewBox="0 0 400 140" style="width:100%;height:auto" aria-label="Seesaw between attachment and authenticity">
+          <g id="seesaw" style="transform-origin:200px 90px;transition:transform .4s">
+            <rect x="40" y="84" width="320" height="10" rx="5" fill="var(--ink)"/>
+            <circle cx="70" cy="64" r="20" fill="var(--sec)"/><text x="70" y="40" text-anchor="middle" font-weight="700" font-size="14" fill="var(--ink)">Attachment</text>
+            <circle cx="330" cy="64" r="20" fill="var(--acc)"/><text x="330" y="40" text-anchor="middle" font-weight="700" font-size="14" fill="var(--ink)">Authenticity</text>
+          </g>
+          <polygon points="200,94 184,130 216,130" fill="var(--mut)"/>
+        </svg>
+        <input type="range" id="aar" min="-20" max="20" value="-12" aria-label="Balance between attachment and authenticity">
+        <p class="note" id="aanote"></p>
+      </div>
+      <div class="panel">
+        <h3>The body says no</h3>
+        <p class="muted small" style="margin:6px 0 10px">Maté links chronic self-suppression to stress illness. Listen for these in clients and in yourself:</p>
+        <ul class="clean">
+          <li>Automatic concern for others' needs over one's own</li>
+          <li>Rigid identification with duty, role and responsibility</li>
+          <li>Over-conscientious, driven, “I'm fine” presentation</li>
+          <li>Repression of healthy anger</li>
+          <li>Belief that I'm responsible for how others feel</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>Signature inquiry questions</h2>
+      <div class="qlist" id="ciq"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ATTACHMENT -->
+<section class="view" id="v-attachment" data-title="Attachment" hidden>
+  <div class="band"><div class="wrap vhead">
+    <h1>Attachment: <em>how we learned to reach</em></h1>
+    <p>John Bowlby and Mary Ainsworth showed that infants adapt to how carers respond. Those adaptations become working models: am I worth caring for, and can others be trusted? Later research maps adults on two dimensions, anxiety and avoidance.</p>
+  </div></div>
+  <div class="wrap">
+    <div class="sec grid2">
+      <div>
+        <div class="axis" style="text-align:center;margin-bottom:6px">Low anxiety ← → High anxiety</div>
+        <div class="att" id="att">
+          <div data-q="secure"><b>Secure</b><span>Comfortable with closeness and independence</span></div>
+          <div data-q="anxious"><b>Anxious</b><span>Craves closeness, fears abandonment</span></div>
+          <div data-q="avoidant"><b>Dismissive-avoidant</b><span>Values independence, distrusts need</span></div>
+          <div data-q="fearful"><b>Fearful-avoidant</b><span>Wants closeness, fears it at once</span></div>
+          <span class="me" id="me" aria-hidden="true"></span>
+        </div>
+        <div class="axis" style="text-align:center;margin-top:6px">Top: low avoidance · Bottom: high avoidance</div>
+      </div>
+      <div class="panel">
+        <label class="f">“I worry people will leave or stop loving me.” <input type="range" id="ax" min="0" max="100" value="30"></label>
+        <label class="f" style="margin-top:10px">“I'd rather not depend on people or show need.” <input type="range" id="ay" min="0" max="100" value="30"></label>
+        <div id="attinfo" style="margin-top:14px" aria-live="polite"></div>
+        <p class="note" style="margin-top:10px">A reflection aid, not a diagnosis. Styles shift with relationships; “earned security” is common in adulthood.</p>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>Parentification: the child who held the family</h2>
+      <p class="sub">Ivan Boszormenyi-Nagy described children who take on a parent's role. It can look like maturity. Inside, the child's own needs went underground.</p>
+      <div class="grid2">
+        <div class="panel"><h4>Instrumental</h4><p class="muted small" style="margin-top:6px">Practical caretaking beyond the child's age: cooking, raising siblings, managing money, translating for parents.</p></div>
+        <div class="panel"><h4>Emotional</h4><p class="muted small" style="margin-top:6px">Becoming a parent's confidant, mediator or emotional regulator. Often more harmful because it is invisible and praised.</p></div>
+      </div>
+      <div class="grid2" style="margin-top:14px">
+        <div class="panel">
+          <h4>Adult signs checklist</h4>
+          <div class="checks" id="pchecks" style="margin-top:8px"></div>
+          <div class="meter" style="margin-top:12px"><i id="pmeter"></i></div>
+          <p class="note" id="pnote" style="margin-top:6px"></p>
+        </div>
+        <div class="panel">
+          <h4>Questions that open it up</h4>
+          <ul class="clean">
+            <li>Who looked after you when you were the one looking after everyone?</li>
+            <li>What did you have to stop needing in order to be useful?</li>
+            <li>When you rest, whose disappointment do you feel?</li>
+            <li>If the little one inside could stop working for a moment, what would they want?</li>
+          </ul>
+          <p class="small" style="margin-top:12px"><span class="tag g">Relational Gospel</span> The over-responsible child often meets God as one more parent to manage. Healing begins when they discover they are held, not holding: “underneath are the everlasting arms”.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUESTION LAB -->
+<section class="view" id="v-questions" data-title="Question lab" hidden>
+  <div class="band"><div class="wrap vhead">
+    <h1>Question lab: <em>ask what opens, not what closes</em></h1>
+    <p>A good question is short, open, slow and curious about experience rather than explanation. It follows the client's words and body rather than the helper's theory. Practise here, then borrow from the bank.</p>
+  </div></div>
+  <div class="wrap">
+    <div class="sec">
+      <h2>Practise: pick the best next question</h2>
+      <p class="sub">Read what the client says, choose a reply and get feedback.</p>
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><span class="tag" id="simn"></span><span class="tag" id="simscore">Score 0</span></div>
+        <div class="talk"><div class="bub c" id="simclient"></div></div>
+        <div id="simopts"></div>
+        <div id="simfb"></div>
+        <button class="btn sm" id="simnext" style="margin-top:12px" hidden>Next scenario</button>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>Bad question, better question</h2>
+      <div class="grid2" id="rewrites"></div>
+    </div>
+
+    <div class="sec">
+      <h2>Three kinds of empathy</h2>
+      <p class="sub">Paul Ekman and Daniel Goleman distinguish three. Helpers need all three, in balance.</p>
+      <div class="emp">
+        <div style="--c:var(--sec)"><h4>Cognitive empathy</h4><p class="small" style="margin-top:6px">Understanding how someone thinks and sees the world: perspective-taking. It lets you reflect accurately: “So from where you stand, staying quiet felt like the only safe move.”</p><p class="note" style="margin-top:8px">Shadow side: without warmth, it can become manipulation. Skilled persuaders and con artists have plenty of it.</p></div>
+        <div style="--c:var(--acc)"><h4>Emotional empathy</h4><p class="small" style="margin-top:6px">Feeling with someone in your own body. It builds attunement and trust.</p><p class="note" style="margin-top:8px">Shadow side: without boundaries, it becomes contagion and burnout. Your regulation matters more than your resonance.</p></div>
+        <div style="--c:var(--ven)"><h4>Compassionate empathy</h4><p class="small" style="margin-top:6px">Understanding and feeling, moved to helpful action. It asks, “What does this person need from me right now?”</p><p class="note" style="margin-top:8px">Shadow side: rescuing. Sometimes the most helpful action is a question, not a fix.</p></div>
+      </div>
+    </div>
+
+    <div class="sec grid2">
+      <div class="panel">
+        <h3>Devil's advocate, used well</h3>
+        <p class="muted small" style="margin:6px 0 10px">Arguing the other side tests a belief, decision or story. It is a challenge tool, so it needs safety first.</p>
+        <ul class="clean">
+          <li><b>Ask permission:</b> “Can I argue the other side for a minute?”</li>
+          <li><b>Only in a ventral state.</b> Never when the client is flooded or shut down.</li>
+          <li><b>Aim at the belief, not the person:</b> “What if the opposite were also true?”</li>
+          <li><b>Steelman before you challenge.</b> Show you understand their view at its best.</li>
+          <li><b>Return it:</b> “What did that stir up? What still feels true?”</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>When it goes wrong</h3>
+        <p class="muted small" style="margin:6px 0 10px">Devil's advocacy is also a classic defence, for clients and helpers.</p>
+        <ul class="clean">
+          <li>A client who argues every reflection may be intellectualising to avoid feeling. Get curious: “I notice we're debating. What would happen if we stopped?”</li>
+          <li>A helper who reaches for debate may be avoiding their own discomfort with the client's pain.</li>
+          <li>Used on a parentified or anxious client, it can sound like the critical parent all over again.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>Question bank</h2>
+      <p class="sub">Filter by purpose, search, and copy.</p>
+      <input type="text" id="qsearch" placeholder="Search questions, for example body or shame" aria-label="Search questions">
+      <div class="chips" id="qfilters" style="margin:12px 0"></div>
+      <p class="note" id="qcount"></p>
+      <div class="qlist" id="qbank" style="margin-top:8px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ALTERED STATES -->
+<section class="view" id="v-states" data-title="Altered states" hidden>
+  <div class="band"><div class="wrap vhead">
+    <h1>Breathwork, ego death and plant medicine: <em>opening is not the same as healing</em></h1>
+    <p>Many people arrive at inner work after powerful experiences in ceremonies, retreats or breathwork circles. A helper's job is to honour the experience, check for harm, and focus on integration: what changes on an ordinary Tuesday.</p>
+  </div></div>
+  <div class="wrap">
+    <div class="sec" id="statecards"></div>
+
+    <div class="sec grid2">
+      <div class="panel">
+        <h3>Integrating or escaping?</h3>
+        <p class="muted small" style="margin:6px 0 10px">John Welwood named spiritual bypassing: using spiritual ideas and experiences to avoid unresolved emotional wounds. Tick what's true for you or your client.</p>
+        <div class="checks" id="bchecks"></div>
+        <div class="meter" style="margin-top:12px"><i id="bmeter"></i></div>
+        <p class="note" id="bnote" style="margin-top:6px"></p>
+      </div>
+      <div class="panel">
+        <h3>Gary Zukav: authentic power</h3>
+        <p class="muted small" style="margin:6px 0 10px">In The Seat of the Soul, Zukav describes authentic power as aligning the personality with the soul.</p>
+        <ul class="clean">
+          <li><b>Emotional awareness:</b> feel every emotion fully and notice where it lives in the body.</li>
+          <li><b>Responsible choice:</b> choose the intention of love over the intention of fear.</li>
+          <li><b>Intention creates consequence:</b> the motive behind an action shapes its effects.</li>
+          <li><b>Multisensory perception:</b> trusting intuition and non-physical guidance.</li>
+        </ul>
+        <p class="small" style="margin-top:12px"><span class="tag s">Secular</span> Useful language for emotional honesty and intention-setting.</p>
+        <p class="small" style="margin-top:8px"><span class="tag g">Relational Gospel</span> Shares the call to love over fear, but locates the source of power differently: not a soul aligning itself, but a person receiving the love of Father, Son and Spirit already in them. Bruce Wauchope would call self-made light a subtle “I WILL BE” project.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LENSES -->
+<section class="view" id="v-lenses" data-title="Two lenses" hidden>
+  <div class="band"><div class="wrap vhead">
+    <h1>Secular coaching and <em>Relational Gospel</em> coaching, side by side</h1>
+    <p>Both lenses use presence, the body and good questions. They differ in where they locate identity, the source of healing and the role of the helper. The Relational Gospel lens here follows Dr Bruce Wauchope's gospel of union, from the series The Gospel and Soul Health.</p>
+  </div></div>
+  <div class="wrap">
+    <div class="sec">
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:end;margin-bottom:14px">
+        <h2>Ten differences</h2>
+        <div class="seg" role="tablist" id="lensseg"><button role="tab" aria-selected="true" data-v="both">Both</button><button role="tab" aria-selected="false" data-v="s">Secular</button><button role="tab" aria-selected="false" data-v="g">Relational Gospel</button></div>
+      </div>
+      <div class="lens" id="lens"></div>
+    </div>
+
+    <div class="sec">
+      <h2>Same client, two sessions</h2>
+      <p class="sub">Ruth, 58, says: “There's a voice in my head that says I'm never enough. I pray and serve, and it only gets louder.” Press play to watch each helper's moves unfold.</p>
+      <button class="btn sm" id="playflow">Play both sessions</button>
+      <div class="flowrow"><h4 style="color:var(--sec)">Secular coach</h4><div class="flow" id="flows"></div></div>
+      <div class="flowrow"><h4 style="color:var(--gos)">Relational Gospel helper</h4><div class="flow" id="flowg"></div></div>
+    </div>
+
+    <div class="sec grid2">
+      <div class="panel" style="border-top:4px solid var(--sec)">
+        <h3>What tends to change: secular</h3>
+        <ul class="clean" style="margin-top:8px">
+          <li>Better self-regulation and fewer symptoms</li>
+          <li>Clear insight into patterns and their origins</li>
+          <li>Self-compassion replacing the inner critic</li>
+          <li>Stronger boundaries and authentic choice</li>
+        </ul>
+        <h4 style="margin-top:14px">Blind spots</h4>
+        <ul class="clean"><li>Healing can become another self-improvement project, a new “I WILL BE”.</li><li>Meaning and belonging may stay thin when the self is the only source.</li></ul>
+      </div>
+      <div class="panel" style="border-top:4px solid var(--gos)">
+        <h3>What tends to change: Relational Gospel</h3>
+        <ul class="clean" style="margin-top:8px">
+          <li>Rest in a given identity instead of an earned one</li>
+          <li>Shame and the accusing conscience lose authority</li>
+          <li>Freedom from spiritual performance and control</li>
+          <li>Pain becomes a place of meeting, not proof of distance</li>
+        </ul>
+        <h4 style="margin-top:14px">Blind spots</h4>
+        <ul class="clean"><li>Theology can bypass the body and trauma; truths spoken to a dysregulated nervous system rarely land.</li><li>A helper who slips into spiritual authority repeats the harm the covenant removes.</li></ul>
+      </div>
+    </div>
+
+    <div class="sec panel">
+      <h3>Where they agree</h3>
+      <div class="chips" style="margin-top:10px">
+        <span class="tag">Safety before story</span><span class="tag">The body matters</span><span class="tag">Behaviour is an adaptation to pain</span><span class="tag">Curiosity over judgment</span><span class="tag">Shame isn't healed by shaming</span><span class="tag">The helper's own work matters</span><span class="tag">Refer when risk is high</span>
+      </div>
+      <p class="note" style="margin-top:12px">Outcomes describe themes commonly reported by practitioners of each approach and illustrated in the composite cases. They are not research findings, and individual results vary.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CASES -->
+<section class="view" id="v-cases" data-title="Case studies" hidden>
+  <div class="band"><div class="wrap vhead">
+    <h1>Case studies: <em>one person, two lenses</em></h1>
+    <p>Each case is a composite drawn from common presentations, not a real individual. Open one to see the nervous-system, attachment and shadow map, the questions that helped, and how a secular and a Relational Gospel helper might work.</p>
+  </div></div>
+  <div class="wrap">
+    <div class="sec">
+      <div class="chips" id="cfilters"></div>
+      <div id="cdetail"></div>
+      <div class="clist" id="clist" style="margin-top:16px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNAL -->
+<section class="view" id="v-journal" data-title="Journal" hidden>
+  <div class="band"><div class="wrap vhead">
+    <h1>Your journal: <em>write it where you can see it</em></h1>
+    <p>Pick a prompt, write freely, and save. Entries stay in this browser only and are never sent anywhere.</p>
+  </div></div>
+  <div class="wrap">
+    <div class="sec grid2">
+      <div class="panel" style="display:grid;gap:12px;align-content:start">
+        <label class="f">Prompt <select id="jprompt"></select></label>
+        <label class="f">State right now
+          <select id="jstate"><option>Safe and connected</option><option>Anxious or fired up</option><option>Numb or shut down</option><option>Mixed</option></select></label>
+        <label class="f">Write <textarea id="jtext" placeholder="Start anywhere."></textarea></label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" id="jsave">Save entry</button><span class="note" id="jmsg" aria-live="polite"></span></div>
+      </div>
+      <div>
+        <h3>Saved entries</h3>
+        <div class="entries" id="jlist"></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap grid2">
+  <div>
+    <h3 style="color:#fff">A learning tool, not therapy</h3>
+    <p style="margin-top:8px">Inner work can surface strong material. Go slowly, work with a trained and supervised practitioner for trauma, and see a doctor before breathwork or plant medicine if you have heart conditions, epilepsy, pregnancy, psychosis history or take psychiatric medication. All case studies are composites.</p>
+  </div>
+  <div>
+    <h3 style="color:#fff">If you are in crisis</h3>
+    <p style="margin-top:8px">Call your local emergency number (911 in the US and Canada, 999 in the UK, 112 in the EU, 000 in Australia). In the US, call or text 988. In the UK and Ireland, Samaritans: 116 123. In Australia, Lifeline: 13 11 14.</p>
+  </div>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- routing ---------- */
+const views=$$(".view");
+const routes=views.map(v=>v.id.slice(2));
+$("#nav").innerHTML=views.map(v=>`<a href="#${v.id.slice(2)}">${v.dataset.title}</a>`).join("");
+function route(){
+  const r=routes.includes(location.hash.slice(1))?location.hash.slice(1):"home";
+  views.forEach(v=>v.hidden=v.id!=="v-"+r);
+  $$("#nav a").forEach(a=>{const on=a.getAttribute("href")==="#"+r;a.toggleAttribute("aria-current",on);if(on)a.setAttribute("aria-current","page");if(on)a.scrollIntoView({inline:"nearest",block:"nearest"})});
+  window.scrollTo(0,0);
+}
+addEventListener("hashchange",route);
+
+/* ---------- home ---------- */
+const PATH=[
+ ["Safety","Settle the body first","The nervous system needs to sense safety before anything else can happen. Co-regulation, breath and orientation to the room.","nervous","Nervous system"],
+ ["Sensation","Notice what the body says","Track sensations in plain words: tight, warm, buzzing, heavy. Sensation is the doorway to stored experience.","somatic","Somatic"],
+ ["Story","Hear the story behind it","Listen to the narrative and the implicit belief inside it: “I'm too much”, “I'm on my own”.","inquiry","Inquiry"],
+ ["Source","Trace it to where it began","When did you first learn this? Attachment patterns and disowned parts usually start in childhood.","attachment","Attachment"],
+ ["Compassion","Meet the young self","Self-compassion in the secular lens; received love from Christ underneath the pain in the Relational Gospel lens.","lenses","Two lenses"],
+ ["Integration","Live it on a Tuesday","New choices, boundaries and relationships. Insight that doesn't reach ordinary life hasn't integrated yet.","states","Altered states"]];
+let pi=0,ptimer;
+function drawPath(){
+  $("#path").innerHTML=PATH.map((p,i)=>`<button class="step ${i===pi?'on':''}" data-i="${i}"><i>Step ${i+1}</i><b>${p[0]}</b><small>${p[1]}</small></button>`).join("");
+  const p=PATH[pi];
+  $("#pathinfo").innerHTML=`<h3>${p[0]}</h3><p style="margin:6px 0 10px">${p[2]}</p><a class="btn sm" href="#${p[3]}">Open ${p[4]}</a>`;
+}
+$("#path").addEventListener("click",e=>{const b=e.target.closest(".step");if(!b)return;pi=+b.dataset.i;clearInterval(ptimer);drawPath()});
+drawPath();
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches) ptimer=setInterval(()=>{pi=(pi+1)%PATH.length;drawPath()},4500);
+
+const ICON={
+ nervous:`<svg viewBox="0 0 48 48"><rect x="6" y="6" width="36" height="10" rx="5" fill="var(--ven)"/><rect x="6" y="19" width="36" height="10" rx="5" fill="var(--sym)"/><rect x="6" y="32" width="36" height="10" rx="5" fill="var(--dor)"/></svg>`,
+ somatic:`<svg viewBox="0 0 48 48"><circle cx="24" cy="10" r="6" fill="var(--acc)"/><path d="M14 20h20l-3 14h-4l-3 10-3-10h-4z" fill="var(--ink)" opacity=".7"/></svg>`,
+ shadow:`<svg viewBox="0 0 48 48"><polygon points="24,4 32,20 16,20" fill="var(--line)"/><polygon points="16,22 32,22 40,44 8,44" fill="var(--sec)" opacity=".7"/><path d="M2 21h44" stroke="var(--sec)" stroke-width="2"/></svg>`,
+ inquiry:`<svg viewBox="0 0 48 48"><circle cx="20" cy="20" r="12" fill="none" stroke="var(--acc)" stroke-width="4"/><path d="M29 29l12 12" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/></svg>`,
+ attachment:`<svg viewBox="0 0 48 48"><circle cx="17" cy="24" r="11" fill="var(--acc)" opacity=".8"/><circle cx="31" cy="24" r="11" fill="var(--sec)" opacity=".7"/></svg>`,
+ questions:`<svg viewBox="0 0 48 48"><path d="M6 10h36v22H20l-8 8v-8H6z" fill="var(--ven)" opacity=".8"/><text x="24" y="28" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">?</text></svg>`,
+ states:`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="none" stroke="var(--gos)" stroke-width="3" stroke-dasharray="4 4"/><circle cx="24" cy="24" r="8" fill="var(--gos)"/></svg>`,
+ lenses:`<svg viewBox="0 0 48 48"><circle cx="17" cy="24" r="12" fill="none" stroke="var(--sec)" stroke-width="4"/><circle cx="31" cy="24" r="12" fill="none" stroke="var(--gos)" stroke-width="4"/></svg>`,
+ cases:`<svg viewBox="0 0 48 48"><rect x="8" y="6" width="32" height="38" rx="4" fill="var(--surf2)" stroke="var(--ink)" stroke-width="2"/><path d="M15 16h18M15 24h18M15 32h11" stroke="var(--acc)" stroke-width="3" stroke-linecap="round"/></svg>`,
+ journal:`<svg viewBox="0 0 48 48"><path d="M10 6h24l6 6v30H10z" fill="var(--accsoft)" stroke="var(--acc)" stroke-width="2"/><path d="M16 20h16M16 27h16M16 34h10" stroke="var(--ink)" stroke-width="2"/></svg>`};
+const TILES=[["nervous","Nervous system","Polyvagal ladder, window of tolerance and a breath pacer"],["somatic","Somatic","Peter Levine's pendulation, body map and SIBAM"],["shadow","Shadow work","Iceberg layers, projection finder and the 3-2-1 process"],["inquiry","Compassionate Inquiry","Gabor Maté's method, step by step"],["attachment","Attachment","Map your style; spot parentification"],["questions","Question lab","Practise asking; empathy and devil's advocate"],["states","Altered states","Breathwork, ego death, plant medicine, Gary Zukav"],["lenses","Two lenses","Secular and Relational Gospel coaching compared"],["cases","Case studies","Twelve composites, each seen through both lenses"],["journal","Journal","Prompts and private entries"]];
+$("#tiles").innerHTML=TILES.map(t=>`<a class="tile" href="#${t[0]}">${ICON[t[0]]}<b>${t[1]}</b><span>${t[2]}</span></a>`).join("");
+
+/* ---------- nervous ---------- */
+const STATES=[
+ {k:"ven",n:"Ventral vagal",s:"Safe and social",feel:"Grounded, curious, open. Breath is easy, face is expressive, you can be with others and with yourself.",help:["Savour it: notice what made it possible","Do the harder reflective work from here","Name a glimmer to return to later"],ask:"What helped you arrive here today?"},
+ {k:"sym",n:"Sympathetic",s:"Fight or flight",feel:"Mobilised: racing thoughts, tight jaw, restless legs, irritation or anxiety. The body is preparing to act.",help:["Move: walk, shake out arms, push against a wall","Long out-breaths, four in and six out","Orient: name five things you can see"],ask:"Where is the energy in your body wanting to go?"},
+ {k:"dor",n:"Dorsal vagal",s:"Shutdown or freeze",feel:"Numb, foggy, heavy, far away. Hard to speak or care. The body is conserving energy against overwhelm.",help:["Small movements: wiggle fingers and toes","Warmth: tea, a blanket, sunlight","Gentle connection: a voice, a pet, no pressure to talk"],ask:"What is the smallest thing that would feel a little more alive?"}];
+let curState=0;
+function drawLadder(){
+  $("#ladder").innerHTML=STATES.map((s,i)=>`<button class="rung" style="--c:var(--${s.k})" aria-pressed="${i===curState}" data-i="${i}"><span class="orb"></span><span><b>${s.n}</b><small>${s.s}</small></span></button>`).join("");
+  const s=STATES[curState];
+  $("#ladderinfo").innerHTML=`<span class="tag" style="background:color-mix(in srgb,var(--${s.k}) 20%,transparent);color:var(--ink)">${s.s}</span><h3 style="margin:10px 0 6px">${s.n}</h3><p>${s.feel}</p><h4 style="margin-top:14px">What helps</h4><ul class="clean">${s.help.map(h=>`<li>${h}</li>`).join("")}</ul><h4 style="margin-top:14px">A question for a helper to ask</h4><p class="out" style="margin-top:6px">“${s.ask}”</p>`;
+}
+$("#ladder").addEventListener("click",e=>{const b=e.target.closest(".rung");if(b){curState=+b.dataset.i;drawLadder()}});
+drawLadder();
+
+function drawWot(){
+  const w=+$("#wotr").value, edge=(100-w)/2;
+  $("#wot").style.setProperty("--hy",edge+"%");$("#wot").style.setProperty("--ly",edge+"%");
+  // arousal line: amplitude fixed, so narrow window -> line leaves window
+  let d="M0 100";for(let x=0;x<=400;x+=10){const y=100+Math.sin(x/28)*62*Math.sin(x/140+.5);d+=` L${x} ${y.toFixed(1)}`}
+  $("#wotline").setAttribute("d",d);
+  $("#wotnote").textContent=w<35?"A narrow window: ordinary stress pushes the person out of it quickly. Work in tiny doses and build resources first.":w>65?"A wide window: the person can stay present with difficult feelings. Deeper inquiry is possible.":"A moderate window: pace the work, and pendulate back to resources often.";
+}
+$("#wotr").addEventListener("input",drawWot);drawWot();
+
+let btimer=null,bphase=0,bcount=0;
+function breathStep(){
+  const c=$("#bcirc");
+  if(bphase===0){c.style.transitionDuration="4s";c.style.transform="scale(1)";c.textContent="Breathe in";bphase=1;btimer=setTimeout(breathStep,4000)}
+  else{c.style.transitionDuration="6s";c.style.transform="scale(.6)";c.textContent="Breathe out";bphase=0;bcount++;$("#bcount").textContent=`Breath ${bcount} of 12`;btimer=setTimeout(bcount>=12?stopBreath:breathStep,6000)}
+}
+function stopBreath(){clearTimeout(btimer);btimer=null;bphase=0;$("#bcirc").style.transform="scale(.6)";$("#bcirc").textContent=bcount>=12?"Well done":"Ready";$("#bbtn").textContent="Start breathing"}
+$("#bbtn").addEventListener("click",()=>{if(btimer){stopBreath()}else{bcount=0;$("#bcount").textContent="";$("#bbtn").textContent="Stop";breathStep()}});
+
+/* ---------- somatic ---------- */
+let drops=0;
+function drawPend(){
+  const v=+$("#intr").value;
+  $("#pend").style.setProperty("--amp",(14+v*3.2)+"deg");$("#pend").style.setProperty("--sp",(3.6-v*.2)+"s");
+  $("#actzone").setAttribute("width",60+v*9);$("#actzone").setAttribute("x",390-(60+v*9));
+  $("#intnote").textContent=v<=3?"Gentle material. A steady swing; the person can stay with it and return easily.":v<=6?"Moderate. Keep the dose small: touch the activation, then come back to the resource for longer.":"High intensity. Don't go there directly. Build more resource, or work at the very edge only, a drop at a time.";
+}
+$("#intr").addEventListener("input",drawPend);drawPend();
+$("#dropbtn").addEventListener("click",()=>{
+  drops++;const g=$("#drops");
+  g.innerHTML+=`<circle cx="${250+Math.random()*120}" cy="${172+Math.random()*58}" r="5" fill="var(--sym)"><animate attributeName="r" from="0" to="5" dur=".5s"/></circle>`;
+  $("#intnote").textContent=`Drop ${drops}: notice it, name one sensation, then return to the resource until the body settles.${drops>=5?" That's plenty for one session. Rest here.":""}`;
+});
+
+const ZONES={head:["Pressure, fog, racing, buzzing, tight forehead","Often holds over-thinking, vigilance and scanning for danger."],throat:["Lump, tightness, choked, dry","Unspoken words, swallowed anger, a voice that wasn't safe to use."],chest:["Heavy, aching, tight band, fluttering, open, warm","Grief, longing, heartbreak, and also love and connection."],belly:["Knotted, sinking, churning, hollow, settled","Fear, dread and gut-level knowing. Levine's “voo” sound works here."],arms:["Tense, wanting to push, limp, restless","Unfinished defensive responses: the push or the reach that never happened."],hands:["Clenched, tingling, cold, warm","Fists can hold anger; open hands can show readiness to receive."],legs:["Jittery, frozen, wanting to run, solid","Flight energy, or freeze. Feeling feet on the floor grounds the whole system."]};
+$("#body").addEventListener("click",e=>{const z=e.target.closest(".bz");if(!z)return;
+  $$(".bz").forEach(b=>b.classList.toggle("on",b.dataset.z===z.dataset.z));
+  const d=ZONES[z.dataset.z];
+  $("#bodyinfo").innerHTML=`<h3 style="text-transform:capitalize">${z.dataset.z}</h3><p class="small muted" style="margin-top:4px">Words people use</p><p style="font-weight:600">${d[0]}</p><p class="small muted" style="margin-top:10px">What it often carries</p><p>${d[1]}</p><p class="out" style="margin-top:12px">Ask: “If that place in your ${z.dataset.z} could speak, what would it say?”</p>`});
+
+const SIBAM=[["S","Sensation","Physical feelings inside the body: tight, warm, tingling.","What do you notice in your body as you tell me this?"],["I","Image","Internal pictures, sounds, smells: any sensory impression.","Is there an image that goes with that feeling?"],["B","Behaviour","Posture, gestures, facial expression, movement impulses.","I notice your hand just made a fist. Can you let it do that slowly?"],["A","Affect","Emotion and its tone: fear, anger, sadness, joy.","What feeling is closest to the surface right now?"],["M","Meaning","The beliefs and conclusions we drew: I'm unsafe, I'm alone.","What did you decide about yourself back then?"]];
+let si=0;
+function drawSibam(){$("#sibam").innerHTML=SIBAM.map((s,i)=>`<button aria-pressed="${i===si}" data-i="${i}"><b>${s[0]}</b><span style="font-weight:700">${s[1]}</span></button>`).join("");const s=SIBAM[si];$("#sibaminfo").innerHTML=`<h3>${s[1]}</h3><p style="margin:6px 0">${s[2]}</p><p class="out">“${s[3]}”</p>`}
+$("#sibam").addEventListener("click",e=>{const b=e.target.closest("button");if(b){si=+b.dataset.i;drawSibam()}});drawSibam();
+
+/* ---------- shadow ---------- */
+const LAYERS=[["Persona","The mask we show: competent, kind, spiritual, fine. Useful, but not the whole self.","What do you most want people to think of you?"],["Shadow","Disowned traits we learned were dangerous or shameful: anger, need, envy, sexuality, ambition. They leak out as projection and over-reaction.","What do you criticise most quickly in others?"],["Golden shadow","Disowned gifts: power, creativity, beauty, leadership. We project them onto people we admire and keep them out of our own reach.","Who do you admire to the point of feeling small? What quality do they carry for you?"],["Core wound","The earliest pain and belief beneath it all: “I'm not wanted”, “I'm on my own”. Bruce Wauchope calls it the black hole, under which sits a big “I AM NOT”.","When did you first feel this way? How old do you feel right now?"]];
+let li=1;
+function drawIce(){$$(".layer").forEach(g=>g.classList.toggle("on",+g.dataset.l===li));const l=LAYERS[li];$("#iceinfo").innerHTML=`<span class="tag">Layer ${li+1} of 4</span><h3 style="margin:10px 0 6px">${l[0]}</h3><p>${l[1]}</p><p class="out" style="margin-top:12px">“${l[2]}”</p><p class="note" style="margin-top:8px">Tap the iceberg to move between layers.</p>`}
+$("#ice").addEventListener("click",e=>{const g=e.target.closest(".layer");if(g){li=+g.dataset.l;drawIce()}});drawIce();
+
+let pjlens="s";
+$("#pjlens").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;pjlens=b.dataset.v;$$("#pjlens button").forEach(x=>x.setAttribute("aria-selected",x===b))});
+$("#pjgo").addEventListener("click",()=>{
+  const who=$("#pj1").value.trim()||"this person", t=$("#pj2").value.trim()||"this trait", c=+$("#pj3").value;
+  let o=`When ${who} is ${t}, the charge is ${c} out of 10.\n\n`;
+  o+=c>=7?"A strong charge usually means something personal is involved. That's information, not a verdict.\n\n":"A milder charge. It may be a simple preference, or a quieter projection. Stay curious.\n\n";
+  o+=`1. Where am I ${t}, even in small or hidden ways?\n2. What was I taught about people who are ${t}? Who taught me?\n3. What would happen if I let myself be a little ${t}?\n4. What healthy gift sits inside “${t}”? (Loud can be a voice. Arrogant can be confidence.)\n5. Where in my body do I feel this when I think of ${who}?\n`;
+  o+=pjlens==="s"?`\nIntegration step: name one small, safe way to express the healthy side of “${t}” this week.`:`\nUnion step: picture Christ already holding the part of you that is ${t}, from underneath, without contempt. Pray: “I agree with you. Love me here.” Then notice whether ${who} looks any different.`;
+  $("#pjout").textContent=o;
+});
+$("#pjcopy").addEventListener("click",async e=>{try{await navigator.clipboard.writeText($("#pjout").textContent);e.target.textContent="Copied"}catch(err){e.target.textContent="Select the text to copy"}});
+
+/* ---------- compassionate inquiry ---------- */
+const CI=[
+ ["Attune and get consent","The helper settles their own body, then asks permission to explore. Presence comes before technique.",[["h","Before we start, how are you arriving today? And is it all right if we look underneath the scrolling together?"],["c","Yeah. I'm tired. And kind of embarrassed about it."]]],
+ ["Get specific","Ask for one recent, concrete moment rather than the general pattern.",[["h","Take me to last night. What time was it, where were you?"],["c","Midnight. In bed. I'd told myself I'd stop at eleven."]]],
+ ["Notice the body","Slow down and bring attention to sensation as the story is told.",[["h","As you picture yourself there at midnight, what do you notice in your body right now?"],["c","My chest feels tight. Like something's pressing on it."],["h","Can you stay with that tightness for a moment, just noticing?"]]],
+ ["Find the function","Ask what the behaviour gives them. Every addiction is an attempt to solve a problem.",[["h","What does the scrolling give you, in that moment? What does it take away?"],["c","It's quiet. Nobody needs anything from me. If I stop, I have to feel how alone I am."]]],
+ ["Surface the belief","Listen for the implicit belief and reflect it back tentatively.",[["h","It sounds like there might be a belief in there, something like “If I stop being useful, I'm alone.” Does that fit?"],["c","…Yes. That's exactly it."]]],
+ ["Trace to origin","Ask when the belief was first learned. Look for the attachment-versus-authenticity choice.",[["h","When did you first learn that? How old do you feel right now?"],["c","About eight. Mum was depressed. I was the good one who made everyone smile. Nobody asked how I was."]]],
+ ["Compassion for the child","Invite the adult to look at the child with kindness rather than judgment.",[["h","If you could see that eight-year-old now, what would you want her to know?"],["c","That it wasn't her job. That she's allowed to be tired."]]],
+ ["Choice in the present","Separate the old adaptation from present-day choice. Small, concrete, kind.",[["h","Tonight at eleven, when the tightness comes, what would honouring that eight-year-old look like?"],["c","Maybe text my sister. Or just put my hand on my chest and let it be lonely for a minute."]]]];
+let ci=0;const ciDone=new Set();
+function drawCI(){
+  $("#cisteps").innerHTML=CI.map((s,i)=>`<button role="tab" aria-selected="${i===ci}" class="${ciDone.has(i)&&i!==ci?'done':''}" data-i="${i}">${s[0]}</button>`).join("");
+  const s=CI[ci];$("#cititle").textContent=`Step ${ci+1}: ${s[0]}`;$("#cidesc").textContent=s[1];
+  $("#citalk").innerHTML=s[2].map((m,j)=>`<div class="bub ${m[0]}" style="animation-delay:${j*.35}s"><small>${m[0]==="h"?"Helper":"Sophie"}</small>${m[1]}</div>`).join("");
+  $("#ciprev").disabled=ci===0;$("#cinext").textContent=ci===CI.length-1?"Start again":"Next step";
+}
+$("#cisteps").addEventListener("click",e=>{const b=e.target.closest("button");if(b){ciDone.add(ci);ci=+b.dataset.i;drawCI()}});
+$("#cinext").addEventListener("click",()=>{ciDone.add(ci);ci=ci===CI.length-1?0:ci+1;if(ci===0)ciDone.clear();drawCI()});
+$("#ciprev").addEventListener("click",()=>{if(ci>0){ci--;drawCI()}});
+drawCI();
+function drawAA(){const v=+$("#aar").value;$("#seesaw").style.transform=`rotate(${-v}deg)`;$("#aanote").textContent=v<-6?"Attachment wins: the child stays close by hiding feelings, needs or opinions. Safe for now, costly later.":v>6?"Authenticity wins: the person can be themselves, even when it risks disapproval. Possible when there's enough safety.":"Both held: closeness that doesn't require self-abandonment. This is the aim of healing."}
+$("#aar").addEventListener("input",drawAA);drawAA();
+const CIQ=[["What's the story you're telling yourself about that?","Surfaces the implicit narrative"],["What happens in your body as you say that?","Brings the inquiry into sensation"],["When did you first learn that?","Traces the belief to its origin"],["How old do you feel right now?","Identifies the younger part speaking"],["What did you have to give up to stay close to them?","Names the attachment-versus-authenticity trade"],["Who would you be without that belief?","Opens space for a new self-understanding"],["Can you say no to me right now?","Tests and practises authentic boundaries"],["If that feeling had a voice, what would it say?","Lets an emotion speak directly"]];
+$("#ciq").innerHTML=CIQ.map(q=>`<div class="qi"><div><q>${q[0]}</q><small>${q[1]}</small></div></div>`).join("");
+
+/* ---------- attachment ---------- */
+const ATT={secure:["Secure","You can ask for help and also stand on your own. Conflict is uncomfortable but survivable.","What helped you trust that people would come back?","Received love as a secure base: you can explore because you are held."],anxious:["Anxious","Your attachment system stays switched on: scanning for signs of distance, working to keep closeness.","What do you fear would happen if you stopped working to keep people close?","The Father who is never distant. Union means there is no outside to God."],avoidant:["Dismissive-avoidant","Self-reliance became safety. Needs were met with distance, so you learned not to have them.","When was the last time you let someone see you need something?","God not as one more person to keep at arm's length, but the one already inside, who never asks you to perform."],fearful:["Fearful-avoidant","Closeness is both longed for and frightening, often because the source of comfort was also the source of fear.","What happens inside you when someone gets close and is kind?","A love that holds while you scream until you can receive it. Go very slowly; trauma-trained support matters here."]};
+function drawAtt(){
+  const x=+$("#ax").value,y=+$("#ay").value;
+  $("#me").style.left=(x)+"%";$("#me").style.top=(y)+"%";
+  const q=x<50?(y<50?"secure":"avoidant"):(y<50?"anxious":"fearful");
+  $$("#att div").forEach(d=>d.classList.toggle("on",d.dataset.q===q));
+  const a=ATT[q];
+  $("#attinfo").innerHTML=`<h3>${a[0]}</h3><p style="margin:6px 0 10px">${a[1]}</p><p class="small muted">Question to sit with</p><p class="out">“${a[2]}”</p><p class="small" style="margin-top:10px"><span class="tag g">Relational Gospel</span> ${a[3]}</p>`;
+}
+$("#ax").addEventListener("input",drawAtt);$("#ay").addEventListener("input",drawAtt);drawAtt();
+const PCH=["I feel responsible for other people's moods","I find it hard to receive help or gifts","I feel guilty when I rest","I'm the one everyone calls in a crisis","I don't know what I need or want","I resent people for not noticing how much I do","I felt older than my parents as a child"];
+const pst=store.get("iws-pchecks",[]);
+$("#pchecks").innerHTML=PCH.map((c,i)=>`<label><input type="checkbox" data-i="${i}" ${pst.includes(i)?"checked":""}><span>${c}</span></label>`).join("");
+function drawP(){const on=$$("#pchecks input").filter(x=>x.checked).map(x=>+x.dataset.i);store.set("iws-pchecks",on);$("#pmeter").style.width=(on.length/PCH.length*100)+"%";$("#pnote").textContent=on.length>=4?`${on.length} of ${PCH.length}: strong signs of a parentified pattern. Worth exploring with a helper.`:on.length?`${on.length} of ${PCH.length}: some signs. Notice which ones carry the most charge.`:"Tick any that feel true."}
+$("#pchecks").addEventListener("change",drawP);drawP();
+
+/* ---------- question lab ---------- */
+const SIM=[
+ {c:"I don't know why I'm here. My wife said I should come. I'm fine, really.",o:[["Why do you think your wife wants you here?","ok","Fair, but “why” invites defence and explanation. It keeps him in his head."],["What would “fine” look like if it were really true?","good","Open, non-threatening, and gently curious about the word he chose. It respects his defence while inviting more."],["It sounds like you're in denial. Shall we talk about that?","bad","Labelling him confronts the defence head-on. He'll likely shut down or argue."]]},
+ {c:"Every time my mum calls I feel like I'm twelve again and I want to scream.",o:[["You should set a boundary with her.","bad","Advice too soon. She hasn't been heard yet, and you've skipped the feeling."],["What does twelve-year-old you want to scream?","good","Follows her own words and invites the younger part to speak. Strong inquiry move, if she's regulated enough."],["How often does your mum call?","ok","Factual. It might help later, but it moves away from the live feeling she just offered."]]},
+ {c:"(Speaking fast, breathing shallow) And then he left and I just, I can't, I can't do this.",o:[["Tell me more about when he left.","bad","She's flooding. More story will push her further out of her window of tolerance."],["Let's pause. Can you feel your feet on the floor? Let's take one slow breath together.","good","Regulation first. Co-regulate and orient before any more inquiry."],["What do you believe that says about you?","ok","A good inquiry question at the wrong time. Belief work needs a ventral state."]]},
+ {c:"God must be punishing me. Why else would all this keep happening?",o:[["That's not true. God loves you.","ok","True from a Relational Gospel view, but arguing with a felt belief rarely changes it. It can feel dismissive."],["Whose voice does that sound like? Where have you heard that before?","good","Separates the accusing voice from God and traces it to its source. Works in both lenses."],["Let's not bring religion into this.","bad","Dismisses the client's frame. Meet them in their language, whatever yours is."]]},
+ {c:"After my tenth ayahuasca ceremony I saw that the ego is an illusion. So my anger at my dad isn't real.",o:[["Wow, that sounds like a profound awakening.","ok","Honours the experience but may collude with bypassing the anger."],["What happens in your body when you think about your dad right now?","good","Respects the experience while gently checking whether the anger has really gone or just gone underground."],["You're spiritually bypassing.","bad","Accurate jargon, delivered as a verdict. It shames rather than invites."]]},
+ {c:"I'm the one who keeps everyone together. If I fall apart, who will?",o:[["Who held you together when you were young?","good","Points to the parentified history with compassion, without rushing to change her role."],["You need to put yourself first.","bad","Instruction that triggers guilt in a parentified client. She'll agree and not do it."],["That sounds exhausting.","ok","Good emotional empathy and a fine first reflection. Follow it with curiosity."]]}];
+let sj=0,score=0;
+function drawSim(){
+  const s=SIM[sj];$("#simn").textContent=`Scenario ${sj+1} of ${SIM.length}`;$("#simscore").textContent=`Score ${score}`;
+  $("#simclient").innerHTML=`<small>Client</small>${esc(s.c)}`;
+  $("#simopts").innerHTML=s.o.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o[0])}</button>`).join("");
+  $("#simfb").innerHTML="";$("#simnext").hidden=true;
+}
+$("#simopts").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b||!$("#simnext").hidden)return;
+  const s=SIM[sj];$$("#simopts .opt").forEach((x,i)=>x.classList.add(s.o[i][1]));
+  const o=s.o[+b.dataset.i];if(o[1]==="good")score+=2;else if(o[1]==="ok")score+=1;
+  const best=s.o.find(x=>x[1]==="good");
+  $("#simfb").innerHTML=`<div class="fb"><b>${o[1]==="good"?"Strong choice.":o[1]==="ok"?"Partly there.":"Likely to close things down."}</b> ${o[2]}${o[1]!=="good"?`<br><br><b>Stronger:</b> “${esc(best[0])}” ${best[2]}`:""}</div>`;
+  $("#simscore").textContent=`Score ${score}`;$("#simnext").hidden=false;$("#simnext").textContent=sj===SIM.length-1?`Finish: ${score} of ${SIM.length*2}. Try again`:"Next scenario";});
+$("#simnext").addEventListener("click",()=>{if(sj===SIM.length-1){sj=0;score=0}else sj++;drawSim()});
+drawSim();
+
+const RW=[["Why did you do that?","What was happening inside you just before you did that?","“Why” triggers defence. “What” invites description."],["Don't you think you should leave him?","What do you notice when you imagine staying? And leaving?","Leading questions carry the helper's agenda."],["How did that make you feel? Sad?","What did you feel?","Offering the answer narrows it. Let them find the word."],["Have you tried meditation, journaling or exercise?","What has helped, even a little, before?","Stacked advice overwhelms. Their own resources come first."],["Is it because of your childhood?","When have you felt this way before?","Let them make the link; insight they discover sticks."],["You need to forgive her.","What would it cost you to let go of this right now?","Forgiveness pushed early becomes another performance."]];
+$("#rewrites").innerHTML=RW.map(r=>`<div class="panel"><p style="text-decoration:line-through;color:var(--mut)">“${r[0]}”</p><p style="font-weight:700;margin-top:6px">“${r[1]}”</p><p class="note" style="margin-top:6px">${r[2]}</p></div>`).join("");
+
+const QB=[
+ ["Opening","What feels most important to talk about today?","Lets the client set the agenda"],["Opening","What would make this hour worthwhile for you?","Clarifies hope and direction"],["Opening","Where would you like to start?","Hands control to the client"],
+ ["Somatic","What do you notice in your body as you say that?","Links story to sensation"],["Somatic","Where do you feel that most?","Locates the feeling"],["Somatic","If that tightness had a shape or colour, what would it be?","Brings in image (SIBAM)"],["Somatic","What happens if you let your breath slow down a little?","Tests regulation"],["Somatic","What does your body want to do right now?","Finds the incomplete response"],
+ ["Origin","When did you first feel this way?","Traces to source"],["Origin","How old do you feel right now?","Finds the younger part"],["Origin","Who in your family was allowed to feel this? Who wasn't?","Maps family rules on emotion"],
+ ["Belief","What does that say about you, if it's true?","Surfaces core belief"],["Belief","What are you afraid would happen if you stopped?","Finds the protective function"],["Belief","Whose voice is that?","Separates the inner critic from the self"],["Belief","Is that belief helping you now, or did it help you then?","Updates an old adaptation"],
+ ["Shadow","What do you judge most harshly in other people?","Finds projection"],["Shadow","What part of you are you most ashamed of? What does it need?","Turns towards the disowned"],["Shadow","Who do you secretly admire? What do they carry for you?","Finds the golden shadow"],["Shadow","If your anger could speak without consequence, what would it say?","Gives the disowned part a voice"],
+ ["Attachment","Who did you go to when you were scared as a child?","Maps the secure base"],["Attachment","What happens in you when someone gets close?","Explores closeness fears"],["Attachment","What did you have to give up to be loved?","Attachment versus authenticity"],["Attachment","Who looked after you when you looked after everyone?","Parentification"],
+ ["Meaning","What would you tell a friend in your situation?","Accesses self-compassion"],["Meaning","What does this pain ask of you?","Meaning-making"],["Meaning","What would change on an ordinary day if this healed?","Grounds integration"],
+ ["Challenge","Can I argue the other side for a moment?","Devil's advocate with consent"],["Challenge","What if the opposite were also true?","Loosens rigid beliefs"],["Challenge","What evidence would change your mind?","Tests certainty"],["Challenge","I notice we keep debating. What would happen if we stopped?","Names intellectual defence"],
+ ["Empathy","So from where you stand, it made sense to stay quiet. Is that right?","Cognitive empathy reflection"],["Empathy","That sounds so lonely.","Emotional empathy reflection"],["Empathy","What do you need from me right now?","Compassionate empathy"],
+ ["Integration","How are you different since the ceremony, on an ordinary day?","Integration after altered states"],["Integration","What did that experience ask you to change?","Turns insight into action"],["Integration","Who knows about this experience? Who could walk with you?","Community and grounding"],
+ ["Relational Gospel","Does that voice sound like the Father Jesus showed us?","Tests the accusing conscience"],["Relational Gospel","If Christ is already underneath this pain, what is he doing there?","Union in the black hole"],["Relational Gospel","What would it be like to agree to be loved right here?","Consent to received love"],["Relational Gospel","Where are you trying to earn what's already been given?","Ledger versus identity"],["Relational Gospel","What is your “I WILL BE” trying to cover up?","Names the false identity project"],["Relational Gospel","Who has spiritual authority over you, and who gave it to them?","New Covenant: no vertical authority"]];
+const QT=["All",...new Set(QB.map(q=>q[0]))];let qf="All";
+function drawQB(){
+  const s=$("#qsearch").value.toLowerCase().trim();
+  const list=QB.filter(q=>(qf==="All"||q[0]===qf)&&(!s||(q[1]+" "+q[2]+" "+q[0]).toLowerCase().includes(s)));
+  $("#qfilters").innerHTML=QT.map(t=>`<button class="chip" aria-pressed="${t===qf}" data-t="${t}">${t}</button>`).join("");
+  $("#qcount").textContent=`${list.length} question${list.length===1?"":"s"}`;
+  $("#qbank").innerHTML=list.map(q=>`<div class="qi"><div><q>${esc(q[1])}</q><small>${q[0]} · ${q[2]}</small></div><button class="btn sm ghost" style="color:var(--ink)" data-q="${esc(q[1])}">Copy</button></div>`).join("")||`<p class="muted">No questions match. Try another word.</p>`;
+}
+$("#qfilters").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){qf=b.dataset.t;drawQB()}});
+$("#qsearch").addEventListener("input",drawQB);
+$("#qbank").addEventListener("click",async e=>{const b=e.target.closest("button[data-q]");if(!b)return;try{await navigator.clipboard.writeText(b.dataset.q);b.textContent="Copied"}catch(err){b.textContent="Select to copy"}});
+drawQB();
+
+/* ---------- altered states ---------- */
+const ST=[
+ {t:"Shamanic and holotropic breathwork",w:"Sustained fast, deep breathing, often with music, in a group setting. Stanislav and Christina Grof developed holotropic breathwork; shamanic breathwork variants add ritual and intention.",o:"Emotional release, vivid imagery, a sense of contact with something larger, memories surfacing.",r:"Hyperventilation can cause tingling, cramping and dizziness. Not advised with heart disease, high blood pressure, epilepsy, pregnancy, glaucoma, recent surgery or a history of psychosis. Repeated catharsis can retraumatise without integration.",q:["What surfaced that you haven't had room to feel in ordinary life?","Are you returning to the breath to heal, or to feel something you can't feel otherwise?"]},
+ {t:"Ego death",w:"A temporary loss of the sense of a separate self, reported in deep meditation, psychedelic states, breathwork and near-death experiences.",o:"Profound peace, oneness, loss of fear of death, a lasting shift in perspective.",r:"It can also be terrifying, and leave depersonalisation, derealisation, anxiety or a fragile sense of self for weeks or months. Stanislav Grof called severe cases spiritual emergency.",q:["What part of you came back first? What part feels like it hasn't returned?","What helps you feel like you're in your body right now?"]},
+ {t:"Plant medicine, and too much of it",w:"Ayahuasca, psilocybin and other substances used in ceremonial settings, often in jungle retreats. Some people sit in many ceremonies in a short time, chasing the next breakthrough.",o:"Insight into childhood patterns, grief release, felt connection, motivation to change.",r:"Ayahuasca contains a MAOI and can interact dangerously with SSRIs and other medicines. Psychological destabilisation, unsafe facilitators and legal risk vary by country. Many ceremonies without integration can leave people ungrounded, spiritually inflated or disconnected from relationships: lots of opening, little rebuilding.",q:["How many ceremonies, and how much time between them to integrate?","What's different in your relationships now, not just in your understanding?"]}];
+$("#statecards").innerHTML=`<div class="grid3">${ST.map(s=>`<div class="panel"><h3>${s.t}</h3><p class="small" style="margin-top:8px">${s.w}</p><details class="acc" style="margin-top:12px"><summary>What it can open</summary><div><p class="small">${s.o}</p></div></details><details class="acc"><summary>Risks and cautions</summary><div><p class="small">${s.r}</p></div></details><details class="acc"><summary>Integration questions</summary><div><ul class="clean small">${s.q.map(x=>`<li>${x}</li>`).join("")}</ul></div></details></div>`).join("")}</div>`;
+const BCH=["I talk about my experiences more than I change my habits","I use “it's all ego” or “it's God's will” to skip difficult feelings","I'm planning the next ceremony or retreat before integrating the last one","People close to me say I've become harder to reach","I feel superior to people who haven't “woken up”","Anger or grief feels dangerous or “low vibration” to me","I have no one who can tell me hard things"];
+$("#bchecks").innerHTML=BCH.map((c,i)=>`<label><input type="checkbox" data-i="${i}"><span>${c}</span></label>`).join("");
+function drawB(){const n=$$("#bchecks input").filter(x=>x.checked).length;$("#bmeter").style.width=(n/BCH.length*100)+"%";$("#bnote").textContent=n>=4?`${n} of ${BCH.length}: the experiences may be serving as an escape. Slow down and find a grounded integration partner.`:n?`${n} of ${BCH.length}: some signs of bypassing. Worth bringing to a trusted person.`:"Tick any that feel true."}
+$("#bchecks").addEventListener("change",drawB);drawB();
+
+/* ---------- lenses ---------- */
+const LENS=[
+ ["Starting point","The self: a person with capacities that can be strengthened","Union: Christ already in the person, “and you never put him there”"],
+ ["Identity","Built and discovered through authenticity and self-acceptance","Given: sons and daughters from before time began; ontology, not ledger"],
+ ["View of pain","An adaptation and signal; information to listen to","The black hole: pain because we were made for relationship and are blind to it"],
+ ["The shadow","Disowned parts to integrate and reclaim","Parts we fear, already held from underneath by Christ; move towards them"],
+ ["The inner critic","Introjected voices; replace with self-compassion","The accusing conscience; not the Father's voice, and stripped of authority"],
+ ["Source of healing","Regulation, insight, self-compassion and relationship","Receiving the love the Father has for the Son, by agreeing to it"],
+ ["Role of the helper","Facilitator, mirror and co-regulator","Comes alongside, never above; no vertical spiritual authority"],
+ ["Goal","Wholeness, authenticity, agency, wellbeing","Being at home in the Trinity's love; at-one-ment lived out"],
+ ["Change process","Effortful practice and new choices","Participation and agreement more than effort; performance is the “I WILL BE”"],
+ ["Typical risk","Endless self-improvement; isolation as the self carries everything","Spiritual bypassing of the body; misused spiritual authority"]];
+let lv="both";
+function drawLens(){
+  $("#lens").innerHTML=`<div class="ls hd">Secular</div><div class="ld">Dimension</div><div class="lg hd">Relational Gospel</div>`+LENS.map(r=>`<div class="ls ${lv==='g'?'dim':''}">${r[1]}</div><div class="ld">${r[0]}</div><div class="lg ${lv==='s'?'dim':''}">${r[2]}</div>`).join("");
+}
+$("#lensseg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lv=b.dataset.v;$$("#lensseg button").forEach(x=>x.setAttribute("aria-selected",x===b));drawLens()});
+drawLens();
+const FS=[["Regulate","Slows the pace; notices Ruth's shallow breath; feet on the floor."],["Locate","“Where do you feel that voice in your body?” Chest, tight."],["Origin","“Whose voice does it sound like?” Her father's, critical and religious."],["Separate","Names it as an introjected critic, not Ruth herself."],["Self-compassion","Ruth practises speaking to the young girl as she would to a grandchild."]];
+const FG=[["Regulate","Same: safety first. Breath, presence, no rush."],["Locate","“Where do you feel it?” Chest, tight."],["Test the voice","“Does that sound like the Father Jesus showed us?” No; it sounds like her father, and the accuser."],["Union","Christ is already in her and underneath the tightness. She didn't put him there and can't lose him."],["Agree","Ruth prays: “I agree. Love me here.” Rest from serving for a season, not to earn, but to receive."]];
+function drawFlow(on){$("#flows").innerHTML=FS.map((f,i)=>`<div class="${on?'':'in'}"><b>${i+1}. ${f[0]}</b>${f[1]}</div>`).join("");$("#flowg").innerHTML=FG.map((f,i)=>`<div class="${on?'':'in'}"><b>${i+1}. ${f[0]}</b>${f[1]}</div>`).join("")}
+drawFlow(false);
+$("#playflow").addEventListener("click",()=>{drawFlow(true);const a=$$("#flows div"),b=$$("#flowg div");a.forEach((d,i)=>setTimeout(()=>{d.classList.add("in");b[i].classList.add("in")},350+i*700))});
+
+/* ---------- cases ---------- */
+const CASES=[
+ {n:"Ana",a:34,c:"--acc",t:"People-pleasing eldest daughter",tags:["Parentification","Attachment","Nervous system"],p:"Ana runs a nonprofit and is everyone's rock. She says yes to every request, then lies awake furious. She can't name a single thing she wants for herself.",m:["Sympathetic, with a fawn response","Anxious","Disowned anger and need","“I'm only loved when I'm useful”"],q:["Who looked after you when you looked after everyone?","What happens in your body right before you say yes?","If your anger could speak without consequence, what would it say?"],s:["Maps the fawn response and practises pausing before yes","Writes a letter, unsent, from her anger to her mother","Sets two boundaries a week and tolerates the guilt"],so:"Fewer resentful yeses within months. Guilt remains but no longer decides. She takes her first holiday without her phone.",g:["Explores the belief that God, too, needs her to be useful","Meditates on being wanted before time began, not for what she does","Lets Christ hold the furious, tired child underneath, without fixing her"],go:"Rest begins to feel like receiving rather than failing. Her serving continues but from fullness, and she can let the team carry more.",w:"Both helpers must avoid becoming one more person Ana takes care of."},
+ {n:"Marcus",a:41,c:"--sym",t:"The executive with a temper",tags:["Shadow","Devil's advocate","Nervous system"],p:"Marcus is brilliant and feared. He argues every point in meetings, loses his temper with his teenage son and calls anyone emotional “weak”.",m:["Frequent sympathetic spikes","Dismissive-avoidant","Projects disowned vulnerability onto “weak” people","“Needing is dangerous”"],q:["What do you judge most harshly in other people?","I notice we keep debating. What would happen if we stopped?","When did you learn that being soft wasn't safe?"],s:["Names the devil's-advocate habit as a defence","Tracks the body's early warning signs of anger","3-2-1 process on “weakness” reveals his own childhood fear"],so:"Fewer blow-ups; he apologises to his son for the first time. He still prefers logic, but can name feelings.",g:["Darkness as life without love: drive and talent turned into control","Serves rather than rules: asks one person a week how he can help","Brings the frightened boy to a Father who never turns his face away"],go:"He describes relief at not having to hold the world together. His team notices he listens. Control loosens as felt love grows.",w:"Marcus will try to debate either framework. Neither helper should take the bait."},
+ {n:"Leila",a:29,c:"--gos",t:"Thirty ceremonies in the jungle",tags:["Plant medicine","Ego death","Integration"],p:"Leila spent eight months at retreats in Peru and sat in about thirty ayahuasca ceremonies. She's back home, can't hold a job, feels nothing is real and says her family are “asleep”.",m:["Oscillates between dorsal and sympathetic","Fearful-avoidant","Spiritual superiority covering terror","“I don't belong anywhere”"],q:["What helps you feel you're in your body right now?","How are you different on an ordinary day, not in ceremony?","Who could walk with you through this, here at home?"],s:["Medical check; refers for depersonalisation assessment","Daily grounding: walking, cooking, sleep routine; no ceremonies for at least a year","Integration circle and slow reconnection with family"],so:"Depersonalisation eases over about six months. She keeps the insights she values but stops chasing new ones.",g:["Honours what she saw without making ceremony a ladder to God","The incarnation: God came into the body, so she can abide in hers","Christ found already in her, not reached through altered states"],go:"She describes relief at not needing to climb anymore. Ordinary life becomes a place of meeting rather than sleep.",w:"Risk is high: screen for psychosis and suicidality, and coordinate with medical care."},
+ {n:"Tom",a:52,c:"--dor",t:"Numb after divorce",tags:["Nervous system","Somatic","Grief"],p:"Since his divorce a year ago, Tom works, watches TV and sleeps. He says he feels “nothing at all” and can't cry, even at his father's funeral.",m:["Dorsal shutdown","Avoidant","Disowned grief and need","“If I start, I'll never stop”"],q:["What's the smallest thing that would feel a little more alive?","Where in your body is the heaviest place?","What would happen if a little of the grief came, just a drop?"],s:["Builds resources: walks with his dog, warmth, music","Somatic titration: a drop of grief, then back to the dog","Small connection: a weekly men's group"],so:"Tears come for the first time in month three. Sleep improves; he reconnects with his adult daughter.",g:["The same somatic pacing: theology doesn't override the body","Jesus wept: grief is not a lack of faith","Pictures the everlasting arms beneath the heaviness"],go:"He says the shutdown feels less like being abandoned and more like being held while he thaws.",w:"Screen for depression; dorsal states can look like calm but carry real risk."},
+ {n:"Priya",a:38,c:"--sec",t:"The coach who's burning out",tags:["Empathy","Helper's shadow"],p:"Priya is a gifted coach whose clients adore her. She absorbs their pain, can't stop thinking about them at night and has started to dread sessions.",m:["Chronic sympathetic, sliding to dorsal","Anxious","Rescuer shadow: needs to be needed","“My worth is how much I help”"],q:["What do you get from being the one who understands?","Where does a client's pain land in your body after a session?","Who supervises you?"],s:["Distinguishes cognitive, emotional and compassionate empathy","Supervision and a post-session release ritual","Reduces caseload; explores her own parentified history"],so:"Dread lifts. She says she's more effective now she's less involved.",g:["Recognises the saviour role belongs to Christ, already present in each client","Comes alongside clients rather than carrying them","Prays: “You're in them. I don't have to be their source.”"],go:"She describes a lightness in sessions; clients are encouraged to find Christ within rather than depending on her.",w:"Helpers' unhealed wounds show up as over-functioning. Everyone needs supervision."},
+ {n:"Josh",a:24,c:"--ven",t:"Addicted to the breakthrough",tags:["Breathwork","Bypassing"],p:"Josh does shamanic breathwork three times a week. He cries, shakes and feels euphoric afterwards, but between sessions he feels flat and anxious and has dropped out of university.",m:["Swings from sympathetic high to dorsal low","Anxious","Catharsis as escape","“I only feel alive when it's intense”"],q:["Are you returning to the breath to heal, or to feel something?","What feeling is waiting for you between sessions?","What would an ordinary good day look like?"],s:["Pauses intense breathwork; switches to gentle paced breathing","Explores the flatness as unprocessed grief over his parents' divorce","Rebuilds routine and returns to study part-time"],so:"Anxiety drops within weeks of stopping. The euphoria is missed, but ordinary days start to feel okay.",g:["Sees the peak-chasing as an “I WILL BE”: making his own light","Learns that union isn't a feeling he has to generate","Finds Christ in the flat, ordinary moments too"],go:"He stops measuring closeness to God by intensity. Calmer and more consistent.",w:"Check physical contraindications; repeated hyperventilation is not benign."},
+ {n:"Mei",a:45,c:"--sec",t:"“I don't need anyone”",tags:["Attachment","Compassionate Inquiry"],p:"Mei is a surgeon, single, highly self-sufficient. She developed an autoimmune condition last year and her doctor suggested she look at stress. She finds feelings “inefficient”.",m:["Sympathetic, masked as calm","Dismissive-avoidant","Disowned need for care","“I'm on my own, so I'd better be strong”"],q:["What did you have to give up to stay close to your parents?","When was the last time you let someone see you need something?","Can you say no to me right now?"],s:["Compassionate Inquiry into the “strong” adaptation","Reads The Body Keeps the Score and When the Body Says No","Practises asking for one small favour a week"],so:"She slowly lets a friend in during a flare-up. Symptoms are managed medically, and stress awareness helps her pace work.",g:["Aloneness in the middle of plenty: the black hole of Adam","Discovers she has never actually been alone: Christ in her","Lets the self-reliant part rest in being held"],go:"She describes being able to receive care without feeling weak. Prayer becomes less a duty and more a conversation.",w:"Don't present psychology or faith as a cure for autoimmune disease. Medical care first."},
+ {n:"Daniel",a:31,c:"--sym",t:"Frozen after the crash",tags:["Somatic","Trauma"],p:"Two years after a highway crash, Daniel panics on motorways, startles at horns and his hands lock on the wheel. He “knows” he's safe but his body doesn't.",m:["Sympathetic on driving; dorsal freeze at peak","Secure","Not much shadow; an incomplete defensive response","“The world can hit me any moment”"],q:["What does your body want to do right now?","As you picture the moment before impact, what do your arms want to do?","Can you feel the seat holding you now?"],s:["Somatic Experiencing: slowly completes the bracing push he couldn't make","Pendulates between the memory and the felt safety of the chair","Graded exposure on quiet roads"],so:"Trembling discharge in session four. He's back on the motorway within three months.",g:["The same somatic work: the body heals in its own way","Practises sensing Christ's peace in the body, not just in thought","Brings fear to the Father rather than shaming himself for it"],go:"Similar symptomatic outcome; he adds that he no longer feels his faith failed him.",w:"Clear single-incident trauma responds well to somatic work in both lenses."},
+ {n:"Ruth",a:58,c:"--gos",t:"The pastor's wife and the inner critic",tags:["Relational Gospel","Accusing conscience","Spiritual abuse"],p:"Ruth has served for thirty years. An inner voice says she's never enough. Her church's elders expect to approve her decisions, and remind her of confessed sins when she disagrees.",m:["Sympathetic, with dorsal exhaustion","Anxious","Disowned anger at authority","“God barely tolerates me”"],q:["Whose voice is that?","Does that sound like the Father Jesus showed us?","Who has spiritual authority over you, and who gave it to them?"],s:["Names the critic as an introjected parent","Self-compassion practice for the young girl","Boundaries with the elders; considers leaving the church"],so:"Inner critic quietens; she steps back from leadership. Faith feels confusing for a while, but less frightening.",g:["The accusing conscience is not the Father; it entered with the serpent","New Covenant: no one teaches her “know the Lord”; Christ guides from within","Sins remembered no more: confessed sins can't be used against her"],go:"She describes being able to say no to the elders without fear. Her faith deepens, rooted in love rather than threat.",w:"Spiritual abuse can need specialist support. Don't rush a decision about leaving."},
+ {n:"Sam",a:36,c:"--ven",t:"Authentic power, controlling partner",tags:["Gary Zukav","Shadow"],p:"Sam has read The Seat of the Soul many times and talks fluently about intention and authentic power. His partner says he uses spiritual language to win arguments and never admits fault.",m:["Sympathetic, masked as serene","Dismissive-avoidant","Disowned fear and need, projected as others' “low vibration”","“If I'm aligned, I can't be wrong”"],q:["What happens in your body when your partner says you hurt her?","What intention was underneath that, honestly: love or fear?","What part of you is afraid of being wrong?"],s:["Uses Zukav's own emotional awareness to feel his fear","3-2-1 process on his partner's “negativity”","Couples work on repair"],so:"He apologises without a spiritual frame for the first time. The couple stays together and fights less.",g:["Self-made light as a subtle darkness: an “I WILL BE”","Receiving love rather than achieving alignment","Learning he can be wrong and still be loved"],go:"He describes letting go of needing to be spiritually right. Humility feels like relief.",w:"Spiritual language can be used to control. Check the partner's safety."},
+ {n:"Elena",a:27,c:"--dor",t:"After the ego death",tags:["Ego death","Spiritual emergency"],p:"At a weekend psilocybin retreat, Elena experienced total dissolution of self. It was ecstatic, then terrifying. Six weeks later she feels unreal, panics at night and fears she's “broken her mind”.",m:["Sympathetic panic, dorsal unreality","Secure before; now shaken","Terror of annihilation","“I could disappear”"],q:["What part of you came back first?","What helps you feel you're in your body?","What would help you feel safe tonight?"],s:["Normalises spiritual emergency; medical review","Grounding: cold water, weighted blanket, feet on the floor","Slow integration therapy; no substances"],so:"Symptoms fade over three months. She remembers the experience as meaningful but humbling.",g:["The self isn't dissolved but held: union with distinction, not porridge","Christ holds her together; she doesn't have to","Simple embodied prayer, with breath and touch"],go:"She finds comfort that love needs distinction; she is meant to be a distinct person, loved.",w:"Persistent depersonalisation or psychotic symptoms need psychiatric assessment."},
+ {n:"Kofi",a:47,c:"--acc",t:"Why the pain, not why the drink",tags:["Compassionate Inquiry","Addiction"],p:"Kofi drinks a bottle of wine every night. He's tried to stop many times. He says, “I just like it.” His father drank, and Kofi left home at sixteen.",m:["Sympathetic by day, dorsal by night","Avoidant","Disowned grief and fury at his father","“I can't trust anyone, so I'll soothe myself”"],q:["What does the wine give you, in that moment?","What would you have to feel if you didn't drink tonight?","How old do you feel when the craving comes?"],s:["Medically supported reduction; mutual-help group","Compassionate Inquiry into the sixteen-year-old's loss","Builds other soothing: running, music, a sponsor"],so:"Sober for eight months with one relapse. He grieves his father for the first time.",g:["Not more morality: focus on the root, not the fruit","The black hole met by Christ, who has gone deeper than his deepest pain","Community and confession without shame"],go:"He describes the craving as a signal of the ache rather than proof he's bad. Sober, with a church recovery group.",w:"Alcohol withdrawal can be dangerous. Medical support first in both lenses."}];
+const CT=["All",...new Set(CASES.flatMap(c=>c.tags))];let cf="All",copen=-1,cview="both";
+function drawCases(){
+  $("#cfilters").innerHTML=CT.map(t=>`<button class="chip" aria-pressed="${t===cf}" data-t="${t}">${t}</button>`).join("");
+  const list=CASES.map((c,i)=>[c,i]).filter(([c])=>cf==="All"||c.tags.includes(cf));
+  $("#clist").innerHTML=list.map(([c,i])=>`<button class="case" data-i="${i}" style="--c:var(${c.c})"><span class="top"><span class="av">${c.n[0]}</span><span><b>${c.n}, ${c.a}</b><br><span class="muted small">${c.t}</span></span></span><span class="small">${c.p.split(". ")[0]}.</span><span class="chips">${c.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</span></button>`).join("");
+}
+function drawDetail(){
+  if(copen<0){$("#cdetail").innerHTML="";return}
+  const c=CASES[copen];
+  const col=(k,title,steps,out)=>`<div class="panel ${k==='s'?'col-s':'col-g'}"><span class="tag ${k}">${title}</span><ol style="margin:10px 0;padding-left:20px">${steps.map(x=>`<li style="margin:5px 0">${x}</li>`).join("")}</ol><p class="small muted" style="font-weight:700">Composite outcome</p><p>${out}</p></div>`;
+  $("#cdetail").innerHTML=`<div class="cdet">
+   <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:start"><div><h2>${c.n}, ${c.a}: ${c.t}</h2><p style="margin-top:8px;max-width:70ch">${c.p}</p></div><button class="btn sm ghost" id="cclose" style="color:var(--ink)">Close</button></div>
+   <h4 style="margin:18px 0 8px">The map</h4>
+   <div class="map4"><div><small>Nervous system</small>${c.m[0]}</div><div><small>Attachment</small>${c.m[1]}</div><div><small>Shadow</small>${c.m[2]}</div><div><small>Core belief</small>${c.m[3]}</div></div>
+   <h4 style="margin:18px 0 8px">Questions that opened it up</h4>
+   <div class="qlist">${c.q.map(q=>`<div class="qi"><q>${q}</q></div>`).join("")}</div>
+   <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin:20px 0 10px"><h4>Two approaches</h4><div class="seg" role="tablist" id="cseg"><button role="tab" data-v="both" aria-selected="${cview==='both'}">Side by side</button><button role="tab" data-v="s" aria-selected="${cview==='s'}">Secular</button><button role="tab" data-v="g" aria-selected="${cview==='g'}">Relational Gospel</button></div></div>
+   <div class="${cview==='both'?'grid2':''}">${cview!=='g'?col("s","Secular approach",c.s,c.so):""}${cview!=='s'?col("g","Relational Gospel approach",c.g,c.go):""}</div>
+   <p class="crisis small" style="margin-top:14px"><b>Watch for:</b> ${c.w}</p>
+   <p class="note" style="margin-top:8px">Composite case. Outcomes are illustrative, not predictions.</p></div>`;
+}
+$("#cfilters").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){cf=b.dataset.t;drawCases()}});
+$("#clist").addEventListener("click",e=>{const b=e.target.closest(".case");if(!b)return;copen=+b.dataset.i;drawDetail();$("#cdetail").scrollIntoView({behavior:"smooth",block:"start"})});
+$("#cdetail").addEventListener("click",e=>{if(e.target.id==="cclose"){copen=-1;drawDetail();return}const b=e.target.closest("#cseg button");if(b){cview=b.dataset.v;drawDetail()}});
+drawCases();
+
+/* ---------- journal ---------- */
+const JP=["What did I feel in my body today, and where?","Who triggered me, and what might I be projecting?","What did I learn as a child about needing people?","What am I working hard to earn that might already be given?","What does the youngest part of me need right now?","What happened after my last ceremony or breathwork, on an ordinary day?","Where did I say yes when I meant no?","Whose voice is my inner critic?"];
+$("#jprompt").innerHTML=JP.map(p=>`<option>${esc(p)}</option>`).join("");
+let J=store.get("iws-journal",[]);
+function drawJ(){$("#jlist").innerHTML=J.length?J.map((e,i)=>`<div class="entry"><small>${esc(e.d)} · ${esc(e.s)}</small><p style="font-weight:700;margin:4px 0">${esc(e.p)}</p><p style="white-space:pre-wrap">${esc(e.t)}</p><button class="btn sm ghost" style="color:var(--ink);margin-top:8px" data-del="${i}">Delete</button></div>`).join(""):`<p class="muted">No entries yet. Your first one will appear here.</p>`}
+$("#jtext").value=store.get("iws-draft","");
+$("#jtext").addEventListener("input",()=>store.set("iws-draft",$("#jtext").value));
+$("#jsave").addEventListener("click",()=>{const t=$("#jtext").value.trim();if(!t){$("#jmsg").textContent="Write something first.";return}
+  const d=new Date();J.unshift({d:d.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})+" "+d.toLocaleTimeString(undefined,{hour:"2-digit",minute:"2-digit"}),s:$("#jstate").value,p:$("#jprompt").value,t});
+  store.set("iws-journal",J);$("#jtext").value="";store.set("iws-draft","");$("#jmsg").textContent="Saved in this browser.";drawJ()});
+$("#jlist").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;J.splice(+b.dataset.del,1);store.set("iws-journal",J);drawJ()});
+drawJ();
+
+route();
+}
+</script>
+</body>
+</html>
