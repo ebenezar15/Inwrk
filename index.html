@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Inner Work Studio</title>
-<meta name="claude:search" content="An interactive guide to inner work, shadow work and inner healing, for doing the work yourself and for counsellors and coaches learning to ask better questions. It includes a nervous-system check-in, breath pacer, somatic body map, shadow projection worksheet, attachment map, compassionate inquiry walkthrough, brain-rewiring pathways and a 66-day tracker, a boundaries script builder, a study of Unwanted by Jay Stringer, a question lab with practice scenarios, and twenty composite case studies with session dialogues. Each case contrasts a secular coaching approach with a Relational Gospel approach. Deep green and coral, animated diagrams, like a learning app or workbook.">
+<meta name="claude:search" content="An interactive guide to inner work, shadow work and inner healing, for doing the work yourself and for counsellors and coaches learning to ask better questions. It includes a nervous-system check-in, breath pacer, somatic body map, shadow projection worksheet, attachment map, compassionate inquiry walkthrough, brain-rewiring pathways and a 66-day tracker, a boundaries script builder, a flow and performance room with a challenge-skill map and focus timer, a study of Unwanted by Jay Stringer, a question lab with practice scenarios, and twenty composite case studies with session dialogues. Each case contrasts a secular coaching approach with a Relational Gospel approach. Deep green and coral, animated diagrams, like a learning app or workbook.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
 <style>
@@ -277,6 +277,9 @@ footer .grid2 p{font-size:15px}
 .cnode{cursor:pointer}
 .cnode circle{transition:r .3s}
 .cnode.on circle{stroke:var(--ink);stroke-width:3}
+.timer2{font:700 54px var(--fd);text-align:center;margin:14px 0 4px;font-variant-numeric:tabular-nums}
+.fsec{cursor:pointer;transition:opacity .2s}
+.fsec:hover{opacity:.85}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.flow div{opacity:1;transform:none}}
 </style>
 </head>
@@ -959,6 +962,122 @@ footer .grid2 p{font-size:15px}
   </div>
 </section>
 
+<!-- FLOW -->
+<section class="view" id="v-flow" data-title="Flow and performance" hidden>
+  <div class="band"><div class="wrap vhead">
+    <h1>Flow and performance: <em>fully absorbed, fully yourself</em></h1>
+    <p>Mihaly Csikszentmihalyi called flow “optimal experience”: so absorbed in a challenging task that time bends and self-consciousness fades. Flow isn't a trick; it follows conditions you can set up, a nervous system that feels safe enough, and a cycle that includes struggle and recovery.</p>
+  </div></div>
+  <div class="wrap">
+    <div class="sec grid2">
+      <div>
+        <h2>Find your channel</h2>
+        <p class="sub">Massimini and Carli's eight-channel model maps experience by challenge and skill. Flow lives where both are high. Move the sliders for a task you have in mind.</p>
+        <svg viewBox="0 0 400 400" id="fwheel" style="width:100%;max-width:440px;height:auto;display:block;margin:auto" aria-label="Eight-channel flow model with your position"></svg>
+      </div>
+      <div class="panel">
+        <label class="f">Challenge of the task <input type="range" id="fch" min="0" max="100" value="80"></label>
+        <label class="f" style="margin-top:10px">Your skill for it <input type="range" id="fsk" min="0" max="100" value="45"></label>
+        <div id="finfo" style="margin-top:14px" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>The conditions for flow</h2>
+      <p class="sub">From Csikszentmihalyi's research. Tick the ones present in your task to see how ready it is.</p>
+      <div class="grid2">
+        <div class="panel"><div class="checks" id="fconds"></div></div>
+        <div class="panel"><div class="meter"><i id="fmeter"></i></div><p id="fcnote" style="margin-top:10px" aria-live="polite"></p><p class="note" style="margin-top:10px">A common coaching rule of thumb, popularised by Steven Kotler, is to set the challenge slightly beyond current skill, often quoted as about 4 percent. Treat the number as a metaphor: a stretch, not a leap.</p></div>
+      </div>
+    </div>
+
+    <div class="sec grid2">
+      <div>
+        <h2>The flow cycle</h2>
+        <p class="sub">Herbert Benson's work on the relaxation response, popularised by Kotler, describes four stages. People often quit in the struggle stage, which is the doorway.</p>
+        <svg viewBox="0 0 400 400" id="fcyc" style="width:100%;max-width:420px;height:auto;display:block;margin:auto" aria-label="Flow cycle: struggle, release, flow, recovery"></svg>
+      </div>
+      <div class="panel">
+        <h3>Focus block timer</h3>
+        <p class="muted small" style="margin:6px 0 10px">One uninterrupted block, phone in another room. The ring shows the likely phase.</p>
+        <div class="seg" role="tablist" id="flen"><button role="tab" aria-selected="false" data-m="25">25 min</button><button role="tab" aria-selected="true" data-m="50">50 min</button><button role="tab" aria-selected="false" data-m="90">90 min</button></div>
+        <p class="timer2" id="ftime">50:00</p>
+        <p id="fphase" style="text-align:center;font-weight:700" aria-live="polite">Ready</p>
+        <div style="display:flex;gap:8px;justify-content:center;margin-top:10px"><button class="btn sm" id="fgo">Start</button><button class="btn sm ghost" id="fstop" style="color:var(--ink)">Reset</button></div>
+        <div id="fstageinfo" class="out" style="margin-top:14px"></div>
+      </div>
+    </div>
+
+    <div class="sec grid2">
+      <div class="panel">
+        <h3>Arousal and performance</h3>
+        <p class="muted small" style="margin:6px 0 10px">The Yerkes–Dodson curve: performance rises with arousal up to a point, then falls. Complex tasks peak at lower arousal than simple ones.</p>
+        <div class="seg" role="tablist" id="ytask"><button role="tab" aria-selected="true" data-t="complex">Complex task</button><button role="tab" aria-selected="false" data-t="simple">Simple task</button></div>
+        <svg viewBox="0 0 400 200" id="yd" style="width:100%;height:auto;margin-top:10px" aria-label="Inverted U curve of arousal and performance"></svg>
+        <label class="f">Your arousal right now <input type="range" id="yar" min="0" max="100" value="80"></label>
+        <p class="note" id="ynote" aria-live="polite"></p>
+      </div>
+      <div class="panel">
+        <h3>The inner game</h3>
+        <p class="muted small" style="margin:6px 0 10px">Timothy Gallwey: Performance = Potential − Interference. Coaching often works best by removing interference, not adding instruction. Tick what gets in the way.</p>
+        <div class="checks" id="interf"></div>
+        <div class="res" style="margin-top:12px"><div><span>Potential</span><div class="bar"><i style="width:100%;background:var(--sec)"></i></div></div><div><span>Interference</span><div class="bar"><i id="ibar" style="background:var(--acc)"></i></div></div><div><span>Performance</span><div class="bar"><i id="pbar" style="background:var(--ven)"></i></div></div></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>Flow, the nervous system and the brain</h2>
+      <div class="grid3">
+        <div class="panel"><h4>A blended state</h4><p class="small" style="margin-top:6px">In polyvagal terms, flow combines ventral safety with sympathetic energy. Deb Dana calls this play. Too much threat tips into anxiety; too little energy into boredom.</p></div>
+        <div class="panel"><h4>Quieting the critic</h4><p class="small" style="margin-top:6px">Arne Dietrich's transient hypofrontality hypothesis suggests parts of the prefrontal cortex quiet down in flow, which may explain the loss of self-consciousness and time sense. Still debated.</p></div>
+        <div class="panel"><h4>Reward chemistry</h4><p class="small" style="margin-top:6px">Dopamine and norepinephrine sharpen attention and reward progress. Popular accounts list more chemicals than the research firmly supports, so hold specific claims loosely.</p></div>
+      </div>
+    </div>
+
+    <div class="sec grid2">
+      <div class="panel">
+        <h2 style="font-size:26px">Pre-performance routine</h2>
+        <p class="muted small" style="margin:6px 0 14px">Sport psychologists use routines to move from worry into focus. Build yours.</p>
+        <div style="display:grid;gap:10px">
+          <label class="f">What are you performing? <input type="text" id="pr1" placeholder="a keynote talk"></label>
+          <label class="f">A body anchor <input type="text" id="pr2" placeholder="feet heavy, three slow out-breaths"></label>
+          <label class="f">A cue word <input type="text" id="pr3" placeholder="steady"></label>
+          <label class="f">One focus point <input type="text" id="pr4" placeholder="the first person I'll look at"></label>
+          <button class="btn sm" id="prgo">Build my routine</button>
+        </div>
+      </div>
+      <div class="panel"><h3>Your routine</h3><div class="out" id="prout" style="margin-top:10px">Fill in the form to build it.</div></div>
+    </div>
+
+    <div class="sec">
+      <h2>How to coach someone into flow</h2>
+      <p class="sub">A five-part session shape. Tap through.</p>
+      <div class="stepper">
+        <div class="slist" id="fcs" role="tablist"></div>
+        <div class="panel"><h3 id="fcst"></h3><p class="muted" id="fcsd" style="margin-top:6px"></p><div class="talk" id="fcstalk"></div></div>
+      </div>
+    </div>
+
+    <div class="sec grid2">
+      <div class="panel">
+        <h3>The shadow of flow</h3>
+        <ul class="clean">
+          <li><b>Dark flow:</b> Natasha Dow Schüll's “machine zone” in gambling shows absorption can be engineered to keep people stuck. Gaming and scrolling can do the same.</li>
+          <li><b>Performance as identity:</b> when worth depends on peak states, ordinary days feel like failure.</li>
+          <li><b>Workaholism:</b> chasing flow can hide avoidance of relationships and rest.</li>
+          <li><b>Burnout:</b> skipping the recovery stage of the cycle.</li>
+        </ul>
+        <p class="note" style="margin-top:10px">Ask: does this absorption leave me more alive and connected, or more depleted and alone?</p>
+      </div>
+      <div class="panel">
+        <h3>Two lenses on performance</h3>
+        <p class="small" style="margin-top:8px"><span class="tag s">Secular</span> Flow is optimal experience and a path to mastery and meaning. Grow it through deliberate practice (Anders Ericsson), clear goals, feedback and recovery. Carol Dweck's growth mindset is a useful frame, though its effects in studies are smaller than first claimed.</p>
+        <p class="small" style="margin-top:10px"><span class="tag g">Relational Gospel</span> Work <i>from</i> acceptance, not <i>for</i> it. Jesus says fruit comes from abiding (John 15:5): staying, not straining. Performance driven by a hidden “I AM NOT” becomes an “I WILL BE” project. Flow can be a taste of the Trinity's joyful self-giving, and Sabbath keeps recovery in the cycle.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- LENSES -->
 <section class="view" id="v-lenses" data-title="Two lenses" hidden>
   <div class="band"><div class="wrap vhead">
@@ -1116,8 +1235,9 @@ const ICON={
  brain:`<svg viewBox="0 0 48 48"><path d="M8 24 C 18 24, 20 10, 40 10" stroke="var(--dor)" stroke-width="5" fill="none"/><path d="M8 24 C 18 24, 20 38, 40 38" stroke="var(--ven)" stroke-width="3" fill="none"/><circle cx="8" cy="24" r="6" fill="var(--acc)"/></svg>`,
  unwanted:`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" fill="none" stroke="var(--gos)" stroke-width="3" stroke-dasharray="5 4"/><circle cx="24" cy="7" r="5" fill="var(--acc)"/><path d="M18 24h12M24 18v12" stroke="var(--ink)" stroke-width="3"/></svg>`,
  boundaries:`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="none" stroke="var(--sec)" stroke-width="4"/><circle cx="24" cy="24" r="7" fill="var(--acc)"/></svg>`,
+ flow:`<svg viewBox="0 0 48 48"><path d="M4 30 Q14 14 24 30 T44 30" fill="none" stroke="var(--ven)" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="12" r="6" fill="var(--acc)"/></svg>`,
  journal:`<svg viewBox="0 0 48 48"><path d="M10 6h24l6 6v30H10z" fill="var(--accsoft)" stroke="var(--acc)" stroke-width="2"/><path d="M16 20h16M16 27h16M16 34h10" stroke="var(--ink)" stroke-width="2"/></svg>`};
-const TILES=[["nervous","Nervous system","Polyvagal ladder, window of tolerance and a breath pacer"],["somatic","Somatic","Peter Levine's pendulation, body map and SIBAM"],["shadow","Shadow work","Iceberg layers, projection finder and the 3-2-1 process"],["inquiry","Compassionate Inquiry","Gabor Maté's method, step by step"],["attachment","Attachment","Map your style; spot parentification"],["questions","Question lab","Practise asking; empathy and devil's advocate"],["states","Altered states","Breathwork, ego death, plant medicine, Gary Zukav"],["lenses","Two lenses","Secular and Relational Gospel coaching compared"],["cases","Case studies","Twenty composites with session dialogues in both lenses"],["brain","Brain and rewiring","Watch pathways change; plan and track your rewiring"],["unwanted","Unwanted","Jay Stringer: unwanted sexual behaviour as a map"],["boundaries","Boundaries","Script builder, ladder and daily-life boundaries"],["journal","Journal","Prompts and private entries"]];
+const TILES=[["nervous","Nervous system","Polyvagal ladder, window of tolerance and a breath pacer"],["somatic","Somatic","Peter Levine's pendulation, body map and SIBAM"],["shadow","Shadow work","Iceberg layers, projection finder and the 3-2-1 process"],["inquiry","Compassionate Inquiry","Gabor Maté's method, step by step"],["attachment","Attachment","Map your style; spot parentification"],["questions","Question lab","Practise asking; empathy and devil's advocate"],["states","Altered states","Breathwork, ego death, plant medicine, Gary Zukav"],["lenses","Two lenses","Secular and Relational Gospel coaching compared"],["cases","Case studies","Twenty-two composites with session dialogues in both lenses"],["brain","Brain and rewiring","Watch pathways change; plan and track your rewiring"],["unwanted","Unwanted","Jay Stringer: unwanted sexual behaviour as a map"],["boundaries","Boundaries","Script builder, ladder and daily-life boundaries"],["flow","Flow and performance","Channel map, flow cycle timer, routines and coaching"],["journal","Journal","Prompts and private entries"]];
 $("#tiles").innerHTML=TILES.map(t=>`<a class="tile" href="#${t[0]}">${ICON[t[0]]}<b>${t[1]}</b><span>${t[2]}</span></a>`).join("");
 
 /* ---------- nervous ---------- */
@@ -1278,7 +1398,7 @@ const QB=[
  ["Challenge","Can I argue the other side for a moment?","Devil's advocate with consent"],["Challenge","What if the opposite were also true?","Loosens rigid beliefs"],["Challenge","What evidence would change your mind?","Tests certainty"],["Challenge","I notice we keep debating. What would happen if we stopped?","Names intellectual defence"],
  ["Empathy","So from where you stand, it made sense to stay quiet. Is that right?","Cognitive empathy reflection"],["Empathy","That sounds so lonely.","Emotional empathy reflection"],["Empathy","What do you need from me right now?","Compassionate empathy"],
  ["Integration","How are you different since the ceremony, on an ordinary day?","Integration after altered states"],["Integration","What did that experience ask you to change?","Turns insight into action"],["Integration","Who knows about this experience? Who could walk with you?","Community and grounding"],
- ["Relational Gospel","Does that voice sound like the Father Jesus showed us?","Tests the accusing conscience"],["Relational Gospel","If Christ is already underneath this pain, what is he doing there?","Union in the black hole"],["Relational Gospel","What would it be like to agree to be loved right here?","Consent to received love"],["Relational Gospel","Where are you trying to earn what's already been given?","Ledger versus identity"],["Relational Gospel","What is your “I WILL BE” trying to cover up?","Names the false identity project"],["Relational Gospel","Who has spiritual authority over you, and who gave it to them?","New Covenant: no vertical authority"],["Boundaries","What does your resentment tell you about a boundary you need?","Resentment as a signal"],["Boundaries","What would you do differently if their disappointment didn't frighten you?","Separates boundary from fear"],["Boundaries","What will you do, rather than what do you need them to do?","Turns a demand into a boundary"],["Rewiring","What do you practise most often without meaning to?","Finds the strongest pathway"],["Rewiring","What would the new response look like, in one small step?","Makes change concrete"],["Rewiring","What good moment today could you let sink in for 20 seconds?","Taking in the good"],["Unwanted","What emotion was there just before the urge?","Finds the driver"],["Unwanted","What does it give you that life isn't giving you?","Finds the function"],["Unwanted","Where does your life feel purposeless right now?","Futility"]];
+ ["Relational Gospel","Does that voice sound like the Father Jesus showed us?","Tests the accusing conscience"],["Relational Gospel","If Christ is already underneath this pain, what is he doing there?","Union in the black hole"],["Relational Gospel","What would it be like to agree to be loved right here?","Consent to received love"],["Relational Gospel","Where are you trying to earn what's already been given?","Ledger versus identity"],["Relational Gospel","What is your “I WILL BE” trying to cover up?","Names the false identity project"],["Relational Gospel","Who has spiritual authority over you, and who gave it to them?","New Covenant: no vertical authority"],["Boundaries","What does your resentment tell you about a boundary you need?","Resentment as a signal"],["Boundaries","What would you do differently if their disappointment didn't frighten you?","Separates boundary from fear"],["Boundaries","What will you do, rather than what do you need them to do?","Turns a demand into a boundary"],["Rewiring","What do you practise most often without meaning to?","Finds the strongest pathway"],["Rewiring","What would the new response look like, in one small step?","Makes change concrete"],["Rewiring","What good moment today could you let sink in for 20 seconds?","Taking in the good"],["Unwanted","What emotion was there just before the urge?","Finds the driver"],["Unwanted","What does it give you that life isn't giving you?","Finds the function"],["Unwanted","Where does your life feel purposeless right now?","Futility"],["Flow","When did you last lose track of time doing something?","Finds past flow"],["Flow","What would make this 10 percent harder, or easier?","Calibrates challenge to skill"],["Flow","What usually interrupts you first?","Finds interference"],["Flow","Are you working from acceptance or for it?","Performance identity"]];
 const QT=["All",...new Set(QB.map(q=>q[0]))];let qf="All";
 function drawQB(){
   const s=$("#qsearch").value.toLowerCase().trim();
@@ -1372,6 +1492,12 @@ const DLG={
  Nina:{s:[["c","I hate her, and then I hate myself for hating her."],["h","Who did you get to be a child with?"],["c","No one. I raised the boys."],["h","So you're grieving twice: the mother you're losing, and the one you never had."]],g:[["c","A good daughter wouldn't feel this."],["h","Who's holding you while you hold her?"],["c","I don't let anyone."],["h","What if you're held whether you allow it or not, and you can stop being everyone's saviour?"],["c","I'd ask my brothers for help."]]},
  Chris:{s:[["h","Where did you sit when you walked in here?"],["c","Back to the wall, facing the door. Always."],["h","That kept you alive over there. Can we notice it with respect, not shame?"],["c","…Nobody's ever said it kept me alive."]],g:[["c","God can't love what I did."],["h","Nothing you did is deeper than where Christ went. He went to the bottom of human violence."],["c","Even that?"],["h","Even that. Not to excuse it, but so you're not alone in it."],["c","I don't know what to do with that yet."]]},
  Maya:{s:[["c","I feel nothing when I hold her. What kind of mother is that?"],["h","A mother who might have postnatal depression, which is common and treatable. Can we get you seen this week?"],["c","I thought I was just bad at this."],["h","You're not bad. You're unwell and you need care. Who's mothering you right now?"]],g:[["c","I should be grateful. God gave me this baby."],["h","Gratitude and depression can sit side by side. Let's get you medical care first."],["c","Okay."],["h","And you're a daughter too, loved before you give anything. Can we let your church bring meals?"]]}};
+CASES.push(
+ {n:"Jade",a:26,c:"--sym",t:"The athlete who chokes",tags:["Flow","Performance","Nervous system"],p:"Jade is a talented tennis player who plays freely in practice and tightens up in matches. In big moments her arm feels like it belongs to someone else, and she's started to dread tournaments.",m:["Sympathetic, over-aroused under pressure","Anxious","Disowned fear of disappointing her father, her first coach","“If I lose, I'm worthless”"],q:["What happens in your body on a break point?","Who do you see in the stands, even when they aren't there?","When was tennis last fun?"],s:["Pre-serve routine: breath, cue word, one focus point","Yerkes–Dodson: learns to bring arousal down, not up","Separates her worth from results; works on the father relationship"],so:"She still feels nerves, but plays through them. Wins a regional title and says she enjoyed it.",g:["Explores the “I AM NOT” beneath the need to win","Plays from acceptance rather than for it","A simple pre-match prayer: “I'm already loved; let's play.”"],go:"She describes freedom on court she hadn't felt since childhood. Losses still hurt but don't define her.",w:"Check for over-training, disordered eating and coach or parent pressure."},
+ {n:"Owen",a:44,c:"--ven",t:"Chasing the zone into burnout",tags:["Flow","Performance","Burnout"],p:"Owen is a software founder who lives for deep-work flow. He codes through the night, skips meals and feels flat and irritable on days he can't get into the zone. His marriage is strained and he hasn't taken a holiday in three years.",m:["Sympathetic drive, crashing into dorsal","Avoidant","Disowned need for rest and closeness","“I only matter when I'm producing”"],q:["What happens inside you on a day with no flow?","What is the recovery stage of your cycle?","Who do you go into the zone to get away from?"],s:["Teaches the full flow cycle, including recovery","Hard stop time and one full day off a week","Couples work; explores flow as avoidance"],so:"Productivity holds steady on fewer hours. He sleeps better and his marriage stabilises.",g:["Performance identity as an “I WILL BE” project","Sabbath as trust: the world is held without him","Abiding before producing: fruit from staying, not straining"],go:"He says rest stopped feeling like losing. Flow is still a joy but no longer his source of worth.",w:"Screen for stimulant misuse and depression behind high-performance presentations."});
+Object.assign(DLG,{
+ Jade:{s:[["h","On a break point, what's the first thing you notice in your body?"],["c","My shoulder goes tight. My breath goes high."],["h","Let's build a routine for that moment: one long exhale, your cue word, and your eyes on the strings."],["c","What's the cue word?"],["h","You choose. Something that feels like practice, when you're free."],["c","“Loose.”"]],g:[["c","If I lose, I've wasted everything Dad gave up for me."],["h","Were you loved before you ever won a match?"],["c","…By Mum, yes. Dad, I'm not sure."],["h","What if there's a Father whose love was never on the scoreboard?"],["c","Then I could just play."]]},
+ Owen:{s:[["c","Flow is the only time I feel alive."],["h","And afterwards?"],["c","Empty. Snappy with my wife."],["h","That's the recovery stage asking for attention. What would a real recovery look like after a big build?"],["c","Sleep. Dinner with her. Not opening my laptop."]],g:[["h","What happens inside you on a day with no output?"],["c","I feel like I don't exist."],["h","That sounds like an old “I AM NOT”. What if you exist, and are loved, on the days you produce nothing?"],["c","Then a Sunday off wouldn't terrify me."]]}});
 CASES.forEach(c=>{const d=DLG[c.n];if(d){c.ds=d.s;c.dg=d.g}});
 
 const CT=["All",...new Set(CASES.flatMap(c=>c.tags))];let cf="All",copen=-1,cview="both";
@@ -1402,7 +1528,7 @@ $("#cdetail").addEventListener("click",e=>{if(e.target.id==="cclose"){copen=-1;d
 drawCases();
 
 /* ---------- journal ---------- */
-const JP=["What did I feel in my body today, and where?","Who triggered me, and what might I be projecting?","What did I learn as a child about needing people?","What am I working hard to earn that might already be given?","What does the youngest part of me need right now?","What happened after my last ceremony or breathwork, on an ordinary day?","Where did I say yes when I meant no?","Whose voice is my inner critic?","Where did I feel resentment today, and what boundary is it pointing to?","What new response did I practise today, and how did it feel?","After a struggle: what was I feeling, and what was I really longing for?"];
+const JP=["What did I feel in my body today, and where?","Who triggered me, and what might I be projecting?","What did I learn as a child about needing people?","What am I working hard to earn that might already be given?","What does the youngest part of me need right now?","What happened after my last ceremony or breathwork, on an ordinary day?","Where did I say yes when I meant no?","Whose voice is my inner critic?","Where did I feel resentment today, and what boundary is it pointing to?","What new response did I practise today, and how did it feel?","After a struggle: what was I feeling, and what was I really longing for?","When did I feel absorbed today, and what made it possible?"];
 $("#jprompt").innerHTML=JP.map(p=>`<option>${esc(p)}</option>`).join("");
 let J=store.get("iws-journal",[]);
 function drawJ(){$("#jlist").innerHTML=J.length?J.map((e,i)=>`<div class="entry"><small>${esc(e.d)} · ${esc(e.s)}</small><p style="font-weight:700;margin:4px 0">${esc(e.p)}</p><p style="white-space:pre-wrap">${esc(e.t)}</p><button class="btn sm ghost" style="color:var(--ink);margin-top:8px" data-del="${i}">Delete</button></div>`).join(""):`<p class="muted">No entries yet. Your first one will appear here.</p>`}
@@ -1413,6 +1539,64 @@ $("#jsave").addEventListener("click",()=>{const t=$("#jtext").value.trim();if(!t
   store.set("iws-journal",J);$("#jtext").value="";store.set("iws-draft","");$("#jmsg").textContent="Saved in this browser.";drawJ()});
 $("#jlist").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;J.splice(+b.dataset.del,1);store.set("iws-journal",J);drawJ()});
 drawJ();
+
+/* ---------- flow ---------- */
+const CH=[["Control","--sec","High skill, moderate challenge. Comfortable and competent. Nudge the challenge up for flow.","What would make this 10 percent harder?"],["Flow","--ven","High challenge meets high skill. Absorbed, energised, losing track of time. Protect it.","What helps you stay here without interruption?"],["Arousal","--sym","High challenge, moderate skill. Alert and stretched: the learning zone. A little more skill and you're in flow.","What one skill would make this feel doable?"],["Anxiety","--acc","High challenge, low skill. Overwhelmed. Break the task down or get support.","What's the smallest next step?"],["Worry","--gos","Moderate challenge, low skill. Nagging unease. Build skill or reduce the stakes.","What do you need to learn first?"],["Apathy","--dor","Low challenge, low skill. Disengaged and flat. Check mood and meaning before strategy.","What would make this matter to you?"],["Boredom","--mut","Low challenge, moderate skill. Restless. Add constraints, speed or purpose.","How could you make this a game?"],["Relaxation","--sec","Low challenge, high skill. Easy and pleasant, but not growing. Fine for recovery.","Is this rest, or are you avoiding a stretch?"]];
+function drawWheel(){
+  const c=+$("#fch").value,s=+$("#fsk").value,cx=200,cy=200,R=170;
+  const dx=s-50,dy=c-50,mag=Math.hypot(dx,dy);let ang=Math.atan2(dy,dx)*180/Math.PI;if(ang<0)ang+=360;
+  const k=Math.round(ang/45)%8, mid=mag<10;
+  const sect=CH.map((h,i)=>{const a1=(i*45-22.5)*Math.PI/180,a2=(i*45+22.5)*Math.PI/180;
+    const p=(a,r)=>`${(cx+r*Math.cos(a)).toFixed(1)} ${(cy-r*Math.sin(a)).toFixed(1)}`;
+    const am=i*45*Math.PI/180;
+    return `<path class="fsec" data-i="${i}" d="M${cx} ${cy} L${p(a1,R)} A${R} ${R} 0 0 0 ${p(a2,R)} Z" fill="color-mix(in srgb,var(${h[1]}) ${!mid&&i===k?75:28}%,var(--bg))" stroke="var(--bg)" stroke-width="3"/><text x="${cx+118*Math.cos(am)}" y="${cy-118*Math.sin(am)+5}" text-anchor="middle" font-weight="700" font-size="14" fill="var(--ink)" style="pointer-events:none">${h[0]}</text>`}).join("");
+  $("#fwheel").innerHTML=sect+`<circle cx="${cx}" cy="${cy}" r="26" fill="var(--bg)" stroke="var(--line)"/><text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="11" fill="var(--mut)">average</text>
+   <text x="${cx}" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="var(--mut)">High challenge</text><text x="${cx}" y="396" text-anchor="middle" font-size="12" font-weight="700" fill="var(--mut)">Low challenge</text>
+   <circle cx="${cx+dx*3.2}" cy="${cy-dy*3.2}" r="11" fill="var(--acc)" stroke="var(--bg)" stroke-width="4" style="transition:cx .3s,cy .3s"/>`;
+  $("#finfo").innerHTML=mid?`<h3>Around your average</h3><p style="margin-top:6px">Challenge and skill are both near your usual level. Raise both a little to move towards flow.</p>`:`<span class="tag" style="background:color-mix(in srgb,var(${CH[k][1]}) 22%,transparent);color:var(--ink)">Channel</span><h3 style="margin:8px 0 6px">${CH[k][0]}</h3><p>${CH[k][2]}</p><p class="out" style="margin-top:10px">“${CH[k][3]}”</p><p class="note" style="margin-top:8px">Skill runs left to right, challenge bottom to top.</p>`;
+}
+$("#fch").addEventListener("input",drawWheel);$("#fsk").addEventListener("input",drawWheel);
+$("#fwheel").addEventListener("click",e=>{const p=e.target.closest(".fsec");if(!p)return;const a=+p.dataset.i*45*Math.PI/180;$("#fsk").value=Math.round(50+40*Math.cos(a));$("#fch").value=Math.round(50+40*Math.sin(a));drawWheel()});
+drawWheel();
+const FC=["A clear goal for this session","Immediate feedback on how it's going","Challenge slightly beyond my current skill","No interruptions: notifications off, door closed","A sense of control over how I do it","It matters to me, for its own sake","I feel safe enough to risk failing","I'm rested and fed"];
+$("#fconds").innerHTML=FC.map((c,i)=>`<label><input type="checkbox" data-i="${i}"><span>${c}</span></label>`).join("");
+function drawFC(){const n=$$("#fconds input").filter(x=>x.checked).length;$("#fmeter").style.width=(n/FC.length*100)+"%";$("#fcnote").textContent=n>=7?`${n} of ${FC.length}: the stage is set. Begin, and expect some struggle first.`:n>=4?`${n} of ${FC.length}: possible. Which missing condition could you add in five minutes?`:n?`${n} of ${FC.length}: flow is unlikely yet. Start with a clear goal and no interruptions.`:"Tick the conditions present for the task you have in mind."}
+$("#fconds").addEventListener("change",drawFC);drawFC();
+const FS2=[["Struggle","--sym","Loading information, effort, frustration. It feels like it isn't working. That's normal: the brain is gathering what it needs.","Stay with it. Don't check your phone. Frustration often means you're close."],["Release","--ven","Step back briefly: walk, stretch, breathe, a shower thought. Letting go lets the brain recombine.","Take a short, easy break. No new input."],["Flow","--acc","Absorption: action and awareness merge, time bends, self-criticism quiets.","Protect it. Stay with the task; don't stop to evaluate."],["Recovery","--dor","Energy dips afterwards. Rest, sleep, food and connection consolidate learning.","Rest properly. Skipping recovery leads to burnout, not more flow."]];
+let fsi=0;
+function drawFcyc(){
+  const cx=200,cy=200,R=140;
+  $("#fcyc").innerHTML=FS2.map((f,i)=>{const a1=(-90+i*90+4)*Math.PI/180,a2=(-90+(i+1)*90-4)*Math.PI/180,am=(-90+i*90+45)*Math.PI/180;
+    return `<g class="fsec" data-i="${i}"><path d="M${cx+R*Math.cos(a1)} ${cy+R*Math.sin(a1)} A${R} ${R} 0 0 1 ${cx+R*Math.cos(a2)} ${cy+R*Math.sin(a2)}" fill="none" stroke="var(${f[1]})" stroke-width="${i===fsi?44:32}" style="transition:stroke-width .3s"/><text x="${cx+(R-58)*Math.cos(am)}" y="${cy+(R-58)*Math.sin(am)+5}" text-anchor="middle" font-weight="700" font-size="14" fill="var(--ink)" style="pointer-events:none">${f[0]}</text></g>`}).join("")+
+    `<circle r="10" fill="var(--ink)"><animateMotion dur="12s" repeatCount="indefinite" path="M${cx} ${cy-R} A${R} ${R} 0 1 1 ${cx-.1} ${cy-R}"/></circle><text x="${cx}" y="${cy-4}" text-anchor="middle" font-weight="700" font-size="17" fill="var(--ink)">${FS2[fsi][0]}</text><text x="${cx}" y="${cy+16}" text-anchor="middle" font-size="12" fill="var(--mut)">tap a stage</text>`;
+  $("#fstageinfo").textContent=FS2[fsi][0]+": "+FS2[fsi][2]+"\n\nWhat to do: "+FS2[fsi][3];
+}
+$("#fcyc").addEventListener("click",e=>{const g=e.target.closest(".fsec");if(g){fsi=+g.dataset.i;drawFcyc()}});drawFcyc();
+let fmin=50,fleft=3000,ftimer=null;
+const fmt=s=>`${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
+function ftick(){const done=1-fleft/(fmin*60),ph=done<.25?0:done<.32?1:done<.92?2:3;
+  $("#ftime").textContent=fmt(fleft);$("#fphase").textContent=fleft<=0?"Block complete. Recover.":"Likely phase: "+FS2[ph][0];if(fsi!==ph){fsi=ph;drawFcyc()}
+  if(fleft<=0){clearInterval(ftimer);ftimer=null;$("#fgo").textContent="Start";return}fleft--}
+$("#flen").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||ftimer)return;fmin=+b.dataset.m;fleft=fmin*60;$$("#flen button").forEach(x=>x.setAttribute("aria-selected",x===b));$("#ftime").textContent=fmt(fleft)});
+$("#fgo").addEventListener("click",()=>{if(ftimer){clearInterval(ftimer);ftimer=null;$("#fgo").textContent="Resume";$("#fphase").textContent="Paused"}else{$("#fgo").textContent="Pause";ftick();ftimer=setInterval(ftick,1000)}});
+$("#fstop").addEventListener("click",()=>{clearInterval(ftimer);ftimer=null;fleft=fmin*60;$("#ftime").textContent=fmt(fleft);$("#fphase").textContent="Ready";$("#fgo").textContent="Start"});
+let yt="complex";
+function drawYD(){const a=+$("#yar").value,pk=yt==="complex"?40:62,w=yt==="complex"?26:30;
+  const f=x=>Math.exp(-((x-pk)**2)/(2*w*w));let d="";for(let x=0;x<=100;x+=2)d+=(d?" L":"M")+(20+x*3.6)+" "+(175-f(x)*150).toFixed(1);
+  $("#yd").innerHTML=`<path d="M20 175 H380" stroke="var(--line)" stroke-width="2"/><rect x="${20+(pk-w*.7)*3.6}" y="10" width="${w*1.4*3.6}" height="165" fill="color-mix(in srgb,var(--ven) 15%,transparent)"/><path d="${d}" fill="none" stroke="var(--sec)" stroke-width="3"/><circle cx="${20+a*3.6}" cy="${175-f(a)*150}" r="9" fill="var(--acc)"/><text x="20" y="194" font-size="12" fill="var(--mut)">Low arousal</text><text x="380" y="194" font-size="12" fill="var(--mut)" text-anchor="end">High arousal</text><text x="${20+pk*3.6}" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ven)">Optimal zone</text>`;
+  $("#ynote").textContent=a<pk-w*.7?"Under-aroused: flat, distracted. Raise energy: stand, move, raise the stakes, add a time limit.":a>pk+w*.7?"Over-aroused: tight, rushed, choking. Lengthen the out-breath, slow your pace, narrow attention to one cue.":"In the optimal zone. Trust your preparation and stay with the task."}
+$("#ytask").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;yt=b.dataset.t;$$("#ytask button").forEach(x=>x.setAttribute("aria-selected",x===b));drawYD()});
+$("#yar").addEventListener("input",drawYD);drawYD();
+const IF=["Fear of judgment","Perfectionism","Over-thinking technique","Comparing myself to others","Fatigue","Distractions and notifications","Old belief: “I'm not good enough”"];
+$("#interf").innerHTML=IF.map((c,i)=>`<label><input type="checkbox" data-i="${i}"><span>${c}</span></label>`).join("");
+function drawIF(){const n=$$("#interf input").filter(x=>x.checked).length,iv=n/IF.length*85;$("#ibar").style.width=iv+"%";$("#pbar").style.width=(100-iv)+"%"}
+$("#interf").addEventListener("change",drawIF);drawIF();
+$("#prgo").addEventListener("click",()=>{const v=i=>$("#pr"+i).value.trim();const w=v(1)||"my performance",b=v(2)||"three slow out-breaths",c=v(3)||"steady",f=v(4)||"one clear first action";
+  $("#prout").textContent=`Before ${w}:\n\n1. Arrive: ${b}. Let the exhale be longer than the inhale.\n2. Name it: “I'm nervous, and that's energy I can use.” (Alison Wood Brooks found reframing anxiety as excitement can improve performance.)\n3. Picture the first 30 seconds going well, in detail.\n4. Cue word: “${c}”.\n5. Focus on ${f}. Only that.\n6. Begin. If the critic speaks, return to the cue word and the next action.`});
+const FCS=[["Ask what absorbs them","Find past flow experiences. The clues are there: when did time disappear?",[["h","When did you last lose track of time doing something?"],["c","Honestly? Sketching the design before anyone gave feedback."]]],["Clarify the goal","Make it concrete for this session, not this year.",[["h","What would a good next hour look like, specifically?"],["c","Three rough layouts. Not perfect, just three."]]],["Calibrate the stretch","Tune challenge to skill. Raise or lower until it's a reach, not a leap.",[["h","On a scale of one to ten, how hard does that feel?"],["c","About a nine. It's terrifying."],["h","What would make it a seven?"],["c","If they're just sketches no one sees today."]]],["Remove interference","Find what pulls attention: people, fear, devices, the inner critic.",[["h","What usually interrupts you first?"],["c","Slack. And the voice saying the senior designer would do it better."],["h","Can the phone go in another room? And what would you say back to that voice?"]]],["Plan recovery and review","Close the loop: recovery, then feedback, then the next stretch.",[["h","After the hour, how will you rest before you judge it?"],["c","A walk. Then I'll look at them fresh."]]]];
+let fci=0;
+function drawFCS(){$("#fcs").innerHTML=FCS.map((s,i)=>`<button role="tab" aria-selected="${i===fci}" data-i="${i}">${s[0]}</button>`).join("");const s=FCS[fci];$("#fcst").textContent=s[0];$("#fcsd").textContent=s[1];$("#fcstalk").innerHTML=s[2].map((m,j)=>`<div class="bub ${m[0]}" style="animation-delay:${j*.35}s"><small>${m[0]==="h"?"Coach":"Client"}</small>${m[1]}</div>`).join("")}
+$("#fcs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){fci=+b.dataset.i;drawFCS()}});drawFCS();
 
 /* ---------- brain ---------- */
 const N0={o:9,n:1,reps:0,slips:0};let NW=store.get("iws-neuro",{...N0});
