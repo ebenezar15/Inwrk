@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Inner Work Studio</title>
-<meta name="claude:search" content="An interactive guide to inner work, shadow work and inner healing, for doing the work yourself and for counsellors and coaches learning to ask better questions. It includes a nervous-system check-in, breath pacer, somatic body map, shadow projection worksheet, attachment map, compassionate inquiry walkthrough, a question lab with practice scenarios, and twenty composite case studies with session dialogues. Each case contrasts a secular coaching approach with a Relational Gospel approach. Deep green and coral, animated diagrams, like a learning app or workbook.">
+<meta name="claude:search" content="An interactive guide to inner work, shadow work and inner healing, for doing the work yourself and for counsellors and coaches learning to ask better questions. It includes a nervous-system check-in, breath pacer, somatic body map, shadow projection worksheet, attachment map, compassionate inquiry walkthrough, brain-rewiring pathways and a 66-day tracker, a boundaries script builder, a study of Unwanted by Jay Stringer, a question lab with practice scenarios, and twenty composite case studies with session dialogues. Each case contrasts a secular coaching approach with a Relational Gospel approach. Deep green and coral, animated diagrams, like a learning app or workbook.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
 <style>
@@ -248,6 +248,35 @@ footer .grid2 p{font-size:15px}
 @keyframes swing{from{transform:rotate(calc(var(--amp,30deg)*-1))}to{transform:rotate(var(--amp,30deg))}}
 .dash{stroke-dasharray:6 8;animation:dashm 1.2s linear infinite}
 @keyframes dashm{to{stroke-dashoffset:-28}}
+/* brain, unwanted, boundaries */
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:5px}
+.days button{aspect-ratio:1;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:12px;font-weight:700;color:var(--mut);padding:0;min-height:36px}
+.days button[aria-pressed=true]{background:var(--ven);border-color:var(--ven);color:#fff;animation:pop .3s}
+@keyframes pop{50%{transform:scale(1.18)}}
+.tcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px}
+.tcard{padding:16px;border-radius:var(--r);background:var(--surf);border:1px solid var(--line);display:grid;gap:6px;align-content:start;animation:rise .35s both}
+.tcard h4{font-size:18px}
+.tcard .who{font-size:13.5px;color:var(--mut);font-weight:700}
+.tcard .do{font-size:15px;padding:10px 12px;border-radius:10px;background:var(--bg)}
+.tcard q{font-weight:600;quotes:"“" "”";font-size:15px}
+.in3 div{opacity:1;transform:none}
+.flow.in3{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:860px){.flow.in3{grid-template-columns:minmax(0,1fr)}}
+.ladder2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:end}
+@media(max-width:760px){.ladder2{grid-template-columns:minmax(0,1fr)}}
+.ladder2 button{border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:14px;text-align:left;display:grid;gap:6px;transition:all .3s}
+.ladder2 button b{font:700 17px var(--fd)}
+.ladder2 button span{font-size:15px;color:var(--mut)}
+.ladder2 button[aria-pressed=true]{border-color:var(--acc);background:var(--accsoft)}
+@media(min-width:761px){.ladder2 button:nth-child(1){min-height:150px}.ladder2 button:nth-child(2){min-height:185px}.ladder2 button:nth-child(3){min-height:220px}.ladder2 button:nth-child(4){min-height:255px}}
+.script{padding:12px 14px;border-radius:12px;background:var(--bg);border-left:4px solid var(--c);margin-bottom:10px;animation:rise .35s both}
+.script small{display:block;font-weight:700;color:var(--mut);font-size:13px;margin-bottom:4px}
+.myth{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.myth b{display:block}
+.myth span{display:block;color:var(--mut);margin-top:4px}
+.cnode{cursor:pointer}
+.cnode circle{transition:r .3s}
+.cnode.on circle{stroke:var(--ink);stroke-width:3}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.flow div{opacity:1;transform:none}}
 </style>
 </head>
@@ -716,6 +745,220 @@ footer .grid2 p{font-size:15px}
   </div>
 </section>
 
+<!-- BRAIN -->
+<section class="view" id="v-brain" data-title="Brain and rewiring" hidden>
+  <div class="band"><div class="wrap vhead">
+    <h1>Rewiring the brain: <em>neurons that fire together wire together</em></h1>
+    <p>Every repeated thought, feeling and action strengthens a pathway. That's why old patterns feel automatic, and why new ones feel clumsy at first. Neuroplasticity means the brain keeps changing throughout life. Change comes from repetition, emotional engagement, safety and time, not from insight alone.</p>
+  </div></div>
+  <div class="wrap">
+    <div class="sec">
+      <h2>Watch a pathway change</h2>
+      <p class="sub">A trigger fires. Signals travel down whichever pathway is strongest. Each time you practise the new response, its pathway thickens and speeds up, and the unused old one slowly weakens. Slipping back strengthens the old one again. That's normal; keep going.</p>
+      <div class="panel">
+        <svg viewBox="0 0 640 280" id="neuro" style="width:100%;height:auto;display:block" aria-label="Animated neural pathways from a trigger to an old habit and a new response"></svg>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px">
+          <button class="btn sm" id="nnew">Practise the new response</button>
+          <button class="btn sm ghost" id="nold" style="color:var(--ink)">Slip into the old habit</button>
+          <button class="btn sm ghost" id="nreset" style="color:var(--ink)">Reset</button>
+          <span class="note" id="nnote" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec grid2">
+      <div class="panel">
+        <h3>The hand model of the brain</h3>
+        <p class="muted small" style="margin:6px 0 10px">Dan Siegel's model. Wrist and palm are the brainstem; the thumb tucked in is the limbic system, including the amygdala; the fingers curled over are the prefrontal cortex. Under enough threat, the lid flips: the thinking brain goes offline.</p>
+        <svg viewBox="0 -60 300 320" id="hand" style="width:100%;max-width:340px;height:auto;display:block;margin:auto" aria-label="Hand model of the brain">
+          <rect x="110" y="170" width="80" height="80" rx="16" fill="var(--surf2)" stroke="var(--line)" stroke-width="2"/>
+          <rect x="95" y="90" width="110" height="90" rx="24" fill="color-mix(in srgb,var(--dor) 45%,transparent)" stroke="var(--line)" stroke-width="2"/>
+          <ellipse cx="150" cy="130" rx="32" ry="18" fill="var(--sym)"/>
+          <g id="lid" style="transform-origin:92px 100px;transition:transform .8s cubic-bezier(.5,1.6,.5,1)"><rect x="90" y="62" width="120" height="44" rx="20" fill="var(--ven)" stroke="var(--line)" stroke-width="2"/><text x="150" y="90" text-anchor="middle" font-weight="700" font-size="14" fill="#fff">Prefrontal cortex</text></g>
+          <text x="150" y="135" text-anchor="middle" font-weight="700" font-size="13" fill="#1a0a05">Amygdala</text>
+          <text x="150" y="218" text-anchor="middle" font-weight="700" font-size="13" fill="var(--ink)">Brainstem</text>
+        </svg>
+        <button class="btn sm" id="flip" style="margin-top:8px">Flip the lid</button>
+        <p class="note" id="flipnote" style="margin-top:8px" aria-live="polite">Lid on: feelings and thinking are connected. You can pause, reflect and choose.</p>
+      </div>
+      <div class="panel">
+        <h3>Your rewiring plan</h3>
+        <p class="muted small" style="margin:6px 0 10px">Peter Gollwitzer's research on if-then plans (implementation intentions) shows that deciding in advance roughly doubles follow-through for many goals.</p>
+        <div style="display:grid;gap:10px">
+          <label class="f">Old pattern <input type="text" id="rw1" placeholder="I scroll for hours when I feel lonely"></label>
+          <label class="f">Usual trigger <input type="text" id="rw2" placeholder="getting into bed alone"></label>
+          <label class="f">The need underneath <input type="text" id="rw3" placeholder="connection and comfort"></label>
+          <label class="f">New response <input type="text" id="rw4" placeholder="text a friend, then hand on chest for 3 breaths"></label>
+          <button class="btn sm" id="rwgo">Build my plan</button>
+        </div>
+      </div>
+    </div>
+    <div class="sec panel" id="rwplanwrap" hidden><h3>Plan</h3><div class="out" id="rwplan" style="margin-top:10px"></div><button class="btn sm ghost" id="rwcopy" style="color:var(--ink);margin-top:10px">Copy</button></div>
+
+    <div class="sec">
+      <h2>Track your repetitions</h2>
+      <p class="sub">The popular “21 days to a habit” idea isn't supported. In Phillippa Lally's 2010 study, new habits took a median of 66 days to become automatic, with a range of 18 to 254. Missing a day didn't derail progress. Tap a day each time you practise.</p>
+      <div class="panel"><div class="days" id="days"></div><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px"><div class="meter" style="flex:1 1 200px"><i id="dmeter"></i></div><span class="note" id="dnote"></span><button class="btn sm ghost" id="dreset" style="color:var(--ink)">Clear</button></div></div>
+    </div>
+
+    <div class="sec">
+      <h2>Five daily practices that rewire</h2>
+      <div class="grid3" id="rwpractices"></div>
+    </div>
+
+    <div class="sec">
+      <h2>Memory reconsolidation: changing the learning, not just managing it</h2>
+      <p class="sub">When an emotional memory is reactivated, it briefly becomes changeable before it's stored again. Bruce Ecker and colleagues describe how a vivid contradictory experience during that window can update the original emotional learning, rather than just competing with it.</p>
+      <div class="flow in3" id="recon"></div>
+      <p class="small" style="margin-top:12px"><span class="tag g">Relational Gospel</span> The most powerful mismatch for many people is being met with love in the very place they expected rejection. Bruce Wauchope describes this as the Father's love being unveiled at the bottom of the black hole.</p>
+    </div>
+
+    <div class="sec">
+      <h2>Key topics in psychology and neuroscience</h2>
+      <p class="sub">Filter by field. Each card has what it means in practice and a question to bring it to life.</p>
+      <div class="chips" id="tfilters" style="margin-bottom:12px"></div>
+      <div class="tcards" id="tcards"></div>
+    </div>
+  </div>
+</section>
+
+<!-- UNWANTED -->
+<section class="view" id="v-unwanted" data-title="Unwanted" hidden>
+  <div class="band"><div class="wrap vhead">
+    <h1>Unwanted: <em>your struggle is a map, not a verdict</em></h1>
+    <p>In Unwanted: How Sexual Brokenness Reveals Our Way to Healing (2018), counsellor Jay Stringer draws on a survey of more than 3,800 people about unwanted sexual behaviour such as compulsive pornography use and affairs. His central claim is that these behaviours aren't random. They're shaped by our stories, and they point to what needs healing. The question moves from “How do I stop?” to “What is this revealing?”</p>
+  </div></div>
+  <div class="wrap">
+    <p class="note" style="margin-top:16px">This room is a study aid based on our reading of the book's main ideas. Read Unwanted itself for Stringer's own wording and research data.</p>
+    <div class="sec grid2">
+      <div>
+        <h2>How the cycle works</h2>
+        <p class="sub">Tap a stage. Each one is also a place where the cycle can be interrupted.</p>
+        <svg viewBox="0 0 400 400" id="cyc" style="width:100%;max-width:440px;height:auto;display:block;margin:auto" aria-label="Cycle from story to pain to desire to behaviour to shame"></svg>
+      </div>
+      <div class="panel" id="cycinfo" aria-live="polite"></div>
+    </div>
+
+    <div class="sec">
+      <h2>Contempt or curiosity?</h2>
+      <p class="sub">Stringer argues that contempt keeps us stuck, while kind curiosity lets the behaviour tell its story. Pick a moment and see both responses.</p>
+      <div class="chips" id="ccmoments"></div>
+      <div class="grid2" style="margin-top:12px">
+        <div class="panel" style="border-top:4px solid var(--acc)"><span class="tag" style="background:var(--accsoft);color:var(--acc)">Contempt</span><p id="ccbad" style="margin-top:10px;font-weight:600"></p><p class="note" id="ccbadr" style="margin-top:8px"></p></div>
+        <div class="panel" style="border-top:4px solid var(--ven)"><span class="tag" style="background:color-mix(in srgb,var(--ven) 18%,transparent);color:var(--ink)">Curiosity</span><p id="ccgood" style="margin-top:10px;font-weight:600"></p><p class="note" id="ccgoodr" style="margin-top:8px"></p></div>
+      </div>
+    </div>
+
+    <div class="sec grid2">
+      <div class="panel">
+        <h3>Read your map</h3>
+        <p class="muted small" style="margin:6px 0 10px">Use these after a struggle, with kindness. Notice themes, not details. Writing them in the journal helps patterns show up over weeks.</p>
+        <ol class="clean" style="padding-left:20px">
+          <li>What was happening in the 24 hours before? Stress, boredom, conflict, loneliness?</li>
+          <li>What emotion was there just before the urge: anger, futility, shame, emptiness?</li>
+          <li>What did the scenario or behaviour give you that life isn't giving you: being wanted, power, rest, escape, control?</li>
+          <li>Where in your story did that need first go unmet?</li>
+          <li>Where do you feel purposeless right now?</li>
+          <li>Who are you angry with but haven't told?</li>
+        </ol>
+        <a class="btn sm" href="#journal" style="margin-top:12px">Open the journal</a>
+      </div>
+      <div class="panel">
+        <h3>A practical path</h3>
+        <ol class="clean" style="padding-left:20px">
+          <li><b>Name it without contempt.</b> “I'm struggling, and it makes sense that I am.”</li>
+          <li><b>Break secrecy.</b> Tell one safe person. Shame grows in hiding.</li>
+          <li><b>Trace the story:</b> family dynamics, trauma, unmet longing.</li>
+          <li><b>Address futility.</b> Invest in purpose, beauty, friendship, creativity and rest.</li>
+          <li><b>Feel anger well.</b> Name it, write it, move it through the body, speak it safely.</li>
+          <li><b>Use scaffolding, not just walls.</b> Filters and accountability help, but they don't heal the story.</li>
+          <li><b>Get help.</b> A therapist trained in sexual struggles and trauma, and a group.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="sec grid2">
+      <div class="panel" style="border-top:4px solid var(--sec)"><span class="tag s">Secular lens</span><p style="margin-top:10px">The behaviour is a coping strategy for dysregulation, attachment wounds and trauma. Recovery means building regulation, connection and meaning, often alongside sex addiction or compulsivity treatment, Patrick Carnes' cycle model, and trauma therapy.</p></div>
+      <div class="panel" style="border-top:4px solid var(--gos)"><span class="tag g">Relational Gospel lens</span><p style="margin-top:10px">Stringer writes from Christian faith, and his approach fits Wauchope's “fruit versus factory”: not just managing sins, but healing the loneliness and futility that produce them. God's kindness leads to repentance (Romans 2:4), and sins confessed are remembered no more, so honesty becomes safe.</p></div>
+    </div>
+
+    <div class="sec">
+      <h2>Questions for helpers</h2>
+      <div class="qlist" id="unq"></div>
+      <p class="note" style="margin-top:10px">See the case of Rafael in Case studies for a session that uses this approach.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BOUNDARIES -->
+<section class="view" id="v-boundaries" data-title="Boundaries" hidden>
+  <div class="band"><div class="wrap vhead">
+    <h1>Boundaries: <em>what I will do, not what you must do</em></h1>
+    <p>A boundary is a decision about your own actions, time, body and energy. It isn't a rule for someone else. “Don't shout at me” is a request; “If the shouting starts, I'll leave the room and we can talk later” is a boundary. Boundaries make honest closeness possible.</p>
+  </div></div>
+  <div class="wrap">
+    <div class="sec grid2">
+      <div class="panel">
+        <h2 style="font-size:26px">Script builder</h2>
+        <p class="muted small" style="margin:6px 0 14px">Built on DEAR MAN from Marsha Linehan's Dialectical Behaviour Therapy: Describe, Express, Assert, Reinforce, stay Mindful, Appear confident, Negotiate.</p>
+        <div style="display:grid;gap:12px">
+          <label class="f">Who with? <select id="bw"><option>my parent</option><option>my partner</option><option>my boss</option><option>a friend</option><option>a church leader</option><option>my adult child</option><option>a client</option></select></label>
+          <label class="f">What keeps happening? <input type="text" id="bs" placeholder="calls me every night to vent for an hour"></label>
+          <label class="f">How it affects you <input type="text" id="bf" placeholder="drained and resentful"></label>
+          <label class="f">What you'll do instead <input type="text" id="bd" placeholder="talk twice a week, for 20 minutes"></label>
+          <button class="btn sm" id="bgo">Write my scripts</button>
+        </div>
+      </div>
+      <div class="panel"><h3>Your scripts</h3><div id="bout" style="margin-top:10px"><p class="muted">Fill in the form to get a soft, clear and firm version.</p></div></div>
+    </div>
+
+    <div class="sec">
+      <h2>The boundary ladder</h2>
+      <p class="sub">Start at the lowest step that works. Only climb if it's ignored. Tap through.</p>
+      <div class="ladder2" id="bladder"></div>
+    </div>
+
+    <div class="sec grid2">
+      <div class="panel">
+        <h3>Guilt isn't a stop sign</h3>
+        <p class="muted small" style="margin:6px 0 10px">For people-pleasers and parentified adults, the first boundaries bring a wave of guilt. That's withdrawal from an old role, not proof you're wrong. Move the slider.</p>
+        <svg viewBox="0 0 400 180" style="width:100%;height:auto" aria-label="Guilt decreasing over repeated boundary attempts"><path d="M20 160 H390" stroke="var(--line)" stroke-width="2"/><path id="gpath" fill="none" stroke="var(--acc)" stroke-width="3"/><circle id="gdot" r="8" fill="var(--acc)"/><text x="20" y="176" font-size="12" fill="var(--mut)">First try</text><text x="390" y="176" font-size="12" fill="var(--mut)" text-anchor="end">Tenth try</text><text x="20" y="16" font-size="12" fill="var(--mut)">Guilt</text></svg>
+        <input type="range" id="gr" min="1" max="10" value="1" aria-label="Attempt number">
+        <p class="note" id="gnote" aria-live="polite"></p>
+      </div>
+      <div class="panel">
+        <h3>Daily-life boundaries</h3>
+        <p class="muted small" style="margin:6px 0 6px">Small daily boundaries train the same muscle as big ones. Tick the ones you'll try this week.</p>
+        <div class="checks" id="dchecks"></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>Seven kinds of boundary</h2>
+      <div class="tcards" id="btypes"></div>
+    </div>
+
+    <div class="sec grid2">
+      <div class="panel">
+        <h3>Myths and truths</h3>
+        <div id="myths" style="margin-top:8px"></div>
+      </div>
+      <div class="panel">
+        <h3>For helpers</h3>
+        <ul class="clean">
+          <li>Start and end sessions on time; your reliability is part of the safety.</li>
+          <li>Decide your availability between sessions in advance, and say it.</li>
+          <li>Notice when you want to rescue. That's your boundary to hold.</li>
+          <li>Model it: “I'm going to pause us here; this matters too much to rush.”</li>
+          <li>Get supervision for any client you think about at 2am.</li>
+        </ul>
+        <p class="small" style="margin-top:12px"><span class="tag s">Secular</span> Boundaries protect self-respect and make authentic relationships possible.</p>
+        <p class="small" style="margin-top:8px"><span class="tag g">Relational Gospel</span> Love never controls. The New Covenant removes anyone's authority to rule your soul, and Jesus himself withdrew to rest and said no to crowds. A boundary can be an act of love: it lets the other person meet reality, and it keeps you from becoming their saviour.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- LENSES -->
 <section class="view" id="v-lenses" data-title="Two lenses" hidden>
   <div class="band"><div class="wrap vhead">
@@ -870,8 +1113,11 @@ const ICON={
  states:`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="none" stroke="var(--gos)" stroke-width="3" stroke-dasharray="4 4"/><circle cx="24" cy="24" r="8" fill="var(--gos)"/></svg>`,
  lenses:`<svg viewBox="0 0 48 48"><circle cx="17" cy="24" r="12" fill="none" stroke="var(--sec)" stroke-width="4"/><circle cx="31" cy="24" r="12" fill="none" stroke="var(--gos)" stroke-width="4"/></svg>`,
  cases:`<svg viewBox="0 0 48 48"><rect x="8" y="6" width="32" height="38" rx="4" fill="var(--surf2)" stroke="var(--ink)" stroke-width="2"/><path d="M15 16h18M15 24h18M15 32h11" stroke="var(--acc)" stroke-width="3" stroke-linecap="round"/></svg>`,
+ brain:`<svg viewBox="0 0 48 48"><path d="M8 24 C 18 24, 20 10, 40 10" stroke="var(--dor)" stroke-width="5" fill="none"/><path d="M8 24 C 18 24, 20 38, 40 38" stroke="var(--ven)" stroke-width="3" fill="none"/><circle cx="8" cy="24" r="6" fill="var(--acc)"/></svg>`,
+ unwanted:`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" fill="none" stroke="var(--gos)" stroke-width="3" stroke-dasharray="5 4"/><circle cx="24" cy="7" r="5" fill="var(--acc)"/><path d="M18 24h12M24 18v12" stroke="var(--ink)" stroke-width="3"/></svg>`,
+ boundaries:`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="none" stroke="var(--sec)" stroke-width="4"/><circle cx="24" cy="24" r="7" fill="var(--acc)"/></svg>`,
  journal:`<svg viewBox="0 0 48 48"><path d="M10 6h24l6 6v30H10z" fill="var(--accsoft)" stroke="var(--acc)" stroke-width="2"/><path d="M16 20h16M16 27h16M16 34h10" stroke="var(--ink)" stroke-width="2"/></svg>`};
-const TILES=[["nervous","Nervous system","Polyvagal ladder, window of tolerance and a breath pacer"],["somatic","Somatic","Peter Levine's pendulation, body map and SIBAM"],["shadow","Shadow work","Iceberg layers, projection finder and the 3-2-1 process"],["inquiry","Compassionate Inquiry","Gabor Maté's method, step by step"],["attachment","Attachment","Map your style; spot parentification"],["questions","Question lab","Practise asking; empathy and devil's advocate"],["states","Altered states","Breathwork, ego death, plant medicine, Gary Zukav"],["lenses","Two lenses","Secular and Relational Gospel coaching compared"],["cases","Case studies","Twenty composites with session dialogues in both lenses"],["journal","Journal","Prompts and private entries"]];
+const TILES=[["nervous","Nervous system","Polyvagal ladder, window of tolerance and a breath pacer"],["somatic","Somatic","Peter Levine's pendulation, body map and SIBAM"],["shadow","Shadow work","Iceberg layers, projection finder and the 3-2-1 process"],["inquiry","Compassionate Inquiry","Gabor Maté's method, step by step"],["attachment","Attachment","Map your style; spot parentification"],["questions","Question lab","Practise asking; empathy and devil's advocate"],["states","Altered states","Breathwork, ego death, plant medicine, Gary Zukav"],["lenses","Two lenses","Secular and Relational Gospel coaching compared"],["cases","Case studies","Twenty composites with session dialogues in both lenses"],["brain","Brain and rewiring","Watch pathways change; plan and track your rewiring"],["unwanted","Unwanted","Jay Stringer: unwanted sexual behaviour as a map"],["boundaries","Boundaries","Script builder, ladder and daily-life boundaries"],["journal","Journal","Prompts and private entries"]];
 $("#tiles").innerHTML=TILES.map(t=>`<a class="tile" href="#${t[0]}">${ICON[t[0]]}<b>${t[1]}</b><span>${t[2]}</span></a>`).join("");
 
 /* ---------- nervous ---------- */
@@ -1032,7 +1278,7 @@ const QB=[
  ["Challenge","Can I argue the other side for a moment?","Devil's advocate with consent"],["Challenge","What if the opposite were also true?","Loosens rigid beliefs"],["Challenge","What evidence would change your mind?","Tests certainty"],["Challenge","I notice we keep debating. What would happen if we stopped?","Names intellectual defence"],
  ["Empathy","So from where you stand, it made sense to stay quiet. Is that right?","Cognitive empathy reflection"],["Empathy","That sounds so lonely.","Emotional empathy reflection"],["Empathy","What do you need from me right now?","Compassionate empathy"],
  ["Integration","How are you different since the ceremony, on an ordinary day?","Integration after altered states"],["Integration","What did that experience ask you to change?","Turns insight into action"],["Integration","Who knows about this experience? Who could walk with you?","Community and grounding"],
- ["Relational Gospel","Does that voice sound like the Father Jesus showed us?","Tests the accusing conscience"],["Relational Gospel","If Christ is already underneath this pain, what is he doing there?","Union in the black hole"],["Relational Gospel","What would it be like to agree to be loved right here?","Consent to received love"],["Relational Gospel","Where are you trying to earn what's already been given?","Ledger versus identity"],["Relational Gospel","What is your “I WILL BE” trying to cover up?","Names the false identity project"],["Relational Gospel","Who has spiritual authority over you, and who gave it to them?","New Covenant: no vertical authority"]];
+ ["Relational Gospel","Does that voice sound like the Father Jesus showed us?","Tests the accusing conscience"],["Relational Gospel","If Christ is already underneath this pain, what is he doing there?","Union in the black hole"],["Relational Gospel","What would it be like to agree to be loved right here?","Consent to received love"],["Relational Gospel","Where are you trying to earn what's already been given?","Ledger versus identity"],["Relational Gospel","What is your “I WILL BE” trying to cover up?","Names the false identity project"],["Relational Gospel","Who has spiritual authority over you, and who gave it to them?","New Covenant: no vertical authority"],["Boundaries","What does your resentment tell you about a boundary you need?","Resentment as a signal"],["Boundaries","What would you do differently if their disappointment didn't frighten you?","Separates boundary from fear"],["Boundaries","What will you do, rather than what do you need them to do?","Turns a demand into a boundary"],["Rewiring","What do you practise most often without meaning to?","Finds the strongest pathway"],["Rewiring","What would the new response look like, in one small step?","Makes change concrete"],["Rewiring","What good moment today could you let sink in for 20 seconds?","Taking in the good"],["Unwanted","What emotion was there just before the urge?","Finds the driver"],["Unwanted","What does it give you that life isn't giving you?","Finds the function"],["Unwanted","Where does your life feel purposeless right now?","Futility"]];
 const QT=["All",...new Set(QB.map(q=>q[0]))];let qf="All";
 function drawQB(){
   const s=$("#qsearch").value.toLowerCase().trim();
@@ -1156,7 +1402,7 @@ $("#cdetail").addEventListener("click",e=>{if(e.target.id==="cclose"){copen=-1;d
 drawCases();
 
 /* ---------- journal ---------- */
-const JP=["What did I feel in my body today, and where?","Who triggered me, and what might I be projecting?","What did I learn as a child about needing people?","What am I working hard to earn that might already be given?","What does the youngest part of me need right now?","What happened after my last ceremony or breathwork, on an ordinary day?","Where did I say yes when I meant no?","Whose voice is my inner critic?"];
+const JP=["What did I feel in my body today, and where?","Who triggered me, and what might I be projecting?","What did I learn as a child about needing people?","What am I working hard to earn that might already be given?","What does the youngest part of me need right now?","What happened after my last ceremony or breathwork, on an ordinary day?","Where did I say yes when I meant no?","Whose voice is my inner critic?","Where did I feel resentment today, and what boundary is it pointing to?","What new response did I practise today, and how did it feel?","After a struggle: what was I feeling, and what was I really longing for?"];
 $("#jprompt").innerHTML=JP.map(p=>`<option>${esc(p)}</option>`).join("");
 let J=store.get("iws-journal",[]);
 function drawJ(){$("#jlist").innerHTML=J.length?J.map((e,i)=>`<div class="entry"><small>${esc(e.d)} · ${esc(e.s)}</small><p style="font-weight:700;margin:4px 0">${esc(e.p)}</p><p style="white-space:pre-wrap">${esc(e.t)}</p><button class="btn sm ghost" style="color:var(--ink);margin-top:8px" data-del="${i}">Delete</button></div>`).join(""):`<p class="muted">No entries yet. Your first one will appear here.</p>`}
@@ -1167,6 +1413,111 @@ $("#jsave").addEventListener("click",()=>{const t=$("#jtext").value.trim();if(!t
   store.set("iws-journal",J);$("#jtext").value="";store.set("iws-draft","");$("#jmsg").textContent="Saved in this browser.";drawJ()});
 $("#jlist").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;J.splice(+b.dataset.del,1);store.set("iws-journal",J);drawJ()});
 drawJ();
+
+/* ---------- brain ---------- */
+const N0={o:9,n:1,reps:0,slips:0};let NW=store.get("iws-neuro",{...N0});
+function drawNeuro(){
+  const o=NW.o,n=NW.n,sw=w=>2+w*1.5,du=w=>(3.4-w*.24).toFixed(2);
+  const pulses=(id,w,col)=>Array.from({length:Math.max(1,Math.round(w/2.5))},(_,i)=>`<circle r="${4+w*.35}" fill="${col}"><animateMotion dur="${du(w)}s" repeatCount="indefinite" begin="-${(i*du(w)/Math.max(1,Math.round(w/2.5))).toFixed(2)}s"><mpath href="#${id}"/></animateMotion></circle>`).join("");
+  $("#neuro").innerHTML=`
+   <path id="po" d="M110 140 C 230 140, 260 60, 500 60" fill="none" stroke="color-mix(in srgb,var(--dor) 70%,transparent)" stroke-width="${sw(o)}" stroke-linecap="round" style="transition:stroke-width .5s"/>
+   <path id="pn" d="M110 140 C 230 140, 260 220, 500 220" fill="none" stroke="color-mix(in srgb,var(--ven) 75%,transparent)" stroke-width="${sw(n)}" stroke-linecap="round" style="transition:stroke-width .5s"/>
+   ${pulses("po",o,"var(--sym)")}${pulses("pn",n,"#fff")}
+   <circle cx="90" cy="140" r="38" fill="var(--acc)"/><text x="90" y="145" text-anchor="middle" fill="#fff" font-weight="700" font-size="15">Trigger</text>
+   <circle cx="560" cy="64" r="${40+o*1.4}" fill="var(--dor)"/><text x="560" y="60" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">Old habit</text><text x="560" y="78" text-anchor="middle" fill="#fff" font-size="13">strength ${o.toFixed(1)}</text>
+   <circle cx="560" cy="216" r="${40+n*1.4}" fill="var(--ven)"/><text x="560" y="212" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">New way</text><text x="560" y="230" text-anchor="middle" fill="#fff" font-size="13">strength ${n.toFixed(1)}</text>`;
+  $("#nnote").textContent=n>o?`After ${NW.reps} practices the new pathway is now the stronger one. It will feel more automatic. Keep it in use.`:NW.reps?`${NW.reps} practices, ${NW.slips} slips. The new pathway is growing; the old one is fading slowly.`:"The old habit fires by default: thick, fast, well insulated with myelin.";
+  store.set("iws-neuro",NW);
+}
+$("#nnew").addEventListener("click",()=>{NW.n=Math.min(10,NW.n+.6);NW.o=Math.max(1,NW.o-.3);NW.reps++;drawNeuro()});
+$("#nold").addEventListener("click",()=>{NW.o=Math.min(10,NW.o+.5);NW.slips++;drawNeuro()});
+$("#nreset").addEventListener("click",()=>{NW={...N0};drawNeuro()});
+drawNeuro();
+let flipped=false;
+$("#flip").addEventListener("click",()=>{flipped=!flipped;$("#lid").style.transform=flipped?"rotate(-58deg)":"none";$("#flip").textContent=flipped?"Put the lid back":"Flip the lid";
+  $("#flipnote").textContent=flipped?"Lid flipped: the amygdala runs the show. You may shout, freeze or flee, and reasoning won't reach you. Help: name the feeling, breathe out slowly, move, and come back when the lid is on.":"Lid on: feelings and thinking are connected. You can pause, reflect and choose."});
+$("#rwgo").addEventListener("click",()=>{
+  const v=i=>$("#rw"+i).value.trim();const o=v(1)||"my old pattern",t=v(2)||"the trigger comes",need=v(3)||"what I really need",nw=v(4)||"my new response";
+  $("#rwplan").textContent=`IF ${t}, THEN I will ${nw}.\n\nWhy: ${o} has been trying to meet a real need for ${need}. The new response meets that need more kindly.\n\nEach time:\n1. Notice the cue and name the feeling (“name it to tame it”).\n2. Do the new response, even badly.\n3. Savour it for 15 to 30 seconds: let the good feeling sink in.\n4. Tap a day in the tracker.\n\nIf I slip: no contempt. Get curious about what the old pattern was protecting, and go again next time.`;
+  $("#rwplanwrap").hidden=false;$("#rwplanwrap").scrollIntoView({behavior:"smooth",block:"nearest"})});
+$("#rwcopy").addEventListener("click",async e=>{try{await navigator.clipboard.writeText($("#rwplan").textContent);e.target.textContent="Copied"}catch(err){e.target.textContent="Select to copy"}});
+let DY=store.get("iws-days",[]);
+function drawDays(){$("#days").innerHTML=Array.from({length:66},(_,i)=>`<button aria-pressed="${DY.includes(i)}" data-i="${i}" aria-label="Day ${i+1}">${i+1}</button>`).join("");$("#dmeter").style.width=(DY.length/66*100)+"%";$("#dnote").textContent=`${DY.length} of 66 practice days`;store.set("iws-days",DY)}
+$("#days").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i;DY=DY.includes(i)?DY.filter(x=>x!==i):[...DY,i];drawDays()});
+$("#dreset").addEventListener("click",()=>{DY=[];drawDays()});drawDays();
+const RWP=[["Name it to tame it","Put the feeling into words: “I'm anxious.” Matthew Lieberman's brain-imaging studies found that labelling a feeling reduces amygdala activity."],["Take in the good","Rick Hanson's HEAL: Have a good experience, Enrich it, Absorb it for 15 to 30 seconds, Link it to an old hurt. It counters the brain's negativity bias."],["Pause before the pattern","Even six seconds between trigger and response gives the prefrontal cortex time to come online. A long out-breath fills the gap."],["Move and sleep","Aerobic exercise raises BDNF, a protein that supports new connections. Sleep is when new learning is consolidated. Neither is optional for rewiring."],["Practise in safety","The brain changes most with emotional engagement in a safe relationship. Therapy, a good friend or a group gives new pathways a place to grow."]];
+$("#rwpractices").innerHTML=RWP.map((r,i)=>`<div class="panel"><span class="tag">${i+1}</span><h4 style="margin:8px 0 6px">${r[0]}</h4><p class="small">${r[1]}</p></div>`).join("");
+const RC=[["1 · Find the learning","Identify the emotional rule underneath: “If I need anything, I'll be abandoned.”"],["2 · Reactivate it","Feel it now, in the body, not just think about it."],["3 · Meet a mismatch","While it's live, vividly experience something that contradicts it: someone stays, kindly, when you show need."],["4 · Repeat and check","Repeat the juxtaposition a few times. Signs of change: the old trigger no longer fires, without effort."]];
+$("#recon").innerHTML=RC.map(r=>`<div><b>${r[0]}</b>${r[1]}</div>`).join("");
+const TOP=[
+ ["Neuroscience","Neuroplasticity","Michael Merzenich, Norman Doidge","The brain reorganises itself in response to experience, across the whole lifespan.","Change is possible at any age, but it follows practice, attention and emotion, not intention alone.","What do you practise most often, without meaning to?"],
+ ["Neuroscience","Hebbian learning and myelin","Donald Hebb","Cells that fire together wire together. Repeated pathways get wrapped in myelin, which speeds the signal.","Habits feel automatic because they are fast. New responses feel slow at first; that's normal.","What would you need to repeat 60 times for it to feel natural?"],
+ ["Neuroscience","The amygdala and the prefrontal cortex","Joseph LeDoux, Dan Siegel","The amygdala detects threat fast; the prefrontal cortex reasons slowly. Under stress the fast system wins.","Regulate before you reason. Calm the body first, then reflect.","When does your thinking brain go offline?"],
+ ["Neuroscience","Affect labelling","Matthew Lieberman","Naming an emotion in words reduces amygdala response and engages the prefrontal cortex.","Teach clients precise feeling words. “Name it to tame it.”","What's the most precise word for what you feel right now?"],
+ ["Neuroscience","Dopamine: wanting versus liking","Kent Berridge, Wolfram Schultz","Dopamine drives wanting and predicting reward more than pleasure itself. Compulsions can be wanted without being enjoyed.","Explains craving for things that no longer satisfy, such as scrolling, porn or gambling.","Do you still enjoy it, or just want it?"],
+ ["Neuroscience","The habit loop","Ann Graybiel, Charles Duhigg","Cue, routine, reward. Habits shift to the basal ganglia and run with little conscious thought.","Keep the cue and reward, change the routine. Identify the craving the routine satisfies.","What does the habit reliably give you?"],
+ ["Neuroscience","The default mode network","Marcus Raichle","A network active during mind-wandering and self-reflection. Overactive, it is linked with rumination and self-criticism.","Mindfulness and absorbing activity quiet rumination. Notice, then redirect, without contempt.","Where does your mind go when it wanders?"],
+ ["Neuroscience","Interoception and the insula","A. D. (Bud) Craig","Sensing the body's internal state: heartbeat, breath, hunger. The insula integrates these signals into feelings.","Body awareness is a trainable skill and a foundation of emotional regulation.","Can you feel your heartbeat without touching your pulse?"],
+ ["Neuroscience","The stress response","Hans Selye, Robert Sapolsky","The HPA axis releases cortisol to meet challenges. Chronic activation wears on the body, sleep, memory and mood.","Stress isn't the enemy; unrelenting stress without recovery is. Build recovery into every day.","When did your body last fully recover from stress?"],
+ ["Neuroscience","Negativity bias","Rick Hanson, Roy Baumeister","The brain is like Velcro for bad experiences and Teflon for good ones.","Deliberately savour good moments for 15 to 30 seconds to help them stick.","What good thing happened today that you rushed past?"],
+ ["Psychology","Internal Family Systems","Richard Schwartz","The mind contains parts: managers that control, firefighters that numb, and exiles that carry pain. Beneath them is a calm, curious Self.","Ask a part what it's protecting. No part is bad; all are trying to help.","What would that part be afraid would happen if it stopped?"],
+ ["Psychology","Shame versus guilt","June Tangney, Brené Brown","Guilt says “I did something bad.” Shame says “I am bad.” Guilt tends to lead to repair; shame tends to lead to hiding.","Separate the person from the behaviour, out loud.","Is this “I did” or “I am”?"],
+ ["Psychology","Self-compassion","Kristin Neff","Three parts: kindness to yourself, common humanity, and mindful awareness of pain without over-identifying.","Research links self-compassion with resilience and motivation, not complacency.","What would you say to a friend who did this?"],
+ ["Psychology","Adverse childhood experiences","Vincent Felitti, Robert Anda","The 1998 ACE study found that childhood adversity, such as abuse, neglect and household dysfunction, strongly predicts later health and mental-health problems.","Ask “what happened to you?” rather than “what's wrong with you?”","What happened in your home that no one talked about?"],
+ ["Psychology","Complex trauma","Judith Herman","Repeated, inescapable trauma, often in childhood or captivity, affects identity, relationships and emotional regulation, not just memory.","Recovery has stages: safety first, then remembering and mourning, then reconnection.","Do you feel safe enough, right now, to go further?"],
+ ["Psychology","Cognitive distortions","Aaron Beck, David Burns","Habitual thinking errors: all-or-nothing, mind-reading, catastrophising, “should” statements.","Catch, check and change the thought. Evidence for, evidence against.","What's another way to see this?"],
+ ["Psychology","The drama triangle","Stephen Karpman, David Emerald","People swap between Victim, Persecutor and Rescuer roles. The healthier alternative is Creator, Challenger and Coach.","Helpers easily become Rescuers. Coach instead of rescue.","Which role are you playing right now?"],
+ ["Psychology","Emotional granularity","Lisa Feldman Barrett","People who distinguish finely between emotions regulate them better.","Expand the feeling vocabulary beyond “fine”, “stressed” and “bad”.","If not “stressed”, what exactly is it?"],
+ ["Psychology","Learned helplessness and learned hope","Martin Seligman, Steven Maier","Repeated uncontrollable stress teaches passivity. Later work showed the brain's default is helplessness, and that control and mastery must be learned.","Small, controllable wins rebuild agency.","What's one thing in this situation you can control?"],
+ ["Psychology","Differentiation of self","Murray Bowen","The ability to stay yourself while staying connected to others, especially family, under pressure.","The foundation of healthy boundaries: neither cut off nor fused.","Can you disagree with your family and stay in the room?"],
+ ["Psychology","Defence mechanisms","Anna Freud, George Vaillant","Unconscious strategies such as denial, projection and intellectualisation that protect us from painful feelings. Mature ones include humour and sublimation.","Respect defences; they exist for a reason. Lower them by increasing safety, not by attacking them.","What might this reaction be protecting you from?"]];
+let tf="All";
+function drawTopics(){$("#tfilters").innerHTML=["All","Neuroscience","Psychology"].map(t=>`<button class="chip" aria-pressed="${t===tf}" data-t="${t}">${t}</button>`).join("");
+  $("#tcards").innerHTML=TOP.filter(t=>tf==="All"||t[0]===tf).map(t=>`<div class="tcard"><span class="tag ${t[0]==='Neuroscience'?'s':''}">${t[0]}</span><h4>${t[1]}</h4><span class="who">${t[2]}</span><p class="small">${t[3]}</p><p class="do"><b>In practice:</b> ${t[4]}</p><q>${t[5]}</q></div>`).join("")}
+$("#tfilters").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){tf=b.dataset.t;drawTopics()}});drawTopics();
+
+/* ---------- unwanted ---------- */
+const CY=[["Story","--dor","Family dynamics, trauma and unmet longing. Stringer highlights homes that were rigid or disengaged, unaddressed abuse, and children drawn into a parent's emotional life.","What was it like to be a child in your home?"],["Pain","--sym","Futility (my life doesn't matter), unprocessed anger, loneliness and shame. These are the emotions that often come just before the urge.","Where do you feel purposeless right now?"],["Desire","--acc","Longing seeks relief. The specific content of the behaviour often mirrors what the story lacked: being wanted, power, rest or escape.","What does it give you that life isn't giving you?"],["Behaviour","--sec","The ritual and the act. Relief is quick and short-lived. Patrick Carnes describes this part of the cycle as preoccupation, ritual and acting out.","What were the steps leading up to it?"],["Shame","--gos","Contempt and secrecy follow. Shame deepens the pain, which feeds the next round. The cycle is broken by kindness, honesty and community, not harsher self-punishment.","Who could you tell about this?"]];
+let cyi=0;
+function drawCyc(){
+  const R=140,cx=200,cy=200;
+  const pts=CY.map((_,i)=>{const a=-Math.PI/2+i*2*Math.PI/CY.length;return[cx+R*Math.cos(a),cy+R*Math.sin(a)]});
+  $("#cyc").innerHTML=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--line)" stroke-width="3" class="dash"/><circle r="9" fill="var(--acc)"><animateMotion dur="10s" repeatCount="indefinite" path="M${cx} ${cy-R} A${R} ${R} 0 1 1 ${cx-0.1} ${cy-R}"/></circle><text x="${cx}" y="${cy-6}" text-anchor="middle" font-weight="700" font-size="15" fill="var(--ink)">The cycle</text><text x="${cx}" y="${cy+14}" text-anchor="middle" font-size="13" fill="var(--mut)">tap a stage</text>`+
+   CY.map((c,i)=>`<g class="cnode ${i===cyi?'on':''}" data-i="${i}"><circle cx="${pts[i][0]}" cy="${pts[i][1]}" r="${i===cyi?44:38}" fill="var(${c[1]})"/><text x="${pts[i][0]}" y="${pts[i][1]+5}" text-anchor="middle" font-weight="700" font-size="14" fill="#fff" style="pointer-events:none">${c[0]}</text></g>`).join("");
+  const c=CY[cyi];$("#cycinfo").innerHTML=`<span class="tag">Stage ${cyi+1} of 5</span><h3 style="margin:10px 0 6px">${c[0]}</h3><p>${c[2]}</p><p class="out" style="margin-top:12px">“${c[3]}”</p>`;
+}
+$("#cyc").addEventListener("click",e=>{const g=e.target.closest(".cnode");if(g){cyi=+g.dataset.i;drawCyc()}});drawCyc();
+const CC=[["After a relapse","I'm disgusting. I'll never change.","Contempt adds shame, which is the fuel for the next round.","That makes sense after the week I've had. What was I trying to get relief from?","Curiosity turns the relapse into information."],["When the urge comes","Just white-knuckle it. You're weak.","Willpower alone fades when it's built on self-hatred.","What am I feeling right now, and what do I actually need?","Naming the need opens a different way to meet it."],["Noticing a fantasy","Why am I so twisted?","Contempt shuts down the map.","What is this scene giving me? Power, being wanted, rest?","Themes often mirror what the story lacked."],["Telling someone","They'll be disgusted. Keep it hidden.","Secrecy protects shame.","The right person will meet me with kindness. I can choose carefully.","Being known without contempt is often the turning point."]];
+let cci=0;
+function drawCC(){$("#ccmoments").innerHTML=CC.map((c,i)=>`<button class="chip" aria-pressed="${i===cci}" data-i="${i}">${c[0]}</button>`).join("");const c=CC[cci];$("#ccbad").textContent="“"+c[1]+"”";$("#ccbadr").textContent=c[2];$("#ccgood").textContent="“"+c[3]+"”";$("#ccgoodr").textContent=c[4]}
+$("#ccmoments").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){cci=+b.dataset.i;drawCC()}});drawCC();
+const UQ=[["What was going on in your life in the days before?","Context before content"],["What emotion was there just before the urge?","Finds the driver: anger, futility, loneliness"],["What does it give you, in that moment?","Finds the function"],["When did this first begin? What was happening at home then?","Traces to story"],["Where do you feel your life lacks purpose right now?","Futility"],["Who are you angry with?","Unprocessed anger"],["What would it be like to tell someone safe?","Breaks secrecy"],["What if this is pointing you to something that needs healing, not proving you're bad?","Reframes from verdict to map"]];
+$("#unq").innerHTML=UQ.map(q=>`<div class="qi"><div><q>${q[0]}</q><small>${q[1]}</small></div></div>`).join("");
+
+/* ---------- boundaries ---------- */
+$("#bgo").addEventListener("click",()=>{
+  const w=$("#bw").value,s=$("#bs").value.trim()||"this keeps happening",f=$("#bf").value.trim()||"worn down",d=$("#bd").value.trim()||"do things differently";
+  const S=[["Soft: first conversation","--ven",`I love you and I want us to stay close. When ${s}, I end up feeling ${f}. From now on, I'm going to ${d}. Can we work out a way that suits us both?`],["Clear: when it's tested","--sym",`I hear that this is hard for you. I'm still going to ${d}. This isn't about you being bad; it's about what I can sustain.`],["Firm: when it's ignored","--acc",`I've said I'll ${d}. If ${s} again, I'll calmly end the conversation and we can try another time. I'm doing this so I can keep showing up well.`]];
+  $("#bout").innerHTML=S.map((x,i)=>`<div class="script" style="--c:var(${x[1]});animation-delay:${i*.15}s"><small>${x[0]}</small>${esc(x[2])}</div>`).join("")+`<p class="note">Written for ${esc(w)}. Say it calmly, once, without over-explaining (DEAR MAN's “appear confident”). Then do what you said.${w==="a church leader"?" No one holds spiritual authority over your soul.":""}${w==="a client"?" Clients feel safer, not rejected, when helpers hold steady limits.":""}</p>`});
+const BL=[["Notice","Feel the signal: resentment, dread, exhaustion. Resentment often marks a boundary that's needed."],["Request","Ask kindly and directly: “Could we keep calls to twenty minutes?”"],["State","Say what you will do: “I'm going to end calls after twenty minutes.”"],["Follow through","Do it, calmly, every time. Consistency teaches more than words."]];
+let bli=0;
+function drawBL(){$("#bladder").innerHTML=BL.map((b,i)=>`<button aria-pressed="${i===bli}" data-i="${i}"><span class="tag">Step ${i+1}</span><b>${b[0]}</b><span>${b[1]}</span></button>`).join("")}
+$("#bladder").addEventListener("click",e=>{const b=e.target.closest("button");if(b){bli=+b.dataset.i;drawBL()}});drawBL();
+const gy=x=>20+130*(1-Math.exp(-(10-x)/3.5))/(1-Math.exp(-9/3.5));
+let gd="";for(let x=1;x<=10;x+=.25)gd+=(gd?" L":"M")+(20+(x-1)*41.1).toFixed(1)+" "+(180-gy(x)).toFixed(1);
+$("#gpath").setAttribute("d",gd);
+function drawG(){const x=+$("#gr").value;$("#gdot").setAttribute("cx",20+(x-1)*41.1);$("#gdot").setAttribute("cy",180-gy(x));$("#gnote").textContent=x<=2?"Attempt "+x+": guilt is loud. You're not doing anything wrong; you're doing something new.":x<=6?"Attempt "+x+": the wave is smaller. People are adjusting, and so are you.":"Attempt "+x+": the boundary is becoming normal, for you and for them."}
+$("#gr").addEventListener("input",drawG);drawG();
+const DB=["No phone for the first 30 minutes of the day","A set time when work ends, and I leave","“Let me check and get back to you” instead of an instant yes","One evening a week with nothing scheduled","Notifications off for group chats","Saying no to one request without an excuse","Leaving a conversation that turns to gossip or contempt","Asking for what I need once this week"];
+const dst=store.get("iws-dchecks",[]);
+$("#dchecks").innerHTML=DB.map((c,i)=>`<label><input type="checkbox" data-i="${i}" ${dst.includes(i)?"checked":""}><span>${c}</span></label>`).join("");
+$("#dchecks").addEventListener("change",()=>store.set("iws-dchecks",$$("#dchecks input").filter(x=>x.checked).map(x=>+x.dataset.i)));
+const BT=[["Physical","Your body, space and touch.","“I'm not a hugger; a handshake is great.”"],["Emotional","Not taking responsibility for others' feelings; sharing at a pace that's safe.","“I can hear this for ten minutes, then I need to stop.”"],["Time","Your hours, energy and availability.","“I'm offline after 7pm; I'll reply in the morning.”"],["Digital","Phones, messages, social media, read receipts.","“I don't answer work messages at weekends.”"],["Material","Money, possessions and lending.","“I'm not able to lend money, but I can help you make a budget.”"],["Sexual","Consent, pace and what you're comfortable with.","“I want to slow down. Let's stop here.”"],["Spiritual","Your conscience, beliefs and relationship with God, free from control.","“I'll pray about it and decide for myself.”"]];
+$("#btypes").innerHTML=BT.map(b=>`<div class="tcard"><h4>${b[0]}</h4><p class="small">${b[1]}</p><q>${b[2].replace(/[“”]/g,"")}</q></div>`).join("");
+const MY=[["Boundaries are selfish.","They protect the relationship from resentment, and make honest love possible."],["If they get upset, I did it wrong.","Upset is a normal reaction to change. Your job is to be kind and clear, not to control their response."],["A boundary is telling someone what to do.","A boundary is what you will do. You can only manage your own side."],["Christians should always say yes.","Jesus said no, withdrew to rest and let people walk away. Love isn't the same as availability."],["I need a good enough reason.","“No” is a complete sentence. Over-explaining invites negotiation."]];
+$("#myths").innerHTML=MY.map(m=>`<button class="myth"><b>Myth: ${m[0]}</b><span hidden>Truth: ${m[1]}</span></button>`).join("")+`<p class="note">Tap a myth to reveal the truth.</p>`;
+$("#myths").addEventListener("click",e=>{const b=e.target.closest(".myth");if(b)b.querySelector("span").hidden=!b.querySelector("span").hidden});
+
 
 route();
 }
