@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Inner Work Studio</title>
-<meta name="claude:search" content="An interactive guide to inner work, shadow work and inner healing, for doing the work yourself and for counsellors and coaches learning to ask better questions. It includes a nervous-system check-in, breath pacer, somatic body map, shadow projection worksheet, attachment map, compassionate inquiry walkthrough, brain-rewiring pathways and a 66-day tracker, a boundaries script builder, trauma-informed coaching and grief work rooms, a flow and performance room with a challenge-skill map and focus timer, a study of Unwanted by Jay Stringer, a question lab with practice scenarios, and twenty composite case studies with session dialogues. Each case contrasts a secular coaching approach with a Relational Gospel approach. Deep green and coral, animated diagrams, like a learning app or workbook.">
+<meta name="claude:search" content="An interactive guide to inner work, shadow work and inner healing, for doing the work yourself and for counsellors and coaches learning to ask better questions. It includes a nervous-system check-in, breath pacer, somatic body map, shadow projection worksheet, attachment map, compassionate inquiry walkthrough, brain-rewiring pathways and a 66-day tracker, a boundaries script builder, trauma-informed coaching, grief work and addiction recovery rooms, a flow and performance room with a challenge-skill map and focus timer, a study of Unwanted by Jay Stringer, a question lab with practice scenarios, and twenty composite case studies with session dialogues. Each case contrasts a secular coaching approach with a Relational Gospel approach. Deep green and coral, animated diagrams, like a learning app or workbook.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
 <style>
@@ -289,6 +289,24 @@ footer .grid2 p{font-size:15px}
 .phr .a{color:var(--mut);text-decoration:line-through}
 .phr .b{display:block;font-weight:700;margin-top:8px}
 .phr[aria-pressed=true]{background:color-mix(in srgb,var(--ven) 12%,var(--bg));border-color:var(--ven)}
+.stagerow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+@media(max-width:760px){.stagerow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stagerow button{border:2px solid transparent;border-radius:14px;padding:12px 10px;text-align:left;background:color-mix(in srgb,var(--c) 16%,var(--bg));display:grid;gap:2px;min-height:76px}
+.stagerow button b{font:700 15px var(--fd)}
+.stagerow button small{font-size:12.5px;color:var(--mut)}
+.stagerow button[aria-pressed=true]{border-color:var(--c)}
+.relapse{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-radius:16px;overflow:hidden}
+@media(max-width:700px){.relapse{grid-template-columns:minmax(0,1fr)}}
+.relapse button{border:0;padding:18px;text-align:left;display:grid;gap:4px;background:color-mix(in srgb,var(--c) var(--p),var(--bg));min-height:110px;position:relative}
+.relapse button b{font:700 19px var(--fd)}
+.relapse button .tag{justify-self:start}
+.relapse button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:-3px}
+.halt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:500px){.halt{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.halt button{aspect-ratio:1;border-radius:16px;border:2px solid var(--line);background:var(--bg);display:grid;place-items:center;align-content:center;gap:2px}
+.halt button b{font:800 34px var(--fd);color:var(--acc)}
+.halt button span{font-size:13px;font-weight:700}
+.halt button[aria-pressed=true]{background:var(--accsoft);border-color:var(--acc);animation:pop .3s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.flow div{opacity:1;transform:none}}
 </style>
 </head>
@@ -1252,6 +1270,123 @@ footer .grid2 p{font-size:15px}
   </div>
 </section>
 
+<!-- ADDICTION -->
+<section class="view" id="v-recovery" data-title="Addiction recovery" hidden>
+  <div class="band"><div class="wrap vhead">
+    <h1>Addiction recovery: <em>not why the addiction, but why the pain</em></h1>
+    <p>Addiction is any behaviour a person craves, finds temporary relief in, and continues despite harm. It involves the brain's reward system, a person's history and their connections. Recovery is rarely a straight line. Relapse prevention is about learning the early warning signs, building a life worth staying sober for, and treating lapses as information rather than failure.</p>
+  </div></div>
+  <div class="wrap">
+    <div class="crisis small" style="margin-top:18px"><b>Medical safety first.</b> Stopping alcohol or benzodiazepines suddenly can cause seizures and can be fatal. Never detox alone; see a doctor. For opioids, ask about medication such as buprenorphine or methadone, and keep naloxone nearby. In the US, the SAMHSA National Helpline is 1-800-662-4357; in the UK, FRANK is 0300 123 6600.</div>
+
+    <div class="sec">
+      <h2>Stages of change</h2>
+      <p class="sub">James Prochaska and Carlo DiClemente's transtheoretical model. Matching the approach to the stage matters more than finding the perfect technique. Tap a stage.</p>
+      <div class="stagerow" id="soc"></div>
+      <div class="panel" id="socinfo" style="margin-top:12px" aria-live="polite"></div>
+    </div>
+
+    <div class="sec grid2">
+      <div class="panel">
+        <h3>Readiness ruler</h3>
+        <p class="muted small" style="margin:6px 0 10px">A motivational interviewing tool from William Miller and Stephen Rollnick. Ask both questions, then the follow-ups.</p>
+        <label class="f">How important is changing this, from 0 to 10? <input type="range" id="rimp" min="0" max="10" value="6"></label>
+        <label class="f" style="margin-top:10px">How confident are you that you could, from 0 to 10? <input type="range" id="rcon" min="0" max="10" value="3"></label>
+        <div id="rout" style="margin-top:12px" aria-live="polite"></div>
+      </div>
+      <div class="panel">
+        <h3>Motivational interviewing: OARS</h3>
+        <p class="muted small" style="margin:6px 0 10px">Draw out the person's own reasons to change rather than arguing for change. When the helper argues for change, the client tends to argue against it.</p>
+        <div class="acro">
+          <div><b>O</b><span><b>Open questions:</b> “What worries you about your drinking, if anything?”</span></div>
+          <div><b>A</b><span><b>Affirmations:</b> “It took courage to come in today.”</span></div>
+          <div><b>R</b><span><b>Reflections:</b> “Part of you loves the release, and part of you is scared of where it's going.”</span></div>
+          <div><b>S</b><span><b>Summaries:</b> gather their change talk and hand it back.</span></div>
+        </div>
+        <p class="note" style="margin-top:10px">Listen for change talk: desire, ability, reasons and need (“I want to… I could… because… I have to…”). Reflect it more than sustain talk.</p>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>Relapse starts before the drink</h2>
+      <p class="sub">Steven Melemis (2015) describes relapse in three stages. The earlier you catch it, the easier it is to turn around. Tap a stage.</p>
+      <div class="relapse" id="relapse"></div>
+      <div class="panel" id="relinfo" style="margin-top:12px" aria-live="polite"></div>
+    </div>
+
+    <div class="sec grid2">
+      <div class="panel">
+        <h3>Urge surfing</h3>
+        <p class="muted small" style="margin:6px 0 10px">From Alan Marlatt and Sarah Bowen's mindfulness-based relapse prevention. Urges rise, peak and fall, often within 20 to 30 minutes, if you don't feed them. Ride the wave instead of fighting it.</p>
+        <svg viewBox="0 0 400 180" id="wave" style="width:100%;height:auto;display:block" aria-label="An urge wave that rises and falls"></svg>
+        <p id="wprompt" style="text-align:center;font-weight:700;min-height:2.6em;margin-top:8px" aria-live="polite">Press start when an urge comes.</p>
+        <div style="display:flex;gap:8px;justify-content:center"><button class="btn sm" id="wgo">Start surfing</button><button class="btn sm ghost" id="wfast" style="color:var(--ink)">Demo in 30 seconds</button></div>
+      </div>
+      <div class="panel">
+        <h3>HALT check</h3>
+        <p class="muted small" style="margin:6px 0 10px">A recovery-community check: urges spike when we're Hungry, Angry, Lonely or Tired. Tap what's true right now.</p>
+        <div class="halt" id="halt"></div>
+        <div class="out" id="haltout" style="margin-top:12px">Tap any that apply.</div>
+      </div>
+    </div>
+
+    <div class="sec grid2">
+      <div class="panel">
+        <h2 style="font-size:26px">Relapse prevention plan</h2>
+        <p class="muted small" style="margin:6px 0 14px">Saved in this browser. Copy it to share with a sponsor, counsellor or friend.</p>
+        <div style="display:grid;gap:10px">
+          <label class="f">My high-risk people, places and times <input type="text" id="rp1" placeholder="Friday after work, the old crew, payday"></label>
+          <label class="f">My early warning signs <input type="text" id="rp2" placeholder="skipping meetings, isolating, sleeping badly"></label>
+          <label class="f">What the urge is usually trying to soothe <input type="text" id="rp3" placeholder="loneliness and stress"></label>
+          <label class="f">What I'll do instead <input type="text" id="rp4" placeholder="call my sponsor, go to the gym, eat something"></label>
+          <label class="f">People I'll call, in order <input type="text" id="rp5" placeholder="Sam, my sister, the helpline"></label>
+          <label class="f">If I lapse, I will <input type="text" id="rp6" placeholder="tell Sam within 24 hours and go to a meeting"></label>
+          <button class="btn sm" id="rpgo">Build my plan</button>
+        </div>
+      </div>
+      <div class="panel"><h3>My plan</h3><div class="out" id="rpout" style="margin-top:10px">Fill in the form to build your plan.</div><button class="btn sm ghost" id="rpcopy" style="color:var(--ink);margin-top:10px">Copy</button></div>
+    </div>
+
+    <div class="sec grid2">
+      <div class="panel">
+        <h3>A lapse is not a relapse</h3>
+        <p class="muted small" style="margin:6px 0 10px">Alan Marlatt's abstinence violation effect: after one slip, the thought “I've blown it” often turns a lapse into a full relapse. Compare two responses.</p>
+        <div class="grid2">
+          <div class="out" style="border-color:var(--acc)"><b>Shame spiral</b><br>“I've ruined 90 days. I'm hopeless. Might as well keep going.”</div>
+          <div class="out" style="border-color:var(--ven)"><b>Learning response</b><br>“I slipped. What led up to it? Who can I tell today? What do I change?”</div>
+        </div>
+        <p class="note" style="margin-top:10px">Days of recovery aren't erased by a lapse. The learning and the brain changes remain.</p>
+      </div>
+      <div class="panel">
+        <h3>Recovery capital</h3>
+        <p class="muted small" style="margin:6px 0 10px">William Cloud and Robert Granfield's term for the resources that sustain recovery. Rate each one.</p>
+        <div id="rcap"></div>
+        <p class="note" id="rcnote" style="margin-top:8px" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>Ways to understand addiction</h2>
+      <div class="tcards" id="amodels"></div>
+    </div>
+
+    <div class="sec">
+      <h2>Paths and supports</h2>
+      <div class="tcards" id="apaths"></div>
+    </div>
+
+    <div class="sec grid2">
+      <div class="panel" style="border-top:4px solid var(--sec)"><span class="tag s">Secular lens</span><p style="margin-top:10px">Addiction is an attempt to solve a problem: pain, stress, trauma, disconnection. Recovery combines medical care where needed, evidence-based therapy (motivational interviewing, CBT, mindfulness-based relapse prevention), building recovery capital and finding meaning. Connection is central.</p></div>
+      <div class="panel" style="border-top:4px solid var(--gos)"><span class="tag g">Relational Gospel lens</span><p style="margin-top:10px">Not more morality but healing the factory beneath the fruit. The black hole the substance fills is the ache of being made for love and being blind to it, and Christ has already gone deeper than that ache. The first three of the Twelve Steps echo this: admitting powerlessness, coming to believe, turning to a love outside ourselves. Shame is not the cure; being loved while struggling is.</p></div>
+    </div>
+
+    <div class="sec">
+      <h2>Questions for recovery work</h2>
+      <div class="qlist" id="aq"></div>
+    </div>
+  </div>
+</section>
+
 <!-- LENSES -->
 <section class="view" id="v-lenses" data-title="Two lenses" hidden>
   <div class="band"><div class="wrap vhead">
@@ -1356,7 +1491,7 @@ footer .grid2 p{font-size:15px}
   </div>
   <div>
     <h3 style="color:#fff">If you are in crisis</h3>
-    <p style="margin-top:8px">Call your local emergency number (911 in the US and Canada, 999 in the UK, 112 in the EU, 000 in Australia). In the US, call or text 988. In the UK and Ireland, Samaritans: 116 123. In Australia, Lifeline: 13 11 14.</p>
+    <p style="margin-top:8px">Call your local emergency number (911 in the US and Canada, 999 in the UK, 112 in the EU, 000 in Australia). In the US, call or text 988. In the UK and Ireland, Samaritans: 116 123. In Australia, Lifeline: 13 11 14. For drug and alcohol help: SAMHSA 1-800-662-4357 (US), FRANK 0300 123 6600 (UK).</p>
   </div>
 </div></footer>
 
@@ -1412,8 +1547,9 @@ const ICON={
  flow:`<svg viewBox="0 0 48 48"><path d="M4 30 Q14 14 24 30 T44 30" fill="none" stroke="var(--ven)" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="12" r="6" fill="var(--acc)"/></svg>`,
  trauma:`<svg viewBox="0 0 48 48"><path d="M24 6 L40 12 V24 C40 34 32 40 24 43 C16 40 8 34 8 24 V12Z" fill="color-mix(in srgb,var(--ven) 30%,transparent)" stroke="var(--ven)" stroke-width="3"/><circle cx="24" cy="24" r="6" fill="var(--acc)"/></svg>`,
  grief:`<svg viewBox="0 0 48 48"><rect x="6" y="6" width="36" height="36" rx="10" fill="color-mix(in srgb,var(--ven) 22%,transparent)" stroke="var(--ven)" stroke-width="3"/><circle cx="24" cy="24" r="10" fill="var(--dor)"/></svg>`,
+ recovery:`<svg viewBox="0 0 48 48"><path d="M2 34 Q12 10 24 34 T46 34" fill="color-mix(in srgb,var(--sec) 30%,transparent)" stroke="var(--sec)" stroke-width="3"/><circle cx="24" cy="18" r="6" fill="var(--acc)"/></svg>`,
  journal:`<svg viewBox="0 0 48 48"><path d="M10 6h24l6 6v30H10z" fill="var(--accsoft)" stroke="var(--acc)" stroke-width="2"/><path d="M16 20h16M16 27h16M16 34h10" stroke="var(--ink)" stroke-width="2"/></svg>`};
-const TILES=[["nervous","Nervous system","Polyvagal ladder, window of tolerance and a breath pacer"],["somatic","Somatic","Peter Levine's pendulation, body map and SIBAM"],["shadow","Shadow work","Iceberg layers, projection finder and the 3-2-1 process"],["inquiry","Compassionate Inquiry","Gabor Maté's method, step by step"],["attachment","Attachment","Map your style; spot parentification"],["questions","Question lab","Practise asking; empathy and devil's advocate"],["states","Altered states","Breathwork, ego death, plant medicine, Gary Zukav"],["lenses","Two lenses","Secular and Relational Gospel coaching compared"],["cases","Case studies","Twenty-five composites with session dialogues in both lenses"],["brain","Brain and rewiring","Watch pathways change; plan and track your rewiring"],["unwanted","Unwanted","Jay Stringer: unwanted sexual behaviour as a map"],["boundaries","Boundaries","Script builder, ladder and daily-life boundaries"],["flow","Flow and performance","Channel map, flow cycle timer, routines and coaching"],["trauma","Trauma-informed","Principles, scope check, grounding and safer language"],["grief","Grief work","Growing around grief, dual process, kinds of loss"],["journal","Journal","Prompts and private entries"]];
+const TILES=[["nervous","Nervous system","Polyvagal ladder, window of tolerance and a breath pacer"],["somatic","Somatic","Peter Levine's pendulation, body map and SIBAM"],["shadow","Shadow work","Iceberg layers, projection finder and the 3-2-1 process"],["inquiry","Compassionate Inquiry","Gabor Maté's method, step by step"],["attachment","Attachment","Map your style; spot parentification"],["questions","Question lab","Practise asking; empathy and devil's advocate"],["states","Altered states","Breathwork, ego death, plant medicine, Gary Zukav"],["lenses","Two lenses","Secular and Relational Gospel coaching compared"],["cases","Case studies","Twenty-eight composites with session dialogues in both lenses"],["brain","Brain and rewiring","Watch pathways change; plan and track your rewiring"],["unwanted","Unwanted","Jay Stringer: unwanted sexual behaviour as a map"],["boundaries","Boundaries","Script builder, ladder and daily-life boundaries"],["flow","Flow and performance","Channel map, flow cycle timer, routines and coaching"],["trauma","Trauma-informed","Principles, scope check, grounding and safer language"],["grief","Grief work","Growing around grief, dual process, kinds of loss"],["recovery","Addiction recovery","Stages of change, urge surfing and a relapse prevention plan"],["journal","Journal","Prompts and private entries"]];
 $("#tiles").innerHTML=TILES.map(t=>`<a class="tile" href="#${t[0]}">${ICON[t[0]]}<b>${t[1]}</b><span>${t[2]}</span></a>`).join("");
 
 /* ---------- nervous ---------- */
@@ -1574,7 +1710,7 @@ const QB=[
  ["Challenge","Can I argue the other side for a moment?","Devil's advocate with consent"],["Challenge","What if the opposite were also true?","Loosens rigid beliefs"],["Challenge","What evidence would change your mind?","Tests certainty"],["Challenge","I notice we keep debating. What would happen if we stopped?","Names intellectual defence"],
  ["Empathy","So from where you stand, it made sense to stay quiet. Is that right?","Cognitive empathy reflection"],["Empathy","That sounds so lonely.","Emotional empathy reflection"],["Empathy","What do you need from me right now?","Compassionate empathy"],
  ["Integration","How are you different since the ceremony, on an ordinary day?","Integration after altered states"],["Integration","What did that experience ask you to change?","Turns insight into action"],["Integration","Who knows about this experience? Who could walk with you?","Community and grounding"],
- ["Relational Gospel","Does that voice sound like the Father Jesus showed us?","Tests the accusing conscience"],["Relational Gospel","If Christ is already underneath this pain, what is he doing there?","Union in the black hole"],["Relational Gospel","What would it be like to agree to be loved right here?","Consent to received love"],["Relational Gospel","Where are you trying to earn what's already been given?","Ledger versus identity"],["Relational Gospel","What is your “I WILL BE” trying to cover up?","Names the false identity project"],["Relational Gospel","Who has spiritual authority over you, and who gave it to them?","New Covenant: no vertical authority"],["Boundaries","What does your resentment tell you about a boundary you need?","Resentment as a signal"],["Boundaries","What would you do differently if their disappointment didn't frighten you?","Separates boundary from fear"],["Boundaries","What will you do, rather than what do you need them to do?","Turns a demand into a boundary"],["Rewiring","What do you practise most often without meaning to?","Finds the strongest pathway"],["Rewiring","What would the new response look like, in one small step?","Makes change concrete"],["Rewiring","What good moment today could you let sink in for 20 seconds?","Taking in the good"],["Unwanted","What emotion was there just before the urge?","Finds the driver"],["Unwanted","What does it give you that life isn't giving you?","Finds the function"],["Unwanted","Where does your life feel purposeless right now?","Futility"],["Flow","When did you last lose track of time doing something?","Finds past flow"],["Flow","What would make this 10 percent harder, or easier?","Calibrates challenge to skill"],["Flow","What usually interrupts you first?","Finds interference"],["Flow","Are you working from acceptance or for it?","Performance identity"],["Trauma-informed","Would it be okay if we slowed down here?","Consent and pacing"],["Trauma-informed","You don't need to share details. What feels okay to say?","Choice without disclosure"],["Trauma-informed","What helps you feel steady when things get hard?","Resourcing first"],["Grief","Would you like to tell me about them?","Honours the person"],["Grief","How do you stay connected to them now?","Continuing bonds"],["Grief","What do you wish you'd been able to say?","Unfinished business"]];
+ ["Relational Gospel","Does that voice sound like the Father Jesus showed us?","Tests the accusing conscience"],["Relational Gospel","If Christ is already underneath this pain, what is he doing there?","Union in the black hole"],["Relational Gospel","What would it be like to agree to be loved right here?","Consent to received love"],["Relational Gospel","Where are you trying to earn what's already been given?","Ledger versus identity"],["Relational Gospel","What is your “I WILL BE” trying to cover up?","Names the false identity project"],["Relational Gospel","Who has spiritual authority over you, and who gave it to them?","New Covenant: no vertical authority"],["Boundaries","What does your resentment tell you about a boundary you need?","Resentment as a signal"],["Boundaries","What would you do differently if their disappointment didn't frighten you?","Separates boundary from fear"],["Boundaries","What will you do, rather than what do you need them to do?","Turns a demand into a boundary"],["Rewiring","What do you practise most often without meaning to?","Finds the strongest pathway"],["Rewiring","What would the new response look like, in one small step?","Makes change concrete"],["Rewiring","What good moment today could you let sink in for 20 seconds?","Taking in the good"],["Unwanted","What emotion was there just before the urge?","Finds the driver"],["Unwanted","What does it give you that life isn't giving you?","Finds the function"],["Unwanted","Where does your life feel purposeless right now?","Futility"],["Flow","When did you last lose track of time doing something?","Finds past flow"],["Flow","What would make this 10 percent harder, or easier?","Calibrates challenge to skill"],["Flow","What usually interrupts you first?","Finds interference"],["Flow","Are you working from acceptance or for it?","Performance identity"],["Trauma-informed","Would it be okay if we slowed down here?","Consent and pacing"],["Trauma-informed","You don't need to share details. What feels okay to say?","Choice without disclosure"],["Trauma-informed","What helps you feel steady when things get hard?","Resourcing first"],["Grief","Would you like to tell me about them?","Honours the person"],["Grief","How do you stay connected to them now?","Continuing bonds"],["Grief","What do you wish you'd been able to say?","Unfinished business"],["Recovery","What do you love about it, and what worries you?","Motivational interviewing"],["Recovery","Why a 6 and not a 3?","Readiness ruler"],["Recovery","How will you know if you're heading towards a relapse?","Early warning signs"],["Recovery","If you slipped, who would you tell first?","Lapse plan"]];
 const QT=["All",...new Set(QB.map(q=>q[0]))];let qf="All";
 function drawQB(){
   const s=$("#qsearch").value.toLowerCase().trim();
@@ -1682,6 +1818,14 @@ Object.assign(DLG,{
  Lena:{s:[["c","…Sorry. I feel far away."],["h","That's okay. Let's pause the work topic. Can you feel your feet on the floor?"],["c","…Yes."],["h","Look around and tell me three things you can see."],["c","The plant. The clock. Your blue mug."],["h","Good. You're here. What helped just now?"]],g:[["c","I keep thinking God must be disappointed I can't get past this."],["h","There's no rush. Christ isn't waiting at the far end of your healing; he's in the frozen place with you now."],["c","I can't feel him there."],["h","You don't have to feel it for it to be true. For today, let's just make sure you feel safe."]]},
  Talia:{s:[["c","It was so early. I don't know why I'm this upset."],["h","You lost a child you'd already started to love. Did you have a picture of them?"],["c","A little girl. I'd chosen a name. Nobody knows that."],["h","Would you like to tell me her name?"],["c","…Iris."]],g:[["c","I'm angry at God. And at my body."],["h","The Psalms are full of that anger. Would you like to write your own lament?"],["c","Is that allowed?"],["h","It's how many people prayed when they lost what they loved. Jesus wept too."]]},
  Ade:{s:[["c","If I'd picked up the second call, he'd be alive."],["h","That thought must be so heavy to carry. Can I ask how you're doing with your own safety?"],["c","…Some nights are bad. I wouldn't act on it."],["h","Thank you for telling me. Let's make a plan for those nights together."]],g:[["c","At church they said he's in hell. Or that it was God's plan."],["h","Both of those hurt you. What do you believe about how God sees your brother?"],["c","I want to believe he's held."],["h","Christ went to the bottom of human darkness. There's no place your brother was that love couldn't reach."]]}});
+CASES.push(
+ {n:"Ruby",a:29,c:"--sec",t:"Relapse after eighteen months",tags:["Addiction","Relapse","Shame"],p:"Ruby became dependent on prescription opioids after surgery, got clean with buprenorphine and NA, and had eighteen months. After her father's death she used for three days, and now feels like a fraud who should give up.",m:["Dorsal shame after a sympathetic spike","Anxious","Disowned grief, numbed","“One slip means I'm back to zero”"],q:["What happened in the weeks before?","What did the three days give you that grief didn't?","What do you still have from those eighteen months?"],s:["Medical review of her buprenorphine; naloxone at home","Names the abstinence violation effect: lapse, not erased recovery","Grief work for her father; updated relapse prevention plan"],so:"Back in recovery within a week. She says the hardest part was believing the eighteen months still counted.",g:["Christ met her in the lapse, not after she cleaned up","Confession at Celebrate Recovery without condemnation","Lament for her father instead of numbing"],go:"She describes being loved on day three of using as the moment shame lost its grip.",w:"Tolerance drops after abstinence, so overdose risk is high after a lapse. Ensure naloxone and medical follow-up."},
+ {n:"Dev",a:35,c:"--sym",t:"The gambling app in his pocket",tags:["Addiction","Behavioural addiction","Brain"],p:"Dev started betting on football for fun. Now he places bets during meetings, has hidden £30,000 of debt from his wife, and chases losses at 3am. He says he's “one big win” from fixing everything.",m:["Sympathetic, constantly aroused","Avoidant","Disowned powerlessness and shame","“If I win, I'll finally be enough”"],q:["What happens in your body when the odds change?","What would one big win actually fix?","Who would you need to tell for this to stop being secret?"],s:["Blocking software and gambling self-exclusion","Debt advice and joint finances; tells his wife","Gamblers Anonymous; CBT for the “one big win” belief"],so:"Gambling-free for seven months. The marriage survives with couples counselling.",g:["Names the big win as an “I WILL BE” project","Discovers worth that no win could add to","Confession to his wife as an act of trust, met with grace and boundaries"],go:"He says the relief of no more secrets was bigger than any win. Rebuilding is slow but honest.",w:"Gambling disorder carries a high suicide risk, especially with debt. Ask directly."},
+ {n:"Carol",a:61,c:"--gos",t:"The mother who keeps rescuing",tags:["Addiction","Family","Boundaries"],p:"Carol's son, 32, uses methamphetamine. She pays his rent, bails him out and lies awake waiting for the call. Her church told her to “let him hit rock bottom”, but she can't bear it.",m:["Chronic sympathetic hypervigilance","Anxious","Disowned anger and exhaustion","“If I stop, he'll die, and it'll be my fault”"],q:["What do you do that helps him, and what helps the addiction?","Who looks after you?","What would you do differently if guilt didn't decide?"],s:["CRAFT: rewards sober time, allows natural consequences, stays connected","Al-Anon; her own counselling","Boundaries: stops paying rent, still has dinner with him on sober days"],so:"Her son enters treatment after eight months. She sleeps through the night for the first time in years.",g:["She isn't her son's saviour; Christ is already in him","Neither rescuing nor abandoning: love with boundaries","Lament and rest instead of constant vigilance"],go:"She describes being able to love him without controlling him. Peace returns even before his recovery begins.",w:"Keep naloxone if opioids may be involved. Family members need their own support."});
+Object.assign(DLG,{
+ Ruby:{s:[["c","Eighteen months, gone. I'm back to zero."],["h","You used for three days. Are the eighteen months of learning, friendships and skills gone too?"],["c","…No. I still know what to do. I did call my sponsor eventually."],["h","That's the recovery working. What happened in the weeks before?"],["c","Dad died. I didn't cry once."]],g:[["c","God must be so disappointed. I promised him."],["h","Where do you imagine Christ was on day two?"],["c","Far away, waiting for me to get clean."],["h","What if he was right there, underneath the grief you were numbing?"],["c","Then I wasn't as alone as I thought."]]},
+ Dev:{s:[["c","If I hit one big win, I'll clear the debt and stop."],["h","Part of you really believes that. What does another part know?"],["c","…That I've won before, and bet it all again."],["h","So the win doesn't end it. What would end it?"],["c","Telling my wife. Taking the app off. I've known for months."]],g:[["h","What would a big win prove about you?"],["c","That I'm not a failure. That I can provide."],["h","What if your worth was settled before you placed a single bet?"],["c","Then I'd have nothing left to win back."]]},
+ Carol:{s:[["c","If I don't pay his rent, he'll be on the street."],["h","That fear is real. Can we look at what helps him, and what helps the addiction?"],["c","…The rent money frees up his drug money."],["h","CRAFT suggests rewarding sober time instead. What could you offer on a sober day?"],["c","Dinner. He loves my cooking."]],g:[["c","Church says let him hit rock bottom. I can't."],["h","You don't have to choose between rescuing and abandoning. Who is already with him at the bottom?"],["c","Christ. I keep forgetting he's in my son too."],["h","Then you can love him without having to be his saviour."]]}});
 CASES.forEach(c=>{const d=DLG[c.n];if(d){c.ds=d.s;c.dg=d.g}});
 
 const CT=["All",...new Set(CASES.flatMap(c=>c.tags))];let cf="All",copen=-1,cview="both";
@@ -1712,7 +1856,7 @@ $("#cdetail").addEventListener("click",e=>{if(e.target.id==="cclose"){copen=-1;d
 drawCases();
 
 /* ---------- journal ---------- */
-const JP=["What did I feel in my body today, and where?","Who triggered me, and what might I be projecting?","What did I learn as a child about needing people?","What am I working hard to earn that might already be given?","What does the youngest part of me need right now?","What happened after my last ceremony or breathwork, on an ordinary day?","Where did I say yes when I meant no?","Whose voice is my inner critic?","Where did I feel resentment today, and what boundary is it pointing to?","What new response did I practise today, and how did it feel?","After a struggle: what was I feeling, and what was I really longing for?","When did I feel absorbed today, and what made it possible?","What did I lose that no one else knows I'm grieving?","What helps me feel safe in my body when the past comes close?"];
+const JP=["What did I feel in my body today, and where?","Who triggered me, and what might I be projecting?","What did I learn as a child about needing people?","What am I working hard to earn that might already be given?","What does the youngest part of me need right now?","What happened after my last ceremony or breathwork, on an ordinary day?","Where did I say yes when I meant no?","Whose voice is my inner critic?","Where did I feel resentment today, and what boundary is it pointing to?","What new response did I practise today, and how did it feel?","After a struggle: what was I feeling, and what was I really longing for?","When did I feel absorbed today, and what made it possible?","What did I lose that no one else knows I'm grieving?","What helps me feel safe in my body when the past comes close?","HALT check: am I hungry, angry, lonely or tired, and what will I do about it?"];
 $("#jprompt").innerHTML=JP.map(p=>`<option>${esc(p)}</option>`).join("");
 let J=store.get("iws-journal",[]);
 function drawJ(){$("#jlist").innerHTML=J.length?J.map((e,i)=>`<div class="entry"><small>${esc(e.d)} · ${esc(e.s)}</small><p style="font-weight:700;margin:4px 0">${esc(e.p)}</p><p style="white-space:pre-wrap">${esc(e.t)}</p><button class="btn sm ghost" style="color:var(--ink);margin-top:8px" data-del="${i}">Delete</button></div>`).join(""):`<p class="muted">No entries yet. Your first one will appear here.</p>`}
@@ -1828,6 +1972,49 @@ const GS=[["They're in a better place.","I'm so sorry. I'm here."],["At least yo
 $("#gsay").innerHTML=GS.map(p=>`<button class="phr" aria-pressed="false"><span class="a">“${p[0]}”</span><span class="b" hidden>“${p[1]}”</span></button>`).join("");
 $("#gsay").addEventListener("click",e=>{const b=e.target.closest(".phr");if(!b)return;const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);b.querySelector(".b").hidden=!on});
 $("#gq").innerHTML=[["What was their name? Would you like to tell me about them?","Honours the person"],["When does the grief come most strongly?","Maps the pattern"],["Where do you feel the grief in your body?","Somatic awareness"],["What do you wish you'd been able to say?","Unfinished business"],["How do you stay connected to them now?","Continuing bonds"],["Who lets you talk about them?","Support network"]].map(q=>`<div class="qi"><div><q>${q[0]}</q><small>${q[1]}</small></div></div>`).join("");
+
+/* ---------- recovery ---------- */
+const SOC=[["Precontemplation","Not considering change","--dor","Doesn't see a problem, or feels hopeless about change. Pushing creates resistance.","Build trust; ask permission to share information; explore what they value.","What, if anything, concerns you about it?"],["Contemplation","Ambivalent: yes, but","--gos","Sees pros and cons and feels stuck between them. Can last years.","Explore the ambivalence with motivational interviewing. Reflect both sides.","What would be different if you changed? What would you miss?"],["Preparation","Getting ready","--sym","Intends to act soon; may have tried small steps.","Help make a concrete plan: dates, supports, medical safety.","What's the first step, and when?"],["Action","Making changes","--acc","Actively changing behaviour; high effort, high risk of relapse.","Practical coping skills, urge surfing, structure, support, celebrate progress.","What's helping most right now?"],["Maintenance","Sustaining","--ven","Change held for six months or more; building a new life.","Relapse prevention, recovery capital, meaning, deeper healing of the pain beneath.","What does your life have now that makes recovery worth it?"],["Recurrence","Relapse and return","--sec","Most people cycle through the stages several times. Relapse is part of the pattern, not the end of it.","Normalise without minimising; learn from it; return to the stage that fits.","What did this teach you about your triggers?"]];
+let soi=1;
+function drawSOC(){$("#soc").innerHTML=SOC.map((s,i)=>`<button style="--c:var(${s[2]})" aria-pressed="${i===soi}" data-i="${i}"><b>${s[0]}</b><small>${s[1]}</small></button>`).join("");const s=SOC[soi];
+  $("#socinfo").innerHTML=`<h3>${s[0]}</h3><p style="margin:6px 0 10px">${s[3]}</p><p><b>What helps:</b> ${s[4]}</p><p class="out" style="margin-top:10px">“${s[5]}”</p>`}
+$("#soc").addEventListener("click",e=>{const b=e.target.closest("button");if(b){soi=+b.dataset.i;drawSOC()}});drawSOC();
+function drawRR(){const im=+$("#rimp").value,co=+$("#rcon").value;
+  $("#rout").innerHTML=`<p class="out">“Why a ${im} and not ${Math.max(0,im-3)}?” <span class="muted">(draws out reasons for change)</span>\n“What would it take to move from ${co} to ${Math.min(10,co+2)}?” <span class="muted">(builds confidence)</span></p><p class="small" style="margin-top:8px">${im>=7&&co<=4?"High importance, low confidence: focus on skills, support and small wins.":im<=4?"Low importance: don't push. Explore values and what they care about.":co>=7&&im>=7?"Both high: move to planning.":"Explore both: what matters, and what would make it more doable."}</p>`}
+$("#rimp").addEventListener("input",drawRR);$("#rcon").addEventListener("input",drawRR);drawRR();
+const RL=[["Emotional relapse","--ven","20%","Not thinking about using, but emotions and self-care are slipping.",["Bottling up feelings","Isolating","Skipping meetings or therapy","Poor sleep and eating","Focusing on others' problems"],"Self-care and honest connection. Ask: “Am I looking after myself?”"],["Mental relapse","--sym","32%","A tug of war in the mind: part wants to use, part doesn't.",["Thinking about people, places and times you used","Romanticising the past","Bargaining: “just once”","Planning a lapse around others' schedules","Lying"],"Tell someone now. Play the tape forward to the morning after. Urge surf. Distract and wait it out."],["Physical relapse","--acc","40%","Actually using. Usually happens in a window of opportunity.",["Going to a high-risk place","Getting the substance","First use"],"If it happens: stop as soon as possible, tell someone within 24 hours, and treat it as a lapse to learn from."]];
+let rli=0;
+function drawRL(){$("#relapse").innerHTML=RL.map((r,i)=>`<button style="--c:var(${r[1]});--p:${r[2]}" aria-pressed="${i===rli}" data-i="${i}"><span class="tag">Stage ${i+1}</span><b>${r[0]}</b><span class="small">${r[3]}</span></button>`).join("");const r=RL[rli];
+  $("#relinfo").innerHTML=`<h3>${r[0]}: warning signs</h3><ul class="clean" style="margin-top:8px">${r[4].map(x=>`<li>${x}</li>`).join("")}</ul><p class="out" style="margin-top:10px"><b>What to do:</b> ${r[5]}</p>`}
+$("#relapse").addEventListener("click",e=>{const b=e.target.closest("button");if(b){rli=+b.dataset.i;drawRL()}});drawRL();
+const WP=["Notice the urge. Don't act on it yet.","Where is it in your body? Tight, hot, buzzing?","Breathe into that place. Long out-breaths.","It's rising. You don't have to obey it.","It's near the peak. This is the hardest part. Stay with the breath.","Notice: it's already changing.","It's starting to fall.","Keep breathing. Notice what you actually need: rest, food, a person?","The wave is passing. You rode it.","Done. Tell someone you surfed one."];
+let wtimer=null,wt=0,wdur=1200;
+function drawWave(p){let d="M0 170";for(let x=0;x<=400;x+=5){const t=x/400;d+=` L${x} ${(170-150*Math.sin(Math.PI*t)**1.6).toFixed(1)}`}
+  const x=p*400,y=170-150*Math.sin(Math.PI*p)**1.6;
+  $("#wave").innerHTML=`<path d="${d} L400 175 L0 175Z" fill="color-mix(in srgb,var(--sec) 25%,transparent)"/><path d="${d}" fill="none" stroke="var(--sec)" stroke-width="3"/><circle cx="${x}" cy="${y-10}" r="10" fill="var(--acc)"/><text x="200" y="14" text-anchor="middle" font-size="12" fill="var(--mut)">peak</text>`}
+drawWave(0);
+function wstep(){wt++;const p=Math.min(1,wt/wdur);drawWave(p);$("#wprompt").textContent=WP[Math.min(WP.length-1,Math.floor(p*WP.length))];if(p>=1){clearInterval(wtimer);wtimer=null;$("#wgo").textContent="Start surfing"}}
+function wstart(d){clearInterval(wtimer);wt=0;wdur=d;$("#wgo").textContent="Stop";wtimer=setInterval(wstep,1000)}
+$("#wgo").addEventListener("click",()=>{if(wtimer){clearInterval(wtimer);wtimer=null;$("#wgo").textContent="Start surfing";$("#wprompt").textContent="Stopped. Press start when an urge comes."}else wstart(1200)});
+$("#wfast").addEventListener("click",()=>wstart(30));
+const HL=[["H","Hungry","Eat something with protein now. Low blood sugar mimics cravings."],["A","Angry","Name it, move it (walk, push a wall), then tell someone what happened."],["L","Lonely","Call or text one person now. Go where people are: a meeting, a café."],["T","Tired","Rest is the task. Lie down for 20 minutes; go to bed early."]];
+const hon=new Set();
+function drawHalt(){$("#halt").innerHTML=HL.map((h,i)=>`<button aria-pressed="${hon.has(i)}" data-i="${i}"><b>${h[0]}</b><span>${h[1]}</span></button>`).join("");$("#haltout").textContent=hon.size?[...hon].sort().map(i=>`${HL[i][1]}: ${HL[i][2]}`).join("\n\n")+(hon.size>=2?"\n\nTwo or more at once raises risk. Deal with these before making any big decision.":""):"Tap any that apply."}
+$("#halt").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i;hon.has(i)?hon.delete(i):hon.add(i);drawHalt()});drawHalt();
+const RPK="iws-rplan",rps=store.get(RPK,{});[1,2,3,4,5,6].forEach(i=>{$("#rp"+i).value=rps[i]||"";$("#rp"+i).addEventListener("input",()=>{rps[i]=$("#rp"+i).value;store.set(RPK,rps)})});
+$("#rpgo").addEventListener("click",()=>{const v=i=>$("#rp"+i).value.trim()||"(to fill in)";
+  $("#rpout").textContent=`MY RELAPSE PREVENTION PLAN\n\nHigh-risk situations: ${v(1)}\nPlan: avoid where I can; go with a support person where I can't.\n\nEarly warning signs: ${v(2)}\nWhen I notice these, I'll tell someone within a day.\n\nThe urge is usually trying to soothe: ${v(3)}\nSo I'll meet that need by: ${v(4)}\n\nWhen an urge comes: HALT check, urge surf for 20 minutes, then call: ${v(5)}\n\nIf I lapse: ${v(6)}\nA lapse is information, not the end of my recovery.`});
+$("#rpcopy").addEventListener("click",async e=>{try{await navigator.clipboard.writeText($("#rpout").textContent);e.target.textContent="Copied"}catch(err){e.target.textContent="Select to copy"}});
+const RC2=[["Personal","Health, skills, values, hope, a sense of purpose"],["Social","Supportive relationships, people in recovery, family"],["Community","Meetings, housing, work, faith community, treatment access"]];
+const rcv=store.get("iws-rcap",[5,5,5]);
+$("#rcap").innerHTML=RC2.map((r,i)=>`<label class="f" style="margin-top:8px">${r[0]} <span class="note" style="font-weight:400">${r[1]}</span><input type="range" min="0" max="10" value="${rcv[i]}" data-i="${i}"></label>`).join("");
+function drawRC(){const v=$$("#rcap input").map(x=>+x.value);store.set("iws-rcap",v);const lo=v.indexOf(Math.min(...v));$("#rcnote").textContent=`Lowest: ${RC2[lo][0].toLowerCase()} capital. Building the weakest area usually protects recovery the most.`}
+$("#rcap").addEventListener("input",drawRC);drawRC();
+const AM=[["Pain and adaptation","Gabor Maté","Addiction is an attempt to escape pain, usually rooted in trauma and disconnection.","Ask what the behaviour gives, and what pain it soothes."],["Brain disease model","ASAM, NIDA","Addiction changes reward, motivation and self-control circuits; it is chronic and treatable, like other health conditions.","Supports medication and treatment; reduces moral blame."],["Wanting versus liking","Kent Berridge, Terry Robinson","Incentive sensitisation: cues trigger intense wanting even when the drug no longer brings much pleasure.","Explains cravings for things that no longer satisfy. Manage cues."],["Connection","Bruce Alexander, Johann Hari","Rat Park experiments suggested isolated rats consumed more morphine than rats in a rich social environment. The findings are debated, but the message about connection resonates.","“The opposite of addiction is connection.”"],["Behavioural addictions","DSM-5-TR, ICD-11","Gambling disorder is recognised in DSM-5-TR; gaming disorder in ICD-11. Compulsive sexual behaviour disorder is in ICD-11.","Same principles: function, cues, connection, relapse prevention. See the Unwanted room."],["Families","Robert Meyers (CRAFT)","Community Reinforcement and Family Training teaches families to reward sobriety, allow natural consequences and look after themselves. It gets more people into treatment than confrontational interventions.","Families can help without ultimatums or enabling."]];
+$("#amodels").innerHTML=AM.map(a=>`<div class="tcard"><h4>${a[0]}</h4><span class="who">${a[1]}</span><p class="small">${a[2]}</p><p class="do"><b>In practice:</b> ${a[3]}</p></div>`).join("");
+const AP=[["Twelve-step groups","Alcoholics Anonymous, Narcotics Anonymous, Gamblers Anonymous. Free, everywhere, built on sponsorship and community."],["Celebrate Recovery","A Christ-centred twelve-step programme run in many churches, covering any “hurt, habit or hang-up”."],["SMART Recovery","Secular, science-based mutual help using CBT and motivational tools."],["Medication","For opioids: buprenorphine, methadone, naltrexone. For alcohol: naltrexone, acamprosate and others. Medication is treatment, not a crutch."],["Therapy","Motivational interviewing, CBT, mindfulness-based relapse prevention, trauma therapy, family therapy."],["Harm reduction","Meeting people where they are: naloxone, safer use, fewer harms while ambivalent. It keeps people alive long enough to recover."]];
+$("#apaths").innerHTML=AP.map(a=>`<div class="tcard"><h4>${a[0]}</h4><p class="small">${a[1]}</p></div>`).join("");
+$("#aq").innerHTML=[["What does it give you that nothing else does?","Function"],["What do you love about it, and what worries you?","Explores ambivalence"],["What were you feeling in the hours before the last time?","Finds triggers"],["How will you know if you're heading towards a relapse?","Early warning signs"],["Who knows how you're really doing?","Breaks isolation"],["What would your life need to have in it for recovery to be worth it?","Recovery capital and meaning"],["If you slipped, who would you tell first?","Plans the lapse response"]].map(q=>`<div class="qi"><div><q>${q[0]}</q><small>${q[1]}</small></div></div>`).join("");
 
 /* ---------- brain ---------- */
 const N0={o:9,n:1,reps:0,slips:0};let NW=store.get("iws-neuro",{...N0});
