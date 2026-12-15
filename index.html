@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Inner Work Studio</title>
-<meta name="claude:search" content="An interactive guide to inner work, shadow work and inner healing, for doing the work yourself and for counsellors and coaches learning to ask better questions. It includes a nervous-system check-in, breath pacer, somatic body map, shadow projection worksheet, attachment map, compassionate inquiry walkthrough, brain-rewiring pathways and a 66-day tracker, a boundaries script builder, a flow and performance room with a challenge-skill map and focus timer, a study of Unwanted by Jay Stringer, a question lab with practice scenarios, and twenty composite case studies with session dialogues. Each case contrasts a secular coaching approach with a Relational Gospel approach. Deep green and coral, animated diagrams, like a learning app or workbook.">
+<meta name="claude:search" content="An interactive guide to inner work, shadow work and inner healing, for doing the work yourself and for counsellors and coaches learning to ask better questions. It includes a nervous-system check-in, breath pacer, somatic body map, shadow projection worksheet, attachment map, compassionate inquiry walkthrough, brain-rewiring pathways and a 66-day tracker, a boundaries script builder, trauma-informed coaching and grief work rooms, a flow and performance room with a challenge-skill map and focus timer, a study of Unwanted by Jay Stringer, a question lab with practice scenarios, and twenty composite case studies with session dialogues. Each case contrasts a secular coaching approach with a Relational Gospel approach. Deep green and coral, animated diagrams, like a learning app or workbook.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
 <style>
@@ -280,6 +280,15 @@ footer .grid2 p{font-size:15px}
 .timer2{font:700 54px var(--fd);text-align:center;margin:14px 0 4px;font-variant-numeric:tabular-nums}
 .fsec{cursor:pointer;transition:opacity .2s}
 .fsec:hover{opacity:.85}
+.ground{display:grid;place-items:center;text-align:center;gap:8px;min-height:190px;padding:10px;border-radius:14px;background:var(--bg)}
+.ground .big{font:800 64px var(--fd);color:var(--acc);line-height:1;animation:pop .4s}
+.ground .dots{display:flex;gap:8px;justify-content:center}
+.ground .dots span{width:16px;height:16px;border-radius:50%;border:2px solid var(--acc)}
+.ground .dots span.on{background:var(--acc)}
+.phr{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:14px;background:var(--surf);padding:14px 16px;transition:background .3s}
+.phr .a{color:var(--mut);text-decoration:line-through}
+.phr .b{display:block;font-weight:700;margin-top:8px}
+.phr[aria-pressed=true]{background:color-mix(in srgb,var(--ven) 12%,var(--bg));border-color:var(--ven)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.flow div{opacity:1;transform:none}}
 </style>
 </head>
@@ -1078,6 +1087,171 @@ footer .grid2 p{font-size:15px}
   </div>
 </section>
 
+<!-- TRAUMA -->
+<section class="view" id="v-trauma" data-title="Trauma-informed" hidden>
+  <div class="band"><div class="wrap vhead">
+    <h1>Trauma-informed coaching: <em>ask “what happened to you?”</em></h1>
+    <p>Trauma isn't the event itself but what happens inside a person who was overwhelmed and alone with it. Trauma-informed helpers don't need to treat trauma to work safely around it. They recognise its signs, avoid re-wounding, give choice at every step, and know when to refer.</p>
+  </div></div>
+  <div class="wrap">
+    <div class="sec">
+      <h2>Six principles</h2>
+      <p class="sub">From the US Substance Abuse and Mental Health Services Administration (SAMHSA), 2014. Tap one to see it in a session.</p>
+      <div class="chips" id="tprin"></div>
+      <div class="panel" id="tprininfo" style="margin-top:12px" aria-live="polite"></div>
+    </div>
+
+    <div class="sec grid2">
+      <div class="panel">
+        <h3>Coach or refer?</h3>
+        <p class="muted small" style="margin:6px 0 10px">Coaching can sit alongside trauma, but some signs mean a client needs a trauma-trained therapist or urgent help. Tick what you're seeing.</p>
+        <div class="checks" id="scope"></div>
+        <div id="scopeout" style="margin-top:12px" aria-live="polite"></div>
+      </div>
+      <div class="panel">
+        <h3>Grounding: 5-4-3-2-1</h3>
+        <p class="muted small" style="margin:6px 0 10px">When a client is flooded or drifting away, bring them back through the senses. Step through it with them.</p>
+        <div class="ground" id="ground"></div>
+        <div style="display:flex;gap:8px;justify-content:center;margin-top:12px"><button class="btn sm" id="gnext">Begin</button></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>Survival responses</h2>
+      <p class="sub">Pete Walker added fawn to the familiar fight, flight and freeze. None of these is a choice or a character flaw; each is the body's best attempt to survive.</p>
+      <div class="tcards" id="fffr"></div>
+    </div>
+
+    <div class="sec">
+      <h2>Language that heals, language that harms</h2>
+      <p class="sub">Small phrases carry power. Tap a card to see the trauma-informed version.</p>
+      <div class="grid2" id="phr"></div>
+    </div>
+
+    <div class="sec">
+      <h2>Spotting dissociation in a session</h2>
+      <div class="grid2">
+        <div class="panel"><h4>Signs</h4><ul class="clean"><li>Glazed or fixed gaze, long pauses</li><li>Flat voice, losing the thread</li><li>“I feel far away” or “this isn't real”</li><li>Sudden sleepiness or numbness</li><li>Answers that sound rehearsed or empty</li></ul></div>
+        <div class="panel"><h4>What to do</h4><ul class="clean"><li>Stop the content. Don't push for more story.</li><li>Use their name, warmly. Invite them to look around the room.</li><li>Feet on the floor, press palms together, sip cold water.</li><li>Orient in time: “It's Tuesday, you're here with me.”</li><li>Afterwards, ask what helped, and adjust the pace next time.</li></ul></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>Recovery happens in stages</h2>
+      <p class="sub">Judith Herman's Trauma and Recovery (1992). Skipping stage one is the most common mistake.</p>
+      <div class="flow in3" id="herman" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div>
+    </div>
+
+    <div class="sec grid2">
+      <div class="panel">
+        <h3>A trauma-informed session shape</h3>
+        <ol class="clean" style="padding-left:20px">
+          <li><b>Arrive:</b> check the state of the body; agree what we'll cover.</li>
+          <li><b>Consent:</b> “We can stop or change direction anytime.”</li>
+          <li><b>Resource first:</b> name what helps them feel steady.</li>
+          <li><b>Titrate:</b> touch difficult material briefly, then return to the resource.</li>
+          <li><b>Land:</b> leave ten minutes to ground and plan the rest of the day.</li>
+          <li><b>Follow up:</b> “What was that like for you? What would you change?”</li>
+        </ol>
+      </div>
+      <div class="panel">
+        <h3>Post-traumatic growth</h3>
+        <p class="muted small" style="margin:6px 0 10px">Richard Tedeschi and Lawrence Calhoun found many survivors report growth in five areas. Growth doesn't erase suffering, and no one should be pressured to find it.</p>
+        <div class="chips"><span class="tag">Appreciation of life</span><span class="tag">Closer relationships</span><span class="tag">Personal strength</span><span class="tag">New possibilities</span><span class="tag">Spiritual or existential change</span></div>
+      </div>
+    </div>
+
+    <div class="sec grid2">
+      <div class="panel" style="border-top:4px solid var(--sec)"><span class="tag s">Secular lens</span><p style="margin-top:10px">Safety, choice and stabilisation come first; then processing with evidence-based therapies such as EMDR, trauma-focused CBT and somatic approaches; then reconnection. The client's agency is restored by giving it back at every step.</p></div>
+      <div class="panel" style="border-top:4px solid var(--gos)"><span class="tag g">Relational Gospel lens</span><p style="margin-top:10px">“Whatever is not assumed is not healed.” Christ entered human suffering fully, so no traumatised place is beyond his presence. That truth is offered, never imposed: no forced forgiveness, no rushing to meaning, and no spiritual authority over the survivor. Churches can retraumatise when they demand quick peace.</p></div>
+    </div>
+
+    <div class="sec panel">
+      <h3>Caring for the helper</h3>
+      <p class="muted small" style="margin:6px 0 10px">Vicarious trauma and compassion fatigue are occupational hazards. Watch for intrusive images from clients' stories, cynicism, numbness, or dreading sessions.</p>
+      <div class="chips"><span class="tag">Regular supervision</span><span class="tag">Limit trauma-heavy sessions per day</span><span class="tag">A ritual to end the workday</span><span class="tag">Your own therapy</span><span class="tag">Rest, movement, joy</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- GRIEF -->
+<section class="view" id="v-grief" data-title="Grief work" hidden>
+  <div class="band"><div class="wrap vhead">
+    <h1>Grief work: <em>love with nowhere to go</em></h1>
+    <p>Grief is the natural response to loss, and loss comes in many forms: death, divorce, miscarriage, illness, estrangement, a lost faith or a life that didn't happen. We don't get over grief. Over time, life grows around it, and the bond with what we lost can change shape rather than end.</p>
+  </div></div>
+  <div class="wrap">
+    <div class="sec grid2">
+      <div>
+        <h2>Growing around grief</h2>
+        <p class="sub">Lois Tonkin's model (1996). The grief doesn't shrink as much as people expect; life grows bigger around it. Move the slider through time.</p>
+        <svg viewBox="0 0 300 300" id="jar" style="width:100%;max-width:340px;height:auto;display:block;margin:auto" aria-label="Grief as a ball inside a growing jar"></svg>
+        <label class="f">Time since the loss <input type="range" id="jt" min="0" max="10" value="0"></label>
+        <p class="note" id="jnote" aria-live="polite"></p>
+      </div>
+      <div>
+        <h2>The dual process</h2>
+        <p class="sub">Margaret Stroebe and Henk Schut (1999). Healthy grieving moves back and forth between facing the loss and rebuilding life. Both are needed.</p>
+        <svg viewBox="0 0 400 230" id="dpm" style="width:100%;height:auto;display:block" aria-label="Oscillation between loss-oriented and restoration-oriented coping"></svg>
+        <label class="f">Early or later in grief <input type="range" id="dpt" min="0" max="10" value="2"></label>
+        <p class="note" id="dpnote" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>Kinds of loss</h2>
+      <p class="sub">Some losses are visible and supported. Others are not, which Kenneth Doka called disenfranchised grief. Tap one.</p>
+      <div class="chips" id="losses"></div>
+      <div class="panel" id="lossinfo" style="margin-top:12px" aria-live="polite"></div>
+    </div>
+
+    <div class="sec">
+      <h2>Ways of understanding grief</h2>
+      <div class="tcards" id="gmodels"></div>
+    </div>
+
+    <div class="sec grid2">
+      <div class="panel">
+        <h3>Grief in the body</h3>
+        <ul class="clean"><li>Exhaustion, heaviness, aching chest</li><li>Sleep and appetite changes</li><li>Brain fog and forgetfulness, sometimes called grief brain</li><li>Lowered immunity, more illness</li><li>Restlessness, searching, sighing</li></ul>
+        <p class="note" style="margin-top:10px">Somatic tools help: walking, warmth, slow breath, crying when it comes, and rhythm such as rocking or humming.</p>
+      </div>
+      <div class="panel">
+        <h3>When grief gets stuck</h3>
+        <p class="small" style="margin-top:6px">Prolonged grief disorder is now recognised in DSM-5-TR and ICD-11. For adults in DSM-5-TR it means intense yearning or preoccupation for at least 12 months after a death, with significant distress, such as feeling part of oneself died, intense emotional pain, or inability to re-engage with life.</p>
+        <p class="small" style="margin-top:8px">Refer if grief is accompanied by thoughts of joining the person, heavy substance use, or inability to function. Suicide loss carries a higher risk for the bereaved; check in directly.</p>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>What to say, and what to skip</h2>
+      <div class="grid2" id="gsay"></div>
+    </div>
+
+    <div class="sec grid2">
+      <div class="panel">
+        <h3>Questions for grief work</h3>
+        <div class="qlist" id="gq" style="margin-top:8px"></div>
+      </div>
+      <div class="panel">
+        <h3>Small rituals that help</h3>
+        <ul class="clean">
+          <li>Light a candle on anniversaries and birthdays</li>
+          <li>Write a letter to the person, and read it aloud somewhere meaningful</li>
+          <li>Cook their recipe; play their song</li>
+          <li>A memory box, or a page of “things only I knew about you”</li>
+          <li>Plan hard dates in advance: who you'll be with, what you'll do</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sec grid2">
+      <div class="panel" style="border-top:4px solid var(--sec)"><span class="tag s">Secular lens</span><p style="margin-top:10px">Grief is love continuing. Robert Neimeyer's meaning reconstruction and the continuing-bonds approach help people find a new relationship with the one they lost, while rebuilding a life that includes the loss.</p></div>
+      <div class="panel" style="border-top:4px solid var(--gos)"><span class="tag g">Relational Gospel lens</span><p style="margin-top:10px">Jesus wept at Lazarus's tomb, moments before raising him: hope doesn't cancel grief. Lament is prayer; a third of the Psalms protest to God. “Blessed are those who mourn” means mourners are not outside God's love but especially held in it. Skip the platitudes; sit in the ashes first.</p></div>
+    </div>
+  </div>
+</section>
+
 <!-- LENSES -->
 <section class="view" id="v-lenses" data-title="Two lenses" hidden>
   <div class="band"><div class="wrap vhead">
@@ -1236,8 +1410,10 @@ const ICON={
  unwanted:`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" fill="none" stroke="var(--gos)" stroke-width="3" stroke-dasharray="5 4"/><circle cx="24" cy="7" r="5" fill="var(--acc)"/><path d="M18 24h12M24 18v12" stroke="var(--ink)" stroke-width="3"/></svg>`,
  boundaries:`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="none" stroke="var(--sec)" stroke-width="4"/><circle cx="24" cy="24" r="7" fill="var(--acc)"/></svg>`,
  flow:`<svg viewBox="0 0 48 48"><path d="M4 30 Q14 14 24 30 T44 30" fill="none" stroke="var(--ven)" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="12" r="6" fill="var(--acc)"/></svg>`,
+ trauma:`<svg viewBox="0 0 48 48"><path d="M24 6 L40 12 V24 C40 34 32 40 24 43 C16 40 8 34 8 24 V12Z" fill="color-mix(in srgb,var(--ven) 30%,transparent)" stroke="var(--ven)" stroke-width="3"/><circle cx="24" cy="24" r="6" fill="var(--acc)"/></svg>`,
+ grief:`<svg viewBox="0 0 48 48"><rect x="6" y="6" width="36" height="36" rx="10" fill="color-mix(in srgb,var(--ven) 22%,transparent)" stroke="var(--ven)" stroke-width="3"/><circle cx="24" cy="24" r="10" fill="var(--dor)"/></svg>`,
  journal:`<svg viewBox="0 0 48 48"><path d="M10 6h24l6 6v30H10z" fill="var(--accsoft)" stroke="var(--acc)" stroke-width="2"/><path d="M16 20h16M16 27h16M16 34h10" stroke="var(--ink)" stroke-width="2"/></svg>`};
-const TILES=[["nervous","Nervous system","Polyvagal ladder, window of tolerance and a breath pacer"],["somatic","Somatic","Peter Levine's pendulation, body map and SIBAM"],["shadow","Shadow work","Iceberg layers, projection finder and the 3-2-1 process"],["inquiry","Compassionate Inquiry","Gabor Maté's method, step by step"],["attachment","Attachment","Map your style; spot parentification"],["questions","Question lab","Practise asking; empathy and devil's advocate"],["states","Altered states","Breathwork, ego death, plant medicine, Gary Zukav"],["lenses","Two lenses","Secular and Relational Gospel coaching compared"],["cases","Case studies","Twenty-two composites with session dialogues in both lenses"],["brain","Brain and rewiring","Watch pathways change; plan and track your rewiring"],["unwanted","Unwanted","Jay Stringer: unwanted sexual behaviour as a map"],["boundaries","Boundaries","Script builder, ladder and daily-life boundaries"],["flow","Flow and performance","Channel map, flow cycle timer, routines and coaching"],["journal","Journal","Prompts and private entries"]];
+const TILES=[["nervous","Nervous system","Polyvagal ladder, window of tolerance and a breath pacer"],["somatic","Somatic","Peter Levine's pendulation, body map and SIBAM"],["shadow","Shadow work","Iceberg layers, projection finder and the 3-2-1 process"],["inquiry","Compassionate Inquiry","Gabor Maté's method, step by step"],["attachment","Attachment","Map your style; spot parentification"],["questions","Question lab","Practise asking; empathy and devil's advocate"],["states","Altered states","Breathwork, ego death, plant medicine, Gary Zukav"],["lenses","Two lenses","Secular and Relational Gospel coaching compared"],["cases","Case studies","Twenty-five composites with session dialogues in both lenses"],["brain","Brain and rewiring","Watch pathways change; plan and track your rewiring"],["unwanted","Unwanted","Jay Stringer: unwanted sexual behaviour as a map"],["boundaries","Boundaries","Script builder, ladder and daily-life boundaries"],["flow","Flow and performance","Channel map, flow cycle timer, routines and coaching"],["trauma","Trauma-informed","Principles, scope check, grounding and safer language"],["grief","Grief work","Growing around grief, dual process, kinds of loss"],["journal","Journal","Prompts and private entries"]];
 $("#tiles").innerHTML=TILES.map(t=>`<a class="tile" href="#${t[0]}">${ICON[t[0]]}<b>${t[1]}</b><span>${t[2]}</span></a>`).join("");
 
 /* ---------- nervous ---------- */
@@ -1398,7 +1574,7 @@ const QB=[
  ["Challenge","Can I argue the other side for a moment?","Devil's advocate with consent"],["Challenge","What if the opposite were also true?","Loosens rigid beliefs"],["Challenge","What evidence would change your mind?","Tests certainty"],["Challenge","I notice we keep debating. What would happen if we stopped?","Names intellectual defence"],
  ["Empathy","So from where you stand, it made sense to stay quiet. Is that right?","Cognitive empathy reflection"],["Empathy","That sounds so lonely.","Emotional empathy reflection"],["Empathy","What do you need from me right now?","Compassionate empathy"],
  ["Integration","How are you different since the ceremony, on an ordinary day?","Integration after altered states"],["Integration","What did that experience ask you to change?","Turns insight into action"],["Integration","Who knows about this experience? Who could walk with you?","Community and grounding"],
- ["Relational Gospel","Does that voice sound like the Father Jesus showed us?","Tests the accusing conscience"],["Relational Gospel","If Christ is already underneath this pain, what is he doing there?","Union in the black hole"],["Relational Gospel","What would it be like to agree to be loved right here?","Consent to received love"],["Relational Gospel","Where are you trying to earn what's already been given?","Ledger versus identity"],["Relational Gospel","What is your “I WILL BE” trying to cover up?","Names the false identity project"],["Relational Gospel","Who has spiritual authority over you, and who gave it to them?","New Covenant: no vertical authority"],["Boundaries","What does your resentment tell you about a boundary you need?","Resentment as a signal"],["Boundaries","What would you do differently if their disappointment didn't frighten you?","Separates boundary from fear"],["Boundaries","What will you do, rather than what do you need them to do?","Turns a demand into a boundary"],["Rewiring","What do you practise most often without meaning to?","Finds the strongest pathway"],["Rewiring","What would the new response look like, in one small step?","Makes change concrete"],["Rewiring","What good moment today could you let sink in for 20 seconds?","Taking in the good"],["Unwanted","What emotion was there just before the urge?","Finds the driver"],["Unwanted","What does it give you that life isn't giving you?","Finds the function"],["Unwanted","Where does your life feel purposeless right now?","Futility"],["Flow","When did you last lose track of time doing something?","Finds past flow"],["Flow","What would make this 10 percent harder, or easier?","Calibrates challenge to skill"],["Flow","What usually interrupts you first?","Finds interference"],["Flow","Are you working from acceptance or for it?","Performance identity"]];
+ ["Relational Gospel","Does that voice sound like the Father Jesus showed us?","Tests the accusing conscience"],["Relational Gospel","If Christ is already underneath this pain, what is he doing there?","Union in the black hole"],["Relational Gospel","What would it be like to agree to be loved right here?","Consent to received love"],["Relational Gospel","Where are you trying to earn what's already been given?","Ledger versus identity"],["Relational Gospel","What is your “I WILL BE” trying to cover up?","Names the false identity project"],["Relational Gospel","Who has spiritual authority over you, and who gave it to them?","New Covenant: no vertical authority"],["Boundaries","What does your resentment tell you about a boundary you need?","Resentment as a signal"],["Boundaries","What would you do differently if their disappointment didn't frighten you?","Separates boundary from fear"],["Boundaries","What will you do, rather than what do you need them to do?","Turns a demand into a boundary"],["Rewiring","What do you practise most often without meaning to?","Finds the strongest pathway"],["Rewiring","What would the new response look like, in one small step?","Makes change concrete"],["Rewiring","What good moment today could you let sink in for 20 seconds?","Taking in the good"],["Unwanted","What emotion was there just before the urge?","Finds the driver"],["Unwanted","What does it give you that life isn't giving you?","Finds the function"],["Unwanted","Where does your life feel purposeless right now?","Futility"],["Flow","When did you last lose track of time doing something?","Finds past flow"],["Flow","What would make this 10 percent harder, or easier?","Calibrates challenge to skill"],["Flow","What usually interrupts you first?","Finds interference"],["Flow","Are you working from acceptance or for it?","Performance identity"],["Trauma-informed","Would it be okay if we slowed down here?","Consent and pacing"],["Trauma-informed","You don't need to share details. What feels okay to say?","Choice without disclosure"],["Trauma-informed","What helps you feel steady when things get hard?","Resourcing first"],["Grief","Would you like to tell me about them?","Honours the person"],["Grief","How do you stay connected to them now?","Continuing bonds"],["Grief","What do you wish you'd been able to say?","Unfinished business"]];
 const QT=["All",...new Set(QB.map(q=>q[0]))];let qf="All";
 function drawQB(){
   const s=$("#qsearch").value.toLowerCase().trim();
@@ -1498,6 +1674,14 @@ CASES.push(
 Object.assign(DLG,{
  Jade:{s:[["h","On a break point, what's the first thing you notice in your body?"],["c","My shoulder goes tight. My breath goes high."],["h","Let's build a routine for that moment: one long exhale, your cue word, and your eyes on the strings."],["c","What's the cue word?"],["h","You choose. Something that feels like practice, when you're free."],["c","“Loose.”"]],g:[["c","If I lose, I've wasted everything Dad gave up for me."],["h","Were you loved before you ever won a match?"],["c","…By Mum, yes. Dad, I'm not sure."],["h","What if there's a Father whose love was never on the scoreboard?"],["c","Then I could just play."]]},
  Owen:{s:[["c","Flow is the only time I feel alive."],["h","And afterwards?"],["c","Empty. Snappy with my wife."],["h","That's the recovery stage asking for attention. What would a real recovery look like after a big build?"],["c","Sleep. Dinner with her. Not opening my laptop."]],g:[["h","What happens inside you on a day with no output?"],["c","I feel like I don't exist."],["h","That sounds like an old “I AM NOT”. What if you exist, and are loved, on the days you produce nothing?"],["c","Then a Sunday off wouldn't terrify me."]]}});
+CASES.push(
+ {n:"Lena",a:37,c:"--dor",t:"Dissociating in a coaching session",tags:["Trauma","Nervous system","Referral"],p:"Lena came for career coaching. In the third session, while talking about her manager's shouting, she went quiet, stared at the floor and said she felt “far away”. Later she mentioned a violent stepfather.",m:["Dorsal shutdown triggered by raised voices","Fearful-avoidant","Disowned terror and anger","“I'm safest when I disappear”"],q:["Would you be willing to look around the room with me?","What helped bring you back just now?","Would you like support from someone who specialises in this, alongside our work?"],s:["Grounding in the moment; ends the topic gently","Explains dissociation as a protective response","Refers to a trauma therapist; coaching continues on present-day goals"],so:"She begins EMDR therapy. Coaching helps her negotiate a team move away from the shouting manager.",g:["Same safety and referral first; theology never replaces stabilisation","Christ present in the frozen place, without pressure to feel it","No push to forgive the stepfather"],go:"Months later she says her faith feels safe again because no one rushed her. She describes God as “with” rather than “watching”.",w:"Assess current safety at work and home. Dissociation is a signal to slow down and refer."},
+ {n:"Talia",a:34,c:"--gos",t:"The miscarriage no one talks about",tags:["Grief","Disenfranchised grief","Shame"],p:"Talia had a miscarriage at eleven weeks. Most of her friends didn't know she was pregnant. Three months on, she's fine at work but sobs in the shower, and she feels she has no right to grieve “so much” for “so early”.",m:["Sympathetic by day, collapsing alone","Secure, but isolating","Disowned grief and anger at her body","“My grief doesn't count”"],q:["Did you have a name, or a picture of them in your mind?","Who knows what you're carrying?","What did you imagine for them, and for you?"],s:["Names it as real grief: disenfranchised, not small","A ritual with her partner: planting a tree","Tells two close friends; joins a pregnancy-loss group"],so:"The shower sobbing eases. She says being allowed to grieve was the turning point.",g:["Lament in the Psalms gives words for anger at God and her body","“Blessed are those who mourn”: her grief is held, not judged","Church community invited to mark the loss"],go:"She found comfort in imagining her baby held in the Trinity's love. Grief remains, without shame.",w:"Screen for postnatal depression and anxiety in later pregnancies."},
+ {n:"Ade",a:40,c:"--acc",t:"After his brother's suicide",tags:["Grief","Suicide loss","Trauma"],p:"Ade's younger brother died by suicide a year ago. Ade replays their last phone call, is angry at his brother and at himself, and has stopped going to church because people said things that hurt.",m:["Sympathetic guilt loops, dorsal evenings","Avoidant","Disowned anger at his brother","“I should have saved him”"],q:["What do you replay most?","What would you say to him if you could?","How are you doing with your own safety?"],s:["Asks directly and kindly about his own suicide risk","Suicide-loss support group; trauma-informed grief therapy","Unsent letter to his brother, including the anger"],so:"The guilt loops lessen; he can remember good times again. He keeps a safety plan for hard dates.",g:["Christ underneath even this: nothing is outside the reach of love","Lament instead of platitudes; a pastor who listens rather than explains","Freedom from the false burden of being his brother's saviour"],go:"He returns to a smaller church community that let him be angry. He says he can trust his brother to God.",w:"Suicide-loss survivors are at higher risk. Ask directly, plan for anniversaries, and keep crisis numbers close."});
+Object.assign(DLG,{
+ Lena:{s:[["c","…Sorry. I feel far away."],["h","That's okay. Let's pause the work topic. Can you feel your feet on the floor?"],["c","…Yes."],["h","Look around and tell me three things you can see."],["c","The plant. The clock. Your blue mug."],["h","Good. You're here. What helped just now?"]],g:[["c","I keep thinking God must be disappointed I can't get past this."],["h","There's no rush. Christ isn't waiting at the far end of your healing; he's in the frozen place with you now."],["c","I can't feel him there."],["h","You don't have to feel it for it to be true. For today, let's just make sure you feel safe."]]},
+ Talia:{s:[["c","It was so early. I don't know why I'm this upset."],["h","You lost a child you'd already started to love. Did you have a picture of them?"],["c","A little girl. I'd chosen a name. Nobody knows that."],["h","Would you like to tell me her name?"],["c","…Iris."]],g:[["c","I'm angry at God. And at my body."],["h","The Psalms are full of that anger. Would you like to write your own lament?"],["c","Is that allowed?"],["h","It's how many people prayed when they lost what they loved. Jesus wept too."]]},
+ Ade:{s:[["c","If I'd picked up the second call, he'd be alive."],["h","That thought must be so heavy to carry. Can I ask how you're doing with your own safety?"],["c","…Some nights are bad. I wouldn't act on it."],["h","Thank you for telling me. Let's make a plan for those nights together."]],g:[["c","At church they said he's in hell. Or that it was God's plan."],["h","Both of those hurt you. What do you believe about how God sees your brother?"],["c","I want to believe he's held."],["h","Christ went to the bottom of human darkness. There's no place your brother was that love couldn't reach."]]}});
 CASES.forEach(c=>{const d=DLG[c.n];if(d){c.ds=d.s;c.dg=d.g}});
 
 const CT=["All",...new Set(CASES.flatMap(c=>c.tags))];let cf="All",copen=-1,cview="both";
@@ -1528,7 +1712,7 @@ $("#cdetail").addEventListener("click",e=>{if(e.target.id==="cclose"){copen=-1;d
 drawCases();
 
 /* ---------- journal ---------- */
-const JP=["What did I feel in my body today, and where?","Who triggered me, and what might I be projecting?","What did I learn as a child about needing people?","What am I working hard to earn that might already be given?","What does the youngest part of me need right now?","What happened after my last ceremony or breathwork, on an ordinary day?","Where did I say yes when I meant no?","Whose voice is my inner critic?","Where did I feel resentment today, and what boundary is it pointing to?","What new response did I practise today, and how did it feel?","After a struggle: what was I feeling, and what was I really longing for?","When did I feel absorbed today, and what made it possible?"];
+const JP=["What did I feel in my body today, and where?","Who triggered me, and what might I be projecting?","What did I learn as a child about needing people?","What am I working hard to earn that might already be given?","What does the youngest part of me need right now?","What happened after my last ceremony or breathwork, on an ordinary day?","Where did I say yes when I meant no?","Whose voice is my inner critic?","Where did I feel resentment today, and what boundary is it pointing to?","What new response did I practise today, and how did it feel?","After a struggle: what was I feeling, and what was I really longing for?","When did I feel absorbed today, and what made it possible?","What did I lose that no one else knows I'm grieving?","What helps me feel safe in my body when the past comes close?"];
 $("#jprompt").innerHTML=JP.map(p=>`<option>${esc(p)}</option>`).join("");
 let J=store.get("iws-journal",[]);
 function drawJ(){$("#jlist").innerHTML=J.length?J.map((e,i)=>`<div class="entry"><small>${esc(e.d)} · ${esc(e.s)}</small><p style="font-weight:700;margin:4px 0">${esc(e.p)}</p><p style="white-space:pre-wrap">${esc(e.t)}</p><button class="btn sm ghost" style="color:var(--ink);margin-top:8px" data-del="${i}">Delete</button></div>`).join(""):`<p class="muted">No entries yet. Your first one will appear here.</p>`}
@@ -1597,6 +1781,53 @@ const FCS=[["Ask what absorbs them","Find past flow experiences. The clues are t
 let fci=0;
 function drawFCS(){$("#fcs").innerHTML=FCS.map((s,i)=>`<button role="tab" aria-selected="${i===fci}" data-i="${i}">${s[0]}</button>`).join("");const s=FCS[fci];$("#fcst").textContent=s[0];$("#fcsd").textContent=s[1];$("#fcstalk").innerHTML=s[2].map((m,j)=>`<div class="bub ${m[0]}" style="animation-delay:${j*.35}s"><small>${m[0]==="h"?"Coach":"Client"}</small>${m[1]}</div>`).join("")}
 $("#fcs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){fci=+b.dataset.i;drawFCS()}});drawFCS();
+
+/* ---------- trauma ---------- */
+const TP=[["Safety","Physical and emotional safety come first: a predictable space, clear start and end times, no surprises.","“Is this seat okay for you? You can face the door if you'd like.”","Pushing for detail; surprise exercises; running over time."],["Trustworthiness and transparency","Say what you're doing and why. Keep your word, in small things especially.","“I'm going to ask about your body for a moment, because it often holds clues. Is that okay?”","Hidden agendas; vague boundaries; breaking confidentiality without warning."],["Peer support","Connection with others who have lived through similar things reduces shame and isolation.","“Would it help to meet others who've been through this?”","Positioning yourself as the only person who understands."],["Collaboration and mutuality","Power is shared. The client is the expert on their life; you bring tools.","“What do you think would help most today?”","Diagnosing, prescribing or deciding for them."],["Empowerment, voice and choice","Offer choices at every step, however small. Survivors often had none.","“We can go further, or stay here and steady things. Your call.”","“You need to…”; one-size-fits-all methods."],["Cultural, historical and gender issues","Recognise how racism, colonisation, gender, faith and community history shape trauma and trust.","“How does your culture or faith shape how you see what happened?”","Assuming your frame is neutral; ignoring collective trauma."]];
+let tpi=0;
+function drawTP(){$("#tprin").innerHTML=TP.map((t,i)=>`<button class="chip" aria-pressed="${i===tpi}" data-i="${i}">${t[0]}</button>`).join("");const t=TP[tpi];$("#tprininfo").innerHTML=`<h3>${t[0]}</h3><p style="margin:6px 0 12px">${t[1]}</p><div class="grid2"><div><p class="small muted" style="font-weight:700">Sounds like</p><p class="out">${t[2]}</p></div><div><p class="small muted" style="font-weight:700">Red flags</p><p class="out">${t[3]}</p></div></div>`}
+$("#tprin").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){tpi=+b.dataset.i;drawTP()}});drawTP();
+const SC=[["Flashbacks or nightmares that disrupt daily life","r"],["Frequent dissociation in sessions","r"],["Self-harm, or thoughts of suicide","u"],["Current abuse or an unsafe home","u"],["Heavy alcohol or drug use to cope","r"],["Hearing or seeing things others don't","u"],["Can't work, sleep or eat for weeks","r"],["Wants to explore memories in detail","r"],["Stable, wants help with goals, and is aware of past trauma","c"]];
+$("#scope").innerHTML=SC.map((s,i)=>`<label><input type="checkbox" data-i="${i}"><span>${s[0]}</span></label>`).join("");
+function drawSC(){const on=$$("#scope input").filter(x=>x.checked).map(x=>SC[+x.dataset.i][1]);
+  $("#scopeout").innerHTML=on.includes("u")?`<div class="crisis"><b>Urgent:</b> safety comes first. Ask directly about risk, make a safety plan, and connect them with crisis or emergency services today. See the crisis numbers at the bottom of the page.</div>`:on.includes("r")?`<div class="out"><b>Refer:</b> these need a trauma-trained therapist. You can keep coaching alongside if the therapist agrees, focusing on present-day goals and stability rather than processing memories.</div>`:on.includes("c")?`<div class="out"><b>Coaching can work</b> with trauma-informed care: pace slowly, offer choice, stay in the present, and keep watching for the signs above.</div>`:`<p class="note">Tick any that apply.</p>`}
+$("#scope").addEventListener("change",drawSC);drawSC();
+const GR=[[5,"things you can see","Name them slowly, out loud. Notice colour and shape."],[4,"things you can touch","Feel the chair, your sleeve, the floor under your feet."],[3,"things you can hear","Near sounds and far sounds."],[2,"things you can smell","Or two smells you like, remembered."],[1,"thing you can taste","Or take a sip of water and notice it."]];
+let gi=-1;
+function drawGR(){if(gi<0){$("#ground").innerHTML=`<p class="muted">Press Begin and guide the client one sense at a time.</p>`;$("#gnext").textContent="Begin";return}
+  if(gi>=GR.length){$("#ground").innerHTML=`<p style="font:700 22px var(--fd)">Here, now.</p><p class="muted">Ask: “What do you notice in your body now, compared with a few minutes ago?”</p>`;$("#gnext").textContent="Start again";return}
+  const g=GR[gi];$("#ground").innerHTML=`<span class="big" key="${gi}">${g[0]}</span><b>${g[0]} ${g[1]}</b><span class="muted small">${g[2]}</span><span class="dots">${GR.map((_,j)=>`<span class="${j<=gi?'on':''}"></span>`).join("")}</span>`;$("#gnext").textContent="Next"}
+$("#gnext").addEventListener("click",()=>{gi=gi>=GR.length?-1:gi+1;drawGR()});drawGR();
+const FF=[["Fight","--acc","Anger, control, arguing, defensiveness.","Underneath: “If I'm strong, I can't be hurt.” Help: move the energy, name the fear under the anger."],["Flight","--sym","Busyness, anxiety, perfectionism, leaving.","Underneath: “If I keep moving, it can't catch me.” Help: slow down gently, long out-breaths, safe stillness."],["Freeze","--dor","Numbness, going blank, can't decide, stuck.","Underneath: “If I don't move, I'll survive.” Help: tiny movements, warmth, orienting to the room."],["Fawn","--gos","People-pleasing, appeasing, losing yourself in others' needs.","Underneath: “If I keep them happy, I'll be safe.” Help: notice the automatic yes; practise small boundaries."]];
+$("#fffr").innerHTML=FF.map(f=>`<div class="tcard" style="border-top:4px solid var(${f[1]})"><h4>${f[0]}</h4><p class="small">${f[2]}</p><p class="do">${f[3]}</p></div>`).join("");
+const PH=[["Why didn't you leave?","What made it hard to leave?"],["You need to forgive and move on.","You get to decide what forgiveness means, and when."],["Calm down.","Let's slow down together. Feel your feet on the floor."],["Tell me everything that happened.","Share only what feels okay. You don't need to tell me the details for this to help."],["Everything happens for a reason.","This should never have happened to you."],["I know exactly how you feel.","I can't know exactly, but I want to understand."]];
+$("#phr").innerHTML=PH.map(p=>`<button class="phr" aria-pressed="false"><span class="a">“${p[0]}”</span><span class="b" hidden>“${p[1]}”</span></button>`).join("");
+$("#phr").addEventListener("click",e=>{const b=e.target.closest(".phr");if(!b)return;const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);b.querySelector(".b").hidden=!on});
+$("#herman").innerHTML=[["1 · Safety and stabilisation","Body, sleep, relationships, finances and housing. Learning to regulate. Most coaching sits here."],["2 · Remembrance and mourning","Telling the story in a safe relationship and grieving what was lost. Usually therapy."],["3 · Reconnection","Building a new life, relationships and meaning. Coaching often returns here."]].map(h=>`<div><b>${h[0]}</b>${h[1]}</div>`).join("");
+
+/* ---------- grief ---------- */
+function drawJar(){const t=+$("#jt").value,jr=70+t*7,br=62-t*1.4,cx=150,cy=150;
+  $("#jar").innerHTML=`<rect x="${cx-jr}" y="${cy-jr}" width="${jr*2}" height="${jr*2}" rx="${jr*.3}" fill="color-mix(in srgb,var(--ven) 15%,transparent)" stroke="var(--ven)" stroke-width="3" style="transition:all .4s"/><circle cx="${cx}" cy="${cy}" r="${br}" fill="var(--dor)" style="transition:r .4s"/><text x="${cx}" y="${cy+5}" text-anchor="middle" font-weight="700" font-size="15" fill="#fff">Grief</text>${t>2?`<text x="${cx}" y="${cy-jr+22}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Life growing around it</text>`:""}`;
+  $("#jnote").textContent=t<2?"Early on, grief fills everything. That's normal, not a sign you're doing it wrong.":t<6?"Life starts to grow: new routines, people and moments of joy, alongside the grief, not instead of it.":"The grief is still there and can still be large on hard days. But there's more room around it now."}
+$("#jt").addEventListener("input",drawJar);drawJar();
+function drawDPM(){const t=+$("#dpt").value,bias=(t-5)*9;
+  $("#dpm").innerHTML=`<rect x="10" y="20" width="170" height="190" rx="16" fill="color-mix(in srgb,var(--dor) 22%,transparent)"/><rect x="220" y="20" width="170" height="190" rx="16" fill="color-mix(in srgb,var(--ven) 22%,transparent)"/>
+  <text x="95" y="46" text-anchor="middle" font-weight="700" font-size="14" fill="var(--ink)">Loss-oriented</text><text x="95" y="66" text-anchor="middle" font-size="12" fill="var(--mut)">crying, remembering,</text><text x="95" y="82" text-anchor="middle" font-size="12" fill="var(--mut)">yearning, lament</text>
+  <text x="305" y="46" text-anchor="middle" font-weight="700" font-size="14" fill="var(--ink)">Restoration-oriented</text><text x="305" y="66" text-anchor="middle" font-size="12" fill="var(--mut)">new roles, routines,</text><text x="305" y="82" text-anchor="middle" font-size="12" fill="var(--mut)">rest from grief</text>
+  <circle cy="150" r="14" fill="var(--acc)"><animate attributeName="cx" values="${95+bias};${305+bias};${95+bias}" dur="5s" repeatCount="indefinite"/></circle>
+  <path d="M95 175 H305" stroke="var(--mut)" stroke-width="2" class="dash"/><text x="200" y="200" text-anchor="middle" font-size="12" font-weight="700" fill="var(--mut)">oscillation</text>`;
+  $("#dpnote").textContent=t<4?"Early: more time in loss, and that's right. Short breaks into ordinary life are healthy, not betrayal.":t<7?"Moving back and forth. Both directions are grieving.":"Later: more time in restoration, with visits back to the loss on anniversaries and unexpected days."}
+$("#dpt").addEventListener("input",drawDPM);drawDPM();
+const LS=[["Death of a loved one","The most recognised grief. Still, people often expect it to be over within months.","What do you miss most on an ordinary day?"],["Miscarriage or infertility","Often disenfranchised: the loss is invisible and others may not know it happened.","What did you imagine for them, and for you as their parent?"],["Suicide loss","Grief tangled with guilt, anger, questions and stigma. Survivors are at higher risk themselves.","What questions keep you awake? You don't have to answer them alone."],["Divorce or breakup","Losing a person, a future, a home and sometimes a community at once.","What future did you lose along with the relationship?"],["Ambiguous loss","Pauline Boss's term for someone physically present but psychologically gone, as in dementia, or gone without closure, such as a missing person.","How do you hold them as both here and not here?"],["Estrangement","Grieving someone still alive. Often judged, rarely supported.","What do you grieve, and what were you protecting by stepping away?"],["Health or ability","Loss of a body that worked, a career, independence.","What did your body let you do that you miss?"],["Faith or community","Leaving a church or losing certainty can mean losing friends, identity and meaning.","What did that community give you that you still need?"],["A pet","Deep bonds, often minimised by others.","What did their daily presence give you?"],["The childhood you didn't have","Grieving what should have been is often the doorway to healing childhood wounds.","What did the child you were deserve?"]];
+let lsi=0;
+function drawLS(){$("#losses").innerHTML=LS.map((l,i)=>`<button class="chip" aria-pressed="${i===lsi}" data-i="${i}">${l[0]}</button>`).join("");const l=LS[lsi];$("#lossinfo").innerHTML=`<h3>${l[0]}</h3><p style="margin:6px 0 10px">${l[1]}</p><p class="out">“${l[2]}”</p>`}
+$("#losses").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){lsi=+b.dataset.i;drawLS()}});drawLS();
+const GM=[["The five stages","Elisabeth Kübler-Ross, 1969","Denial, anger, bargaining, depression, acceptance. First described in dying patients, not the bereaved.","Not a sequence. People cycle, skip and revisit. Use as a vocabulary, never a checklist."],["Four tasks of mourning","J. William Worden","Accept the reality; work through the pain; adjust to a world without them; find an enduring connection while moving on.","Tasks are active: grief is work the person does, at their pace."],["Continuing bonds","Dennis Klass, Phyllis Silverman, Steven Nickman, 1996","Healthy grief often keeps a bond with the person, through memory, ritual and inner conversation, rather than letting go.","Ask: “How do you stay connected to them now?”"],["Meaning reconstruction","Robert Neimeyer","Loss shatters the story we lived by. Grieving includes rebuilding meaning and identity.","“How has this changed what you believe about life?”"],["Disenfranchised grief","Kenneth Doka, 1989","Grief that isn't openly acknowledged or supported: miscarriage, ex-partners, pets, stigmatised deaths.","Name it as real grief. Permission is often the first gift."],["Ambiguous loss","Pauline Boss","Loss without clarity or closure. Holding both/and is the task: “gone and still here”.","Don't push for closure; help them live with the ambiguity."]];
+$("#gmodels").innerHTML=GM.map(g=>`<div class="tcard"><h4>${g[0]}</h4><span class="who">${g[1]}</span><p class="small">${g[2]}</p><p class="do"><b>In practice:</b> ${g[3]}</p></div>`).join("");
+const GS=[["They're in a better place.","I'm so sorry. I'm here."],["At least you had them for so long.","Tell me about them."],["Everything happens for a reason.","This is so hard. There's no right way to feel."],["Let me know if you need anything.","I'm bringing dinner on Thursday. Is that okay?"],["You should be over it by now.","Grief takes as long as it takes. How is it today?"],["God needed another angel.","I don't understand it either. I'm not going anywhere."]];
+$("#gsay").innerHTML=GS.map(p=>`<button class="phr" aria-pressed="false"><span class="a">“${p[0]}”</span><span class="b" hidden>“${p[1]}”</span></button>`).join("");
+$("#gsay").addEventListener("click",e=>{const b=e.target.closest(".phr");if(!b)return;const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);b.querySelector(".b").hidden=!on});
+$("#gq").innerHTML=[["What was their name? Would you like to tell me about them?","Honours the person"],["When does the grief come most strongly?","Maps the pattern"],["Where do you feel the grief in your body?","Somatic awareness"],["What do you wish you'd been able to say?","Unfinished business"],["How do you stay connected to them now?","Continuing bonds"],["Who lets you talk about them?","Support network"]].map(q=>`<div class="qi"><div><q>${q[0]}</q><small>${q[1]}</small></div></div>`).join("");
 
 /* ---------- brain ---------- */
 const N0={o:9,n:1,reps:0,slips:0};let NW=store.get("iws-neuro",{...N0});
